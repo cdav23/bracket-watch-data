@@ -12,6 +12,7 @@ from pathlib import Path
 
 import bracket as B
 import hoops_data as D
+import hoops_model as M
 import server as SV
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,6 +129,7 @@ def feed_for(v, logos):
             "first_out": b["out"][:4], "next_out": b["out"][4:8],
             "dropped": [t for t in (v.get("prev_lines") or {}) if t not in b["line_of"] and t in teams],
             "rise": movers(out)[0], "fall": movers(out)[1],
+            "r64": first_round(v), "opening": opening_round(v),
             "teams": out}
 
 
@@ -157,3 +159,94 @@ def main(genders):
 
 if __name__ == "__main__":
     main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"])
+
+
+# ---------- Bracketeer: first-round and Opening Round games ----------
+
+def _geo():
+    try:
+        return json.loads((D.DATA / "team_geo.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _win(v, a, b, home=None):
+    """Chance a beats b: neutral floor, or `home` (a team id) gets the home edge."""
+    r = v["ratings"]
+    m = r.get(a, 0.0) - r.get(b, 0.0)
+    if home == a:
+        m += v["hca"]
+    elif home == b:
+        m -= v["hca"]
+    return M.phi(m / v["sigma"])
+
+
+def _reach(v, unit, home=None):
+    """{team: chance it is the one in this slot}: 1 for a single team, its
+    Opening Round game odds for a pair (played at the host site, neutral to both)."""
+    if len(unit) == 1:
+        return {unit[0]: 1.0}
+    a, b = unit
+    p = _win(v, a, b)
+    return {a: p, b: 1 - p}
+
+
+def _pod(v, region, seed, geo):
+    """(site label, host team or None): men's pod city, women's host campus."""
+    pod = v["bracket"]["notes"]["sites"]["pod"].get(f"{region}|{B.SEED_POD[seed]}") or {}
+    if pod.get("site"):
+        return pod["site"], None
+    host = pod.get("host")
+    g = geo.get(host) or {}
+    return (f"{g['city']}, {g['state']}" if g.get("city") else ""), host
+
+
+def first_round(v):
+    """{region: [8 games in bracket order]}: seeds, the two slots (a pair = an
+    Opening Round game still to play), the higher seed's win chance (over either
+    Opening Round team, weighted by its odds) and the site."""
+    geo = _geo()
+    out = {}
+    for rg, slots in v["bracket"]["regions"].items():
+        games = []
+        for hi, lo in B.MATCHUPS:
+            ua, ub = slots.get(hi, ()), slots.get(lo, ())
+            if not ua or not ub:
+                continue
+            site, host = _pod(v, rg, hi, geo)
+            ra, rb = _reach(v, ua), _reach(v, ub)
+            p = sum(pa * pb * _win(v, x, y, host) for x, pa in ra.items() for y, pb in rb.items())
+            pair = {**(ra if len(ua) == 2 else {}), **(rb if len(ub) == 2 else {})}
+            games.append({"s": [hi, lo], "a": list(ua), "b": list(ub), "p": round(p * 100, 1),
+                          "orp": {t: round(q * 100, 1) for t, q in pair.items()}, "site": site})
+        out[rg] = games
+    return out
+
+
+def opening_round(v):
+    """The 12 Opening Round games: favorite first, its win chance, at-large or
+    automatic-bid group, site, seed line and region, the first-round team the
+    winner meets, and each side's chance against that team."""
+    b = v["bracket"]
+    geo = _geo()
+    sites = (b["notes"].get("opening_sites") or {})
+    out = []
+    for a, c, kind in b["opening"]:
+        sd = b["line_of"][a]
+        rg = next((r for r, slots in b["regions"].items() if a in slots.get(sd, ())), None)
+        if rg is None:
+            continue
+        nxt = list(b["regions"][rg].get(17 - sd, ()))
+        site = (sites.get(f"{a}|{c}") or sites.get(f"{c}|{a}") or {}).get("site", "")
+        host = None
+        if not site:
+            site, host = _pod(v, rg, sd, geo)
+        p = _win(v, a, c)
+        fav, dog = (a, c) if p >= 0.5 else (c, a)
+        vs = {}
+        if nxt:
+            _, fr_host = _pod(v, rg, 17 - sd, geo)
+            vs = {t: round(_win(v, t, nxt[0], fr_host) * 100, 1) for t in (fav, dog)}
+        out.append({"a": fav, "b": dog, "p": round(max(p, 1 - p) * 100, 1), "kind": kind, "seed": sd,
+                    "rg": rg, "site": site, "next": nxt, "vs_next": vs})
+    return out
