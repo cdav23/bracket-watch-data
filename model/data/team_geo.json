@@ -1,0 +1,2922 @@
+{
+"2803": {
+"city": "Smithfield",
+"state": "RI",
+"venue": "Chace Athletic Center",
+"name": "Bryant",
+"lat": 41.922,
+"lon": -71.5495
+},
+"160": {
+"city": "Durham",
+"state": "NH",
+"venue": "Lundholm Gymnasium",
+"name": "New Hampshire",
+"lat": 43.134,
+"lon": -70.9264
+},
+"399": {
+"city": "Albany",
+"state": "NY",
+"venue": "Broadview Center",
+"name": "UAlbany",
+"lat": 42.665745,
+"lon": -73.798353
+},
+"2349": {
+"city": "Lowell",
+"state": "MA",
+"venue": "Kennedy Family Athletic Complex",
+"name": "UMass Lowell",
+"lat": 42.638995,
+"lon": -71.32102
+},
+"2066": {
+"city": "Binghamton",
+"state": "NY",
+"venue": "Events Center (Binghamton)",
+"name": "Binghamton",
+"lat": 42.101331,
+"lon": -75.909369
+},
+"311": {
+"city": "Orono",
+"state": "ME",
+"venue": "Skip Chappelle Court in Memorial Gymnasium",
+"name": "Maine",
+"lat": 44.8834,
+"lon": -68.672
+},
+"2885": {
+"city": "Newark",
+"state": "NJ",
+"venue": "Joel & Diane Bloom Wellness and Events Center",
+"name": "NJIT",
+"lat": 40.72422,
+"lon": -74.172574
+},
+"2378": {
+"city": "Baltimore",
+"state": "MD",
+"venue": "Chesapeake Employers Insurance Arena",
+"name": "UMBC",
+"lat": 39.300032,
+"lon": -76.610476
+},
+"261": {
+"city": "Burlington",
+"state": "VT",
+"venue": "Patrick Gymnasium",
+"name": "Vermont",
+"lat": 44.491927,
+"lon": -73.238882
+},
+"2429": {
+"city": "Charlotte",
+"state": "NC",
+"venue": "Halton Arena",
+"name": "Charlotte",
+"lat": 35.209045,
+"lon": -80.83099
+},
+"151": {
+"city": "Greenville",
+"state": "NC",
+"venue": "Williams Arena at Minges Coliseum",
+"name": "East Carolina",
+"lat": 35.596431,
+"lon": -77.375256
+},
+"2226": {
+"city": "Boca Raton",
+"state": "FL",
+"venue": "Abessinio Court at Eleanor R. Baldwin Arena",
+"name": "Florida Atlantic",
+"lat": 26.37269,
+"lon": -80.103711
+},
+"235": {
+"city": "Memphis",
+"state": "TN",
+"venue": "FedExForum",
+"name": "Memphis",
+"lat": 35.109164,
+"lon": -89.968511
+},
+"249": {
+"city": "Denton",
+"state": "TX",
+"venue": "The Super Pit",
+"name": "North Texas",
+"lat": 33.217449,
+"lon": -97.141346
+},
+"242": {
+"city": "Houston",
+"state": "TX",
+"venue": "Tudor Fieldhouse",
+"name": "Rice",
+"lat": 29.785743,
+"lon": -95.388806
+},
+"58": {
+"city": "Tampa",
+"state": "FL",
+"venue": "Yuengling Center",
+"name": "South Florida",
+"lat": 27.970086,
+"lon": -82.479673
+},
+"218": {
+"city": "Philadelphia",
+"state": "PA",
+"venue": "Liacouras Center",
+"name": "Temple",
+"lat": 40.009376,
+"lon": -75.133346
+},
+"2655": {
+"city": "New Orleans",
+"state": "LA",
+"venue": "Avron B. Fogelman Arena in the Devlin Fieldhouse",
+"name": "Tulane",
+"lat": 30.05342,
+"lon": -89.934502
+},
+"202": {
+"city": "Tulsa",
+"state": "OK",
+"venue": "Reynolds Center",
+"name": "Tulsa",
+"lat": 36.127949,
+"lon": -95.902316
+},
+"5": {
+"city": "Birmingham",
+"state": "AL",
+"venue": "Bartow Arena",
+"name": "UAB",
+"lat": 33.527174,
+"lon": -86.797036
+},
+"2724": {
+"city": "Wichita",
+"state": "KS",
+"venue": "Charles Koch Arena",
+"name": "Wichita State",
+"lat": 37.690638,
+"lon": -97.345836
+},
+"2636": {
+"city": "San Antonio",
+"state": "TX",
+"venue": "UTSA Convocation Center",
+"name": "UTSA",
+"lat": 29.462809,
+"lon": -98.524635
+},
+"2166": {
+"city": "Davidson",
+"state": "NC",
+"venue": "John M. Belk Arena",
+"name": "Davidson",
+"lat": 35.480375,
+"lon": -80.82095
+},
+"2168": {
+"city": "Dayton",
+"state": "OH",
+"venue": "UD Arena",
+"name": "Dayton",
+"lat": 39.784743,
+"lon": -84.199632
+},
+"2244": {
+"city": "Fairfax",
+"state": "VA",
+"venue": "EagleBank Arena",
+"name": "George Mason",
+"lat": 38.853183,
+"lon": -77.299025
+},
+"45": {
+"city": "Washington",
+"state": "DC",
+"venue": "Charles E. Smith Center",
+"name": "George Washington",
+"lat": 38.904247,
+"lon": -77.016517
+},
+"2350": {
+"city": "Chicago",
+"state": "IL",
+"venue": "Gentile Arena",
+"name": "Loyola Chicago",
+"lat": 41.837045,
+"lon": -87.684939
+},
+"257": {
+"city": "Richmond",
+"state": "VA",
+"venue": "Robins Center",
+"name": "Richmond",
+"lat": 37.531399,
+"lon": -77.476009
+},
+"139": {
+"city": "St. Louis",
+"state": "MO",
+"venue": "Chaifetz Arena",
+"name": "Saint Louis",
+"lat": 38.635699,
+"lon": -90.244582
+},
+"2670": {
+"city": "Richmond",
+"state": "VA",
+"venue": "Siegel Center",
+"name": "VCU",
+"lat": 37.531399,
+"lon": -77.476009
+},
+"2325": {
+"city": "Philadelphia",
+"state": "PA",
+"venue": "John Glaser Arena",
+"name": "La Salle",
+"lat": 40.009376,
+"lon": -75.133346
+},
+"2184": {
+"city": "Pittsburgh",
+"state": "PA",
+"venue": "UPMC Cooper Fieldhouse",
+"name": "Duquesne",
+"lat": 40.439936,
+"lon": -79.975676
+},
+"227": {
+"city": "Kingston",
+"state": "RI",
+"venue": "Thomas M. Ryan Center",
+"name": "Rhode Island",
+"lat": 41.4801,
+"lon": -71.5226
+},
+"2603": {
+"city": "Philadelphia",
+"state": "PA",
+"venue": "Michael J. Hagan '85 Arena",
+"name": "Saint Joseph's",
+"lat": 40.009376,
+"lon": -75.133346
+},
+"25": {
+"city": "Berkeley",
+"state": "CA",
+"venue": "Haas Pavilion",
+"name": "California",
+"lat": 37.865673,
+"lon": -122.298725
+},
+"228": {
+"city": "Clemson",
+"state": "SC",
+"venue": "Littlejohn Coliseum",
+"name": "Clemson",
+"lat": 34.683564,
+"lon": -82.810575
+},
+"150": {
+"city": "Durham",
+"state": "NC",
+"venue": "Cameron Indoor Stadium",
+"name": "Duke",
+"lat": 35.977928,
+"lon": -78.898109
+},
+"52": {
+"city": "Tallahassee",
+"state": "FL",
+"venue": "Tucker Center",
+"name": "Florida State",
+"lat": 30.453529,
+"lon": -84.252272
+},
+"97": {
+"city": "Louisville",
+"state": "KY",
+"venue": "KFC Yum! Center",
+"name": "Louisville",
+"lat": 38.224728,
+"lon": -85.740614
+},
+"152": {
+"city": "Raleigh",
+"state": "NC",
+"venue": "Lenovo Center",
+"name": "NC State",
+"lat": 35.831868,
+"lon": -78.641042
+},
+"153": {
+"city": "Chapel Hill",
+"state": "NC",
+"venue": "Dean E. Smith Center",
+"name": "North Carolina",
+"lat": 35.928328,
+"lon": -79.041375
+},
+"87": {
+"city": "South Bend",
+"state": "IN",
+"venue": "Purcell Pavilion",
+"name": "Notre Dame",
+"lat": 41.676643,
+"lon": -86.268809
+},
+"221": {
+"city": "Pittsburgh",
+"state": "PA",
+"venue": "Petersen Events Center",
+"name": "Pittsburgh",
+"lat": 40.439936,
+"lon": -79.975676
+},
+"2567": {
+"city": "Dallas",
+"state": "TX",
+"venue": "Moody Coliseum (Dallas)",
+"name": "SMU",
+"lat": 32.793333,
+"lon": -96.766513
+},
+"24": {
+"city": "Stanford",
+"state": "CA",
+"venue": "Maples Pavilion",
+"name": "Stanford",
+"lat": 37.426933,
+"lon": -122.167741
+},
+"183": {
+"city": "Syracuse",
+"state": "NY",
+"venue": "JMA Wireless Dome",
+"name": "Syracuse",
+"lat": 43.040998,
+"lon": -76.143554
+},
+"154": {
+"city": "Winston-Salem",
+"state": "NC",
+"venue": "LJVM Coliseum",
+"name": "Wake Forest",
+"lat": 36.102863,
+"lon": -80.260829
+},
+"103": {
+"city": "Chestnut Hill",
+"state": "MA",
+"venue": "Conte Forum",
+"name": "Boston College",
+"lat": 42.3355,
+"lon": -71.1685
+},
+"2390": {
+"city": "Coral Gables",
+"state": "FL",
+"venue": "Watsco Center",
+"name": "Miami",
+"lat": 25.683061,
+"lon": -80.261659
+},
+"59": {
+"city": "Atlanta",
+"state": "GA",
+"venue": "McCamish Pavilion",
+"name": "Georgia Tech",
+"lat": 33.762909,
+"lon": -84.422675
+},
+"258": {
+"city": "Charlottesville",
+"state": "VA",
+"venue": "John Paul Jones Arena",
+"name": "Virginia",
+"lat": 38.037658,
+"lon": -78.485381
+},
+"259": {
+"city": "Blacksburg",
+"state": "VA",
+"venue": "Cassell Coliseum",
+"name": "Virginia Tech",
+"lat": 37.231264,
+"lon": -80.426745
+},
+"294": {
+"city": "Jacksonville",
+"state": "FL",
+"venue": "Swisher Gymnasium",
+"name": "Jacksonville",
+"lat": 30.336864,
+"lon": -81.661603
+},
+"2511": {
+"city": "Charlotte",
+"state": "NC",
+"venue": "Curry Arena",
+"name": "Queens University",
+"lat": 35.209045,
+"lon": -80.83099
+},
+"2697": {
+"city": "Pensacola",
+"state": "FL",
+"venue": "UWF Field House",
+"name": "West Florida",
+"lat": 30.440989,
+"lon": -87.191242
+},
+"91": {
+"city": "Louisville",
+"state": "KY",
+"venue": "Knights Hall",
+"name": "Bellarmine",
+"lat": 38.224728,
+"lon": -85.740614
+},
+"526": {
+"city": "Fort Myers",
+"state": "FL",
+"venue": "Alico Arena",
+"name": "Florida Gulf Coast",
+"lat": 26.61982,
+"lon": -81.831673
+},
+"2454": {
+"city": "Jacksonville",
+"state": "FL",
+"venue": "UNF Arena",
+"name": "North Florida",
+"lat": 30.336864,
+"lon": -81.661603
+},
+"56": {
+"city": "DeLand",
+"state": "FL",
+"venue": "Insight Credit Union Arena at Edmunds Center",
+"name": "Stetson",
+"lat": 29.022663,
+"lon": -81.286498
+},
+"9": {
+"city": "Tempe",
+"state": "AZ",
+"venue": "Desert Financial Arena",
+"name": "Arizona State",
+"lat": 33.388414,
+"lon": -111.931782
+},
+"252": {
+"city": "Provo",
+"state": "UT",
+"venue": "Marriott Center",
+"name": "BYU",
+"lat": 40.245312,
+"lon": -111.645057
+},
+"239": {
+"city": "Waco",
+"state": "TX",
+"venue": "Foster Pavilion",
+"name": "Baylor",
+"lat": 31.557994,
+"lon": -97.18975
+},
+"2132": {
+"city": "Cincinnati",
+"state": "OH",
+"venue": "Fifth Third Arena",
+"name": "Cincinnati",
+"lat": 39.140183,
+"lon": -84.505829
+},
+"38": {
+"city": "Boulder",
+"state": "CO",
+"venue": "CU Events Center",
+"name": "Colorado",
+"lat": 40.024431,
+"lon": -105.251251
+},
+"248": {
+"city": "Houston",
+"state": "TX",
+"venue": "Fertitta Center",
+"name": "Houston",
+"lat": 29.785743,
+"lon": -95.388806
+},
+"2305": {
+"city": "Lawrence",
+"state": "KS",
+"venue": "Allen Fieldhouse",
+"name": "Kansas",
+"lat": 38.959551,
+"lon": -95.265468
+},
+"197": {
+"city": "Stillwater",
+"state": "OK",
+"venue": "Gallagher-Iba Arena",
+"name": "Oklahoma State",
+"lat": 36.131496,
+"lon": -97.074464
+},
+"2628": {
+"city": "Fort Worth",
+"state": "TX",
+"venue": "Schollmaier Arena",
+"name": "TCU",
+"lat": 32.781954,
+"lon": -97.348573
+},
+"2641": {
+"city": "Lubbock",
+"state": "TX",
+"venue": "United Supermarkets Arena",
+"name": "Texas Tech",
+"lat": 33.561901,
+"lon": -101.888883
+},
+"2116": {
+"city": "Orlando",
+"state": "FL",
+"venue": "Addition Financial Arena",
+"name": "UCF",
+"lat": 28.40865,
+"lon": -81.254805
+},
+"254": {
+"city": "Salt Lake City",
+"state": "UT",
+"venue": "Jon M. Huntsman Center",
+"name": "Utah",
+"lat": 40.776928,
+"lon": -111.930991
+},
+"277": {
+"city": "Morgantown",
+"state": "WV",
+"venue": "Hope Coliseum",
+"name": "West Virginia",
+"lat": 39.637487,
+"lon": -79.946856
+},
+"12": {
+"city": "Tucson",
+"state": "AZ",
+"venue": "McKale Center at ALKEME Arena",
+"name": "Arizona",
+"lat": 32.153036,
+"lon": -110.870773
+},
+"2306": {
+"city": "Manhattan",
+"state": "KS",
+"venue": "Bramlage Coliseum",
+"name": "Kansas State",
+"lat": 39.188307,
+"lon": -96.605864
+},
+"66": {
+"city": "Ames",
+"state": "IA",
+"venue": "Hilton Coliseum",
+"name": "Iowa State",
+"lat": 42.026327,
+"lon": -93.621264
+},
+"156": {
+"city": "Omaha",
+"state": "NE",
+"venue": "CHI Health Center Omaha",
+"name": "Creighton",
+"lat": 41.262705,
+"lon": -96.053475
+},
+"305": {
+"city": "Chicago",
+"state": "IL",
+"venue": "Wintrust Arena",
+"name": "DePaul",
+"lat": 41.837045,
+"lon": -87.684939
+},
+"46": {
+"city": "Washington",
+"state": "DC",
+"venue": "Capital One Arena",
+"name": "Georgetown",
+"lat": 38.904247,
+"lon": -77.016517
+},
+"269": {
+"city": "Milwaukee",
+"state": "WI",
+"venue": "Fiserv Forum",
+"name": "Marquette",
+"lat": 43.063348,
+"lon": -87.966695
+},
+"2507": {
+"city": "Providence",
+"state": "RI",
+"venue": "Amica Mutual Pavilion",
+"name": "Providence",
+"lat": 41.823056,
+"lon": -71.418784
+},
+"2550": {
+"city": "Newark",
+"state": "NJ",
+"venue": "Prudential Center",
+"name": "Seton Hall",
+"lat": 40.72422,
+"lon": -74.172574
+},
+"41": {
+"city": "Storrs",
+"state": "CT",
+"venue": "M&T Bank Center at Gampel Pavilion",
+"name": "UConn",
+"lat": 41.8077,
+"lon": -72.254
+},
+"2752": {
+"city": "Cincinnati",
+"state": "OH",
+"venue": "Cintas Center",
+"name": "Xavier",
+"lat": 39.140183,
+"lon": -84.505829
+},
+"222": {
+"city": "Villanova",
+"state": "PA",
+"venue": "Finneran Pavilion",
+"name": "Villanova",
+"lat": 40.0376,
+"lon": -75.3436
+},
+"70": {
+"city": "Moscow",
+"state": "ID",
+"venue": "ICCU Arena",
+"name": "Idaho",
+"lat": 46.730609,
+"lon": -116.998909
+},
+"2458": {
+"city": "Greeley",
+"state": "CO",
+"venue": "Bank of Colorado Arena",
+"name": "Northern Colorado",
+"lat": 40.416576,
+"lon": -104.77328
+},
+"253": {
+"city": "Cedar City",
+"state": "UT",
+"venue": "America First Events Center",
+"name": "Southern Utah",
+"lat": 37.683818,
+"lon": -113.09554
+},
+"331": {
+"city": "Cheney",
+"state": "WA",
+"venue": "Reese Court",
+"name": "Eastern Washington",
+"lat": 47.49113,
+"lon": -117.581546
+},
+"304": {
+"city": "Pocatello",
+"state": "ID",
+"venue": "Reed Gym",
+"name": "Idaho State",
+"lat": 42.872748,
+"lon": -112.463836
+},
+"149": {
+"city": "Missoula",
+"state": "MT",
+"venue": "Dahlberg Arena",
+"name": "Montana",
+"lat": 46.874359,
+"lon": -114.026136
+},
+"147": {
+"city": "Bozeman",
+"state": "MT",
+"venue": "Worthington Arena",
+"name": "Montana State",
+"lat": 45.683155,
+"lon": -111.053782
+},
+"3101": {
+"city": "St. George",
+"state": "UT",
+"venue": "Burns Arena",
+"name": "Utah Tech",
+"lat": 37.077006,
+"lon": -113.576534
+},
+"2464": {
+"city": "Flagstaff",
+"state": "AZ",
+"venue": "J. Lawrence Walkup Skydome",
+"name": "Northern Arizona",
+"lat": 35.185212,
+"lon": -111.620698
+},
+"2692": {
+"city": "Ogden",
+"state": "UT",
+"venue": "Dee Events Center",
+"name": "Weber State",
+"lat": 41.228391,
+"lon": -111.968147
+},
+"2502": {
+"city": "Portland",
+"state": "OR",
+"venue": "Viking Pavilion",
+"name": "Portland State",
+"lat": 45.536951,
+"lon": -122.649971
+},
+"2272": {
+"city": "High Point",
+"state": "NC",
+"venue": "Qubein Center",
+"name": "High Point",
+"lat": 35.990803,
+"lon": -79.992713
+},
+"2344": {
+"city": "Farmville",
+"state": "VA",
+"venue": "Joan Perry Brock Center",
+"name": "Longwood",
+"lat": 37.296115,
+"lon": -78.400447
+},
+"2127": {
+"city": "Charleston",
+"state": "SC",
+"venue": "Buccaneer Fieldhouse",
+"name": "Charleston Southern",
+"lat": 32.828017,
+"lon": -79.972896
+},
+"2241": {
+"city": "Boiling Springs",
+"state": "NC",
+"venue": "Paul Porter Arena",
+"name": "Gardner-Webb",
+"lat": 35.252053,
+"lon": -81.663595
+},
+"2506": {
+"city": "Clinton",
+"state": "SC",
+"venue": "Templeton Center",
+"name": "Presbyterian",
+"lat": 34.473887,
+"lon": -81.860899
+},
+"2515": {
+"city": "Radford",
+"state": "VA",
+"venue": "The Dedmon Center",
+"name": "Radford",
+"lat": 37.120119,
+"lon": -80.559147
+},
+"2908": {
+"city": "Spartanburg",
+"state": "SC",
+"venue": "G.B. Hodge Center",
+"name": "South Carolina Upstate",
+"lat": 34.945627,
+"lon": -81.925944
+},
+"2427": {
+"city": "Asheville",
+"state": "NC",
+"venue": "Kimmel Arena",
+"name": "UNC Asheville",
+"lat": 35.570972,
+"lon": -82.552725
+},
+"2737": {
+"city": "Rock Hill",
+"state": "SC",
+"venue": "Winthrop Coliseum",
+"name": "Winthrop",
+"lat": 34.938216,
+"lon": -81.019177
+},
+"356": {
+"city": "Champaign",
+"state": "IL",
+"venue": "State Farm Center",
+"name": "Illinois",
+"lat": 40.114099,
+"lon": -88.274619
+},
+"84": {
+"city": "Bloomington",
+"state": "IN",
+"venue": "Simon Skjodt Assembly Hall",
+"name": "Indiana",
+"lat": 39.1637,
+"lon": -86.524264
+},
+"120": {
+"city": "College Park",
+"state": "MD",
+"venue": "XFINITY Center",
+"name": "Maryland",
+"lat": 38.996276,
+"lon": -76.935594
+},
+"130": {
+"city": "Ann Arbor",
+"state": "MI",
+"venue": "Crisler Center",
+"name": "Michigan",
+"lat": 42.276147,
+"lon": -83.73086
+},
+"127": {
+"city": "East Lansing",
+"state": "MI",
+"venue": "Breslin Center",
+"name": "Michigan State",
+"lat": 42.748913,
+"lon": -84.482442
+},
+"135": {
+"city": "Minneapolis",
+"state": "MN",
+"venue": "The Barn by Blue Cross and Blue Shield of Minnesota",
+"name": "Minnesota",
+"lat": 44.963324,
+"lon": -93.26832
+},
+"158": {
+"city": "Lincoln",
+"state": "NE",
+"venue": "Pinnacle Bank Arena",
+"name": "Nebraska",
+"lat": 40.810284,
+"lon": -96.674856
+},
+"77": {
+"city": "Evanston",
+"state": "IL",
+"venue": "Welsh-Ryan Arena",
+"name": "Northwestern",
+"lat": 42.046391,
+"lon": -87.694352
+},
+"2483": {
+"city": "Eugene",
+"state": "OR",
+"venue": "Matthew Knight Arena",
+"name": "Oregon",
+"lat": 44.056848,
+"lon": -123.119019
+},
+"213": {
+"city": "University Park",
+"state": "PA",
+"venue": "Bryce Jordan Center",
+"name": "Penn State",
+"lat": 40.7982,
+"lon": -77.8599
+},
+"26": {
+"city": "Los Angeles",
+"state": "CA",
+"venue": "Pauley Pavilion",
+"name": "UCLA",
+"lat": 34.019394,
+"lon": -118.410825
+},
+"30": {
+"city": "Los Angeles",
+"state": "CA",
+"venue": "Galen Center",
+"name": "USC",
+"lat": 34.019394,
+"lon": -118.410825
+},
+"264": {
+"city": "Seattle",
+"state": "WA",
+"venue": "Alaska Airlines Arena",
+"name": "Washington",
+"lat": 47.619335,
+"lon": -122.351538
+},
+"275": {
+"city": "Madison",
+"state": "WI",
+"venue": "Kohl Center",
+"name": "Wisconsin",
+"lat": 43.087815,
+"lon": -89.429856
+},
+"194": {
+"city": "Columbus",
+"state": "OH",
+"venue": "Schottenstein Center",
+"name": "Ohio State",
+"lat": 39.983938,
+"lon": -82.984882
+},
+"2294": {
+"city": "Iowa City",
+"state": "IA",
+"venue": "Carver-Hawkeye Arena",
+"name": "Iowa",
+"lat": 41.655661,
+"lon": -91.530859
+},
+"2509": {
+"city": "West Lafayette",
+"state": "IN",
+"venue": "Mackey Arena",
+"name": "Purdue",
+"lat": 40.443707,
+"lon": -86.923616
+},
+"13": {
+"city": "San Luis Obispo",
+"state": "CA",
+"venue": "Mott Athletics Center",
+"name": "Cal Poly",
+"lat": 35.266195,
+"lon": -120.668438
+},
+"16": {
+"city": "Sacramento",
+"state": "CA",
+"venue": "Hornet Pavilion",
+"name": "Sacramento State",
+"lat": 38.567694,
+"lon": -121.468161
+},
+"27": {
+"city": "Riverside",
+"state": "CA",
+"venue": "SRC Arena",
+"name": "UC Riverside",
+"lat": 33.938143,
+"lon": -117.393168
+},
+"28": {
+"city": "San Diego",
+"state": "CA",
+"venue": "LionTree Arena",
+"name": "UC San Diego",
+"lat": 32.814977,
+"lon": -117.135562
+},
+"2540": {
+"city": "Santa Barbara",
+"state": "CA",
+"venue": "The Thunderdome",
+"name": "UC Santa Barbara",
+"lat": 34.403592,
+"lon": -119.713714
+},
+"3084": {
+"city": "Orem",
+"state": "UT",
+"venue": "UCCU Center",
+"name": "Utah Valley",
+"lat": 40.298065,
+"lon": -111.699445
+},
+"2934": {
+"city": "Bakersfield",
+"state": "CA",
+"venue": "Icardo Center",
+"name": "Cal State Bakersfield",
+"lat": 35.353171,
+"lon": -119.037919
+},
+"299": {
+"city": "Long Beach",
+"state": "CA",
+"venue": "LBS Financial Credit Union Pyramid",
+"name": "Long Beach State",
+"lat": 33.780791,
+"lon": -118.16818
+},
+"2239": {
+"city": "Fullerton",
+"state": "CA",
+"venue": "Titan Gym",
+"name": "Cal State Fullerton",
+"lat": 33.885716,
+"lon": -117.928025
+},
+"2856": {
+"city": "Riverside",
+"state": "CA",
+"venue": "Dale E. and Sarah Ann Fowler Events Center",
+"name": "California Baptist",
+"lat": 33.938143,
+"lon": -117.393168
+},
+"300": {
+"city": "Irvine",
+"state": "CA",
+"venue": "Bren Events Center",
+"name": "UC Irvine",
+"lat": 33.678399,
+"lon": -117.771254
+},
+"232": {
+"city": "Charleston",
+"state": "SC",
+"venue": "TD Arena",
+"name": "Charleston",
+"lat": 32.828017,
+"lon": -79.972896
+},
+"2210": {
+"city": "Elon",
+"state": "NC",
+"venue": "Schar Center",
+"name": "Elon",
+"lat": 36.102266,
+"lon": -79.508787
+},
+"2275": {
+"city": "Hempstead",
+"state": "NY",
+"venue": "David S. Mack Sports and Exhibition Complex",
+"name": "Hofstra",
+"lat": 40.704374,
+"lon": -73.619445
+},
+"2619": {
+"city": "Stony Brook",
+"state": "NY",
+"venue": "Stony Brook Arena",
+"name": "Stony Brook",
+"lat": 40.907804,
+"lon": -73.127479
+},
+"350": {
+"city": "Wilmington",
+"state": "NC",
+"venue": "Trask Coliseum",
+"name": "UNC Wilmington",
+"lat": 34.209225,
+"lon": -77.885767
+},
+"2729": {
+"city": "Williamsburg",
+"state": "VA",
+"venue": "Kaplan Arena",
+"name": "William & Mary",
+"lat": 37.269481,
+"lon": -76.708193
+},
+"2097": {
+"city": "Buies Creek",
+"state": "NC",
+"venue": "John W. Pope Jr. Convocation Center",
+"name": "Campbell",
+"lat": 35.40785,
+"lon": -78.743178
+},
+"2405": {
+"city": "West Long Branch",
+"state": "NJ",
+"venue": "OceanFirst Bank Center",
+"name": "Monmouth",
+"lat": 40.287904,
+"lon": -74.020019
+},
+"111": {
+"city": "Boston",
+"state": "MA",
+"venue": "Cabot Center",
+"name": "Northeastern",
+"lat": 42.338551,
+"lon": -71.018253
+},
+"2182": {
+"city": "Philadelphia",
+"state": "PA",
+"venue": "Daskalakis Athletic Center",
+"name": "Drexel",
+"lat": 40.009376,
+"lon": -75.133346
+},
+"119": {
+"city": "Towson",
+"state": "MD",
+"venue": "SECU Arena",
+"name": "Towson",
+"lat": 39.39421,
+"lon": -76.617751
+},
+"2261": {
+"city": "Hampton",
+"state": "VA",
+"venue": "Convocation Center (VA)",
+"name": "Hampton",
+"lat": 37.047961,
+"lon": -76.297293
+},
+"2448": {
+"city": "Greensboro",
+"state": "NC",
+"venue": "Corbett Sports Center",
+"name": "North Carolina A&T",
+"lat": 36.09485,
+"lon": -79.823624
+},
+"48": {
+"city": "Newark",
+"state": "DE",
+"venue": "Bob Carpenter Center",
+"name": "Delaware",
+"lat": 39.677649,
+"lon": -75.757479
+},
+"2229": {
+"city": "Miami",
+"state": "FL",
+"venue": "Ocean Bank Convocation Center",
+"name": "Florida International",
+"lat": 25.775163,
+"lon": -80.208615
+},
+"55": {
+"city": "Jacksonville",
+"state": "AL",
+"venue": "Pete Mathews Coliseum",
+"name": "Jacksonville State",
+"lat": 33.810066,
+"lon": -85.755217
+},
+"338": {
+"city": "Kennesaw",
+"state": "GA",
+"venue": "VyStar Arena",
+"name": "Kennesaw State",
+"lat": 34.027202,
+"lon": -84.61709
+},
+"2393": {
+"city": "Murfreesboro",
+"state": "TN",
+"venue": "Murphy Center",
+"name": "Middle Tennessee",
+"lat": 35.853915,
+"lon": -86.421224
+},
+"98": {
+"city": "Bowling Green",
+"state": "KY",
+"venue": "E.A. Diddle Arena",
+"name": "Western Kentucky",
+"lat": 36.976832,
+"lon": -86.433661
+},
+"2623": {
+"city": "Springfield",
+"state": "MO",
+"venue": "Great Southern Bank Arena",
+"name": "Missouri State",
+"lat": 37.194157,
+"lon": -93.292642
+},
+"2335": {
+"city": "Lynchburg",
+"state": "VA",
+"venue": "Liberty Arena (VA)",
+"name": "Liberty",
+"lat": 37.399016,
+"lon": -79.195458
+},
+"166": {
+"city": "Las Cruces",
+"state": "NM",
+"venue": "Pan American Center",
+"name": "New Mexico State",
+"lat": 32.326444,
+"lon": -106.789695
+},
+"2534": {
+"city": "Huntsville",
+"state": "TX",
+"venue": "Bernard G. Johnson Coliseum",
+"name": "Sam Houston",
+"lat": 30.700542,
+"lon": -95.55489
+},
+"2739": {
+"city": "Ashwaubenon",
+"state": "WI",
+"venue": "Resch Center",
+"name": "Green Bay",
+"lat": 44.479409,
+"lon": -88.08748
+},
+"94": {
+"city": "Highland Heights",
+"state": "KY",
+"venue": "Truist Arena",
+"name": "Northern Kentucky",
+"lat": 39.035525,
+"lon": -84.45658
+},
+"2750": {
+"city": "Dayton",
+"state": "OH",
+"venue": "Nutter Center",
+"name": "Wright State",
+"lat": 39.784743,
+"lon": -84.199632
+},
+"2754": {
+"city": "Youngstown",
+"state": "OH",
+"venue": "Zidian Family Arena at Beeghly Center",
+"name": "Youngstown State",
+"lat": 41.099095,
+"lon": -80.645902
+},
+"270": {
+"city": "Milwaukee",
+"state": "WI",
+"venue": "UW-Milwaukee Panther Arena",
+"name": "Milwaukee",
+"lat": 43.063348,
+"lon": -87.966695
+},
+"2459": {
+"city": "Dekalb",
+"state": "IL",
+"venue": "NIU Convocation Center",
+"name": "Northern Illinois",
+"lat": 41.928186,
+"lon": -88.747585
+},
+"2473": {
+"city": "Rochester",
+"state": "MI",
+"venue": "OU Credit Union O'rena",
+"name": "Oakland",
+"lat": 42.686639,
+"lon": -83.119721
+},
+"325": {
+"city": "Cleveland",
+"state": "OH",
+"venue": "Wolstein Center",
+"name": "Cleveland State",
+"lat": 41.478462,
+"lon": -81.679435
+},
+"2174": {
+"city": "Detroit",
+"state": "MI",
+"venue": "Calihan Hall",
+"name": "Detroit Mercy",
+"lat": 42.383037,
+"lon": -83.102237
+},
+"2870": {
+"city": "Fort Wayne",
+"state": "IN",
+"venue": "Memorial Coliseum (IN)",
+"name": "Purdue Fort Wayne",
+"lat": 41.088193,
+"lon": -85.142791
+},
+"172": {
+"city": "Ithaca",
+"state": "NY",
+"venue": "Newman Arena",
+"name": "Cornell",
+"lat": 42.443937,
+"lon": -76.503055
+},
+"159": {
+"city": "Hanover",
+"state": "NH",
+"venue": "Leede Arena",
+"name": "Dartmouth",
+"lat": 43.7022,
+"lon": -72.2896
+},
+"108": {
+"city": "Cambridge",
+"state": "MA",
+"venue": "Lavietes Pavilion",
+"name": "Harvard",
+"lat": 42.376043,
+"lon": -71.11868
+},
+"163": {
+"city": "Princeton",
+"state": "NJ",
+"venue": "Jadwin Gymnasium",
+"name": "Princeton",
+"lat": 40.358244,
+"lon": -74.666728
+},
+"43": {
+"city": "New Haven",
+"state": "CT",
+"venue": "John J. Lee Amphitheater",
+"name": "Yale",
+"lat": 41.310809,
+"lon": -72.924953
+},
+"225": {
+"city": "Providence",
+"state": "RI",
+"venue": "Pizzitola Sports Center",
+"name": "Brown",
+"lat": 41.823056,
+"lon": -71.418784
+},
+"219": {
+"city": "Philadelphia",
+"state": "PA",
+"venue": "The Palestra",
+"name": "Pennsylvania",
+"lat": 40.009376,
+"lon": -75.133346
+},
+"171": {
+"city": "New York",
+"state": "NY",
+"venue": "Levien Gymnasium",
+"name": "Columbia",
+"lat": 40.662712,
+"lon": -73.938677
+},
+"314": {
+"city": "New Rochelle",
+"state": "NY",
+"venue": "Hynes Athletics Center",
+"name": "Iona",
+"lat": 40.923243,
+"lon": -73.779344
+},
+"2529": {
+"city": "Fairfield",
+"state": "CT",
+"venue": "William H. Pitt Center",
+"name": "Sacred Heart",
+"lat": 41.1408,
+"lon": -73.2637
+},
+"2099": {
+"city": "Buffalo",
+"state": "NY",
+"venue": "Koessler Athletic Center",
+"name": "Canisius",
+"lat": 42.892492,
+"lon": -78.859686
+},
+"2368": {
+"city": "Poughkeepsie",
+"state": "NY",
+"venue": "McCann Arena",
+"name": "Marist",
+"lat": 41.694595,
+"lon": -73.919869
+},
+"116": {
+"city": "Emmitsburg",
+"state": "MD",
+"venue": "Knott Arena",
+"name": "Mount St. Mary's",
+"lat": 39.7043,
+"lon": -77.3272
+},
+"315": {
+"city": "Niagara Falls",
+"state": "NY",
+"venue": "Gallagher Center",
+"name": "Niagara",
+"lat": 43.092841,
+"lon": -79.014743
+},
+"2514": {
+"city": "Hamden",
+"state": "CT",
+"venue": "M&T Bank Arena",
+"name": "Quinnipiac",
+"lat": 41.3959,
+"lon": -72.8968
+},
+"2520": {
+"city": "Lawrenceville",
+"state": "NJ",
+"venue": "Alumni Gymnasium (Rider)",
+"name": "Rider",
+"lat": 40.302621,
+"lon": -74.73852
+},
+"2612": {
+"city": "Jersey City",
+"state": "NJ",
+"venue": "Yanitelli Center",
+"name": "Saint Peter's",
+"lat": 40.711417,
+"lon": -74.06476
+},
+"2217": {
+"city": "Fairfield",
+"state": "CT",
+"venue": "Leo D. Mahoney Arena",
+"name": "Fairfield",
+"lat": 41.1408,
+"lon": -73.2637
+},
+"2561": {
+"city": "Albany",
+"state": "NY",
+"venue": "MVP Arena",
+"name": "Siena",
+"lat": 42.665745,
+"lon": -73.798353
+},
+"2006": {
+"city": "Akron",
+"state": "OH",
+"venue": "James A. Rhodes Arena",
+"name": "Akron",
+"lat": 41.080456,
+"lon": -81.521429
+},
+"189": {
+"city": "Bowling Green",
+"state": "OH",
+"venue": "Stroh Center",
+"name": "Bowling Green",
+"lat": 41.377677,
+"lon": -83.649584
+},
+"2117": {
+"city": "Mount Pleasant",
+"state": "MI",
+"venue": "McGuirk Arena",
+"name": "Central Michigan",
+"lat": 43.59671,
+"lon": -84.775972
+},
+"2199": {
+"city": "Ypsilanti",
+"state": "MI",
+"venue": "Gervin GameAbove Center",
+"name": "Eastern Michigan",
+"lat": 42.244354,
+"lon": -83.62116
+},
+"113": {
+"city": "Amherst",
+"state": "MA",
+"venue": "Mullins Center",
+"name": "Massachusetts",
+"lat": 42.3732,
+"lon": -72.5199
+},
+"193": {
+"city": "Oxford",
+"state": "OH",
+"venue": "Millett Hall",
+"name": "Miami (OH)",
+"lat": 39.505558,
+"lon": -84.744335
+},
+"195": {
+"city": "Athens",
+"state": "OH",
+"venue": "Convocation Center (OH)",
+"name": "Ohio",
+"lat": 39.326286,
+"lon": -82.100187
+},
+"2050": {
+"city": "Muncie",
+"state": "IN",
+"venue": "Worthen Arena",
+"name": "Ball State",
+"lat": 40.198826,
+"lon": -85.395059
+},
+"2084": {
+"city": "Buffalo",
+"state": "NY",
+"venue": "Broadview Arena",
+"name": "Buffalo",
+"lat": 42.892492,
+"lon": -78.859686
+},
+"2309": {
+"city": "Kent",
+"state": "OH",
+"venue": "M.A.C. Center",
+"name": "Kent State",
+"lat": 41.147561,
+"lon": -81.361965
+},
+"2649": {
+"city": "Toledo",
+"state": "OH",
+"venue": "Savage Arena",
+"name": "Toledo",
+"lat": 41.664071,
+"lon": -83.581861
+},
+"2711": {
+"city": "Kalamazoo",
+"state": "MI",
+"venue": "University Arena (MI)",
+"name": "Western Michigan",
+"lat": 42.275163,
+"lon": -85.588501
+},
+"2169": {
+"city": "Dover",
+"state": "DE",
+"venue": "Memorial Hall (DE)",
+"name": "Delaware State",
+"lat": 39.160602,
+"lon": -75.521659
+},
+"2415": {
+"city": "Baltimore",
+"state": "MD",
+"venue": "Hill Field House",
+"name": "Morgan State",
+"lat": 39.300032,
+"lon": -76.610476
+},
+"2450": {
+"city": "Norfolk",
+"state": "VA",
+"venue": "Joseph G. Echols Hall",
+"name": "Norfolk State",
+"lat": 36.923015,
+"lon": -76.244641
+},
+"2569": {
+"city": "Orangeburg",
+"state": "SC",
+"venue": "Smith-Hammond-Middleton Memorial Center",
+"name": "South Carolina State",
+"lat": 33.493596,
+"lon": -80.86688
+},
+"47": {
+"city": "Washington",
+"state": "DC",
+"venue": "Burr Gymnasium",
+"name": "Howard",
+"lat": 38.904247,
+"lon": -77.016517
+},
+"2379": {
+"city": "Princess Anne",
+"state": "MD",
+"venue": "Hytche Center",
+"name": "Maryland Eastern Shore",
+"lat": 38.2029,
+"lon": -75.6924
+},
+"2154": {
+"city": "Baltimore",
+"state": "MD",
+"venue": "Physical Education Complex",
+"name": "Coppin State",
+"lat": 39.300032,
+"lon": -76.610476
+},
+"2428": {
+"city": "Durham",
+"state": "NC",
+"venue": "McDougald-McLendon Arena",
+"name": "North Carolina Central",
+"lat": 35.977928,
+"lon": -78.898109
+},
+"71": {
+"city": "Peoria",
+"state": "IL",
+"venue": "Carver Arena",
+"name": "Bradley",
+"lat": 40.751641,
+"lon": -89.617198
+},
+"339": {
+"city": "Evansville",
+"state": "IN",
+"venue": "Ford Center",
+"name": "Evansville",
+"lat": 37.987737,
+"lon": -87.534705
+},
+"93": {
+"city": "Murray",
+"state": "KY",
+"venue": "CFSB Center",
+"name": "Murray State",
+"lat": 36.614202,
+"lon": -88.322075
+},
+"79": {
+"city": "Carbondale",
+"state": "IL",
+"venue": "Banterra Center",
+"name": "Southern Illinois",
+"lat": 37.722062,
+"lon": -89.223664
+},
+"82": {
+"city": "Chicago",
+"state": "IL",
+"venue": "Credit Union 1 Arena",
+"name": "UIC",
+"lat": 41.837045,
+"lon": -87.684939
+},
+"2674": {
+"city": "Valparaiso",
+"state": "IN",
+"venue": "Athletics-Recreation Center",
+"name": "Valparaiso",
+"lat": 41.479812,
+"lon": -87.052273
+},
+"2287": {
+"city": "Normal",
+"state": "IL",
+"venue": "CEFCU Arena",
+"name": "Illinois State",
+"lat": 40.52014,
+"lon": -88.992234
+},
+"2181": {
+"city": "Des Moines",
+"state": "IA",
+"venue": "Knapp Center",
+"name": "Drake",
+"lat": 41.57259,
+"lon": -93.610243
+},
+"282": {
+"city": "Terre Haute",
+"state": "IN",
+"venue": "Hulman Center",
+"name": "Indiana State",
+"lat": 39.464152,
+"lon": -87.376036
+},
+"2460": {
+"city": "Cedar Falls",
+"state": "IA",
+"venue": "McLeod Center",
+"name": "Northern Iowa",
+"lat": 42.51907,
+"lon": -92.454009
+},
+"2253": {
+"city": "Phoenix",
+"state": "AZ",
+"venue": "Global Credit Union Arena",
+"name": "Grand Canyon",
+"lat": 33.572154,
+"lon": -112.090132
+},
+"2440": {
+"city": "Reno",
+"state": "NV",
+"venue": "Lawlor Events Center",
+"name": "Nevada",
+"lat": 39.549097,
+"lon": -119.849907
+},
+"167": {
+"city": "Albuquerque",
+"state": "NM",
+"venue": "The Pit",
+"name": "New Mexico",
+"lat": 35.10478,
+"lon": -106.646809
+},
+"23": {
+"city": "San Jose",
+"state": "CA",
+"venue": "Provident Credit Union Event Center",
+"name": "San Jos\u00e9 State",
+"lat": 37.296011,
+"lon": -121.814552
+},
+"2005": {
+"city": "Colorado Springs",
+"state": "CO",
+"venue": "Clune Arena",
+"name": "Air Force",
+"lat": 38.8339,
+"lon": -104.8214
+},
+"302": {
+"city": "Davis",
+"state": "CA",
+"venue": "University Credit Union Center",
+"name": "UC Davis",
+"lat": 38.556147,
+"lon": -121.737793
+},
+"2439": {
+"city": "Las Vegas",
+"state": "NV",
+"venue": "Thomas & Mack Center",
+"name": "UNLV",
+"lat": 36.233499,
+"lon": -115.264037
+},
+"2638": {
+"city": "El Paso",
+"state": "TX",
+"venue": "Don Haskins Center",
+"name": "UTEP",
+"lat": 31.84778,
+"lon": -106.431106
+},
+"2751": {
+"city": "Laramie",
+"state": "WY",
+"venue": "Arena-Auditorium",
+"name": "Wyoming",
+"lat": 41.305955,
+"lon": -105.608637
+},
+"2115": {
+"city": "New Britain",
+"state": "CT",
+"venue": "Detrick Gymnasium",
+"name": "Central Connecticut",
+"lat": 41.676555,
+"lon": -72.786161
+},
+"2130": {
+"city": "Chicago",
+"state": "IL",
+"venue": "Jones Convocation Center",
+"name": "Chicago State",
+"lat": 41.837045,
+"lon": -87.684939
+},
+"161": {
+"city": "Hackensack",
+"state": "NJ",
+"venue": "Bogota Savings Bank Center",
+"name": "Fairleigh Dickinson",
+"lat": 40.889398,
+"lon": -74.045698
+},
+"2330": {
+"city": "Syracuse",
+"state": "NY",
+"venue": "Ted Grant Court",
+"name": "Le Moyne",
+"lat": 43.040998,
+"lon": -76.143554
+},
+"2385": {
+"city": "Erie",
+"state": "PA",
+"venue": "Mercyhurst Athletic Center",
+"name": "Mercyhurst",
+"lat": 42.116594,
+"lon": -80.073503
+},
+"2441": {
+"city": "West Haven",
+"state": "CT",
+"venue": "Jeffery P. Hazell Athletics Center",
+"name": "New Haven",
+"lat": 41.272121,
+"lon": -72.967497
+},
+"2565": {
+"city": "Edwardsville",
+"state": "IL",
+"venue": "First Community Arena",
+"name": "SIU Edwardsville",
+"lat": 38.790835,
+"lon": -89.988605
+},
+"2546": {
+"city": "Cape Girardeau",
+"state": "MO",
+"venue": "Show Me Center",
+"name": "Southeast Missouri State",
+"lat": 37.309389,
+"lon": -89.558359
+},
+"2197": {
+"city": "Charleston",
+"state": "IL",
+"venue": "Groniger Arena",
+"name": "Eastern Illinois",
+"lat": 39.48483,
+"lon": -88.177609
+},
+"2413": {
+"city": "Morehead",
+"state": "KY",
+"venue": "Ellis T. Johnson Arena",
+"name": "Morehead State",
+"lat": 38.190026,
+"lon": -83.449072
+},
+"88": {
+"city": "Evansville",
+"state": "IN",
+"venue": "Liberty Arena (IN)",
+"name": "Southern Indiana",
+"lat": 37.987737,
+"lon": -87.534705
+},
+"2630": {
+"city": "Martin",
+"state": "TN",
+"venue": "Kathleen and Tom Elam Center",
+"name": "UT Martin",
+"lat": 36.337885,
+"lon": -88.851365
+},
+"2710": {
+"city": "Macomb",
+"state": "IL",
+"venue": "Western Hall",
+"name": "Western Illinois",
+"lat": 40.470149,
+"lon": -90.683114
+},
+"36": {
+"city": "Fort Collins",
+"state": "CO",
+"venue": "Moby Arena",
+"name": "Colorado State",
+"lat": 40.548216,
+"lon": -105.064833
+},
+"278": {
+"city": "Fresno",
+"state": "CA",
+"venue": "Save Mart Center",
+"name": "Fresno State",
+"lat": 36.782684,
+"lon": -119.793359
+},
+"2250": {
+"city": "Spokane",
+"state": "WA",
+"venue": "McCarthey Athletic Center",
+"name": "Gonzaga",
+"lat": 47.666935,
+"lon": -117.433322
+},
+"204": {
+"city": "Corvallis",
+"state": "OR",
+"venue": "Gill Coliseum",
+"name": "Oregon State",
+"lat": 44.569949,
+"lon": -123.278285
+},
+"326": {
+"city": "San Marcos",
+"state": "TX",
+"venue": "Strahan Arena at the University Events Center",
+"name": "Texas State",
+"lat": 29.87361,
+"lon": -97.936725
+},
+"328": {
+"city": "Logan",
+"state": "UT",
+"venue": "Dee Glen Smith Spectrum",
+"name": "Utah State",
+"lat": 41.740256,
+"lon": -111.841764
+},
+"265": {
+"city": "Pullman",
+"state": "WA",
+"venue": "Beasley Coliseum",
+"name": "Washington State",
+"lat": 46.733126,
+"lon": -117.168277
+},
+"21": {
+"city": "San Diego",
+"state": "CA",
+"venue": "Viejas Arena",
+"name": "San Diego State",
+"lat": 32.814977,
+"lon": -117.135562
+},
+"104": {
+"city": "Boston",
+"state": "MA",
+"venue": "Case Gym",
+"name": "Boston University",
+"lat": 42.338551,
+"lon": -71.018253
+},
+"44": {
+"city": "Washington",
+"state": "DC",
+"venue": "Bender Arena",
+"name": "American University",
+"lat": 38.904247,
+"lon": -77.016517
+},
+"349": {
+"city": "West Point",
+"state": "NY",
+"venue": "Christl Arena",
+"name": "Army",
+"lat": 41.3915,
+"lon": -73.956
+},
+"2083": {
+"city": "Lewisburg",
+"state": "PA",
+"venue": "Sojka Pavilion",
+"name": "Bucknell",
+"lat": 40.9645,
+"lon": -76.8844
+},
+"2142": {
+"city": "Hamilton",
+"state": "NY",
+"venue": "Cotterell Court",
+"name": "Colgate",
+"lat": 42.828457,
+"lon": -75.553015
+},
+"322": {
+"city": "Easton",
+"state": "PA",
+"venue": "Kirby Sports Center",
+"name": "Lafayette",
+"lat": 40.685971,
+"lon": -75.218548
+},
+"2329": {
+"city": "Bethlehem",
+"state": "PA",
+"venue": "Stabler Arena",
+"name": "Lehigh",
+"lat": 40.626424,
+"lon": -75.367898
+},
+"2352": {
+"city": "Baltimore",
+"state": "MD",
+"venue": "Reitz Arena",
+"name": "Loyola Maryland",
+"lat": 39.300032,
+"lon": -76.610476
+},
+"107": {
+"city": "Worcester",
+"state": "MA",
+"venue": "Hart Center Arena",
+"name": "Holy Cross",
+"lat": 42.269478,
+"lon": -71.807783
+},
+"2426": {
+"city": "Annapolis",
+"state": "MD",
+"venue": "Alumni Hall (Navy)",
+"name": "Navy",
+"lat": 38.9784,
+"lon": -76.4922
+},
+"57": {
+"city": "Gainesville",
+"state": "FL",
+"venue": "Stephen C. O'Connell Center",
+"name": "Florida",
+"lat": 29.679537,
+"lon": -82.346793
+},
+"145": {
+"city": "Oxford",
+"state": "MS",
+"venue": "The Sandy and John Black Pavilion at Ole Miss",
+"name": "Ole Miss",
+"lat": 34.351262,
+"lon": -89.536981
+},
+"344": {
+"city": "Starkville",
+"state": "MS",
+"venue": "Humphrey Coliseum",
+"name": "Mississippi State",
+"lat": 33.463261,
+"lon": -88.827796
+},
+"251": {
+"city": "Austin",
+"state": "TX",
+"venue": "Moody Center",
+"name": "Texas",
+"lat": 30.298622,
+"lon": -97.754134
+},
+"333": {
+"city": "Tuscaloosa",
+"state": "AL",
+"venue": "Coleman Coliseum",
+"name": "Alabama",
+"lat": 33.234404,
+"lon": -87.5283
+},
+"201": {
+"city": "Norman",
+"state": "OK",
+"venue": "Lloyd Noble Center",
+"name": "Oklahoma",
+"lat": 35.240569,
+"lon": -97.345299
+},
+"8": {
+"city": "Fayetteville",
+"state": "AR",
+"venue": "Bud Walton Arena",
+"name": "Arkansas",
+"lat": 36.071455,
+"lon": -94.166564
+},
+"2": {
+"city": "Auburn",
+"state": "AL",
+"venue": "Neville Arena",
+"name": "Auburn",
+"lat": 32.607806,
+"lon": -85.494746
+},
+"99": {
+"city": "Baton Rouge",
+"state": "LA",
+"venue": "Pete Maravich Assembly Center",
+"name": "LSU",
+"lat": 30.440443,
+"lon": -91.133166
+},
+"142": {
+"city": "Columbia",
+"state": "MO",
+"venue": "Mizzou Arena",
+"name": "Missouri",
+"lat": 38.94729,
+"lon": -92.326387
+},
+"2579": {
+"city": "Columbia",
+"state": "SC",
+"venue": "Colonial Life Arena",
+"name": "South Carolina",
+"lat": 34.040519,
+"lon": -80.906099
+},
+"2633": {
+"city": "Knoxville",
+"state": "TN",
+"venue": "Food City Center",
+"name": "Tennessee",
+"lat": 35.97068,
+"lon": -83.94927
+},
+"245": {
+"city": "College Station",
+"state": "TX",
+"venue": "Reed Arena",
+"name": "Texas A&M",
+"lat": 30.58516,
+"lon": -96.29636
+},
+"231": {
+"city": "Greenville",
+"state": "SC",
+"venue": "Timmons Arena",
+"name": "Furman",
+"lat": 34.836902,
+"lon": -82.362997
+},
+"2535": {
+"city": "Homewood",
+"state": "AL",
+"venue": "Pete Hanna Center",
+"name": "Samford",
+"lat": 33.45855,
+"lon": -86.80965
+},
+"2678": {
+"city": "Lexington",
+"state": "VA",
+"venue": "Cameron Hall",
+"name": "VMI",
+"lat": 37.782332,
+"lon": -79.44432
+},
+"236": {
+"city": "Chattanooga",
+"state": "TN",
+"venue": "McKenzie Arena",
+"name": "Chattanooga",
+"lat": 35.065958,
+"lon": -85.248386
+},
+"2193": {
+"city": "Johnson City",
+"state": "TN",
+"venue": "Freedom Hall (TN)",
+"name": "East Tennessee State",
+"lat": 36.342325,
+"lon": -82.380915
+},
+"2635": {
+"city": "Cookeville",
+"state": "TN",
+"venue": "Hooper Eblen Center",
+"name": "Tennessee Tech",
+"lat": 36.146926,
+"lon": -85.512653
+},
+"2643": {
+"city": "Charleston",
+"state": "SC",
+"venue": "McAlister Field House",
+"name": "The Citadel",
+"lat": 32.828017,
+"lon": -79.972896
+},
+"2430": {
+"city": "Greensboro",
+"state": "NC",
+"venue": "First Horizon Coliseum",
+"name": "UNC Greensboro",
+"lat": 36.09485,
+"lon": -79.823624
+},
+"2717": {
+"city": "Cullowhee",
+"state": "NC",
+"venue": "Ramsey Center",
+"name": "Western Carolina",
+"lat": 35.309726,
+"lon": -83.181548
+},
+"2747": {
+"city": "Spartanburg",
+"state": "SC",
+"venue": "Jerry Richardson Indoor Stadium",
+"name": "Wofford",
+"lat": 34.945627,
+"lon": -81.925944
+},
+"2837": {
+"city": "Commerce",
+"state": "TX",
+"venue": "The Field House",
+"name": "East Texas A&M",
+"lat": 33.240992,
+"lon": -95.898869
+},
+"2320": {
+"city": "Beaumont",
+"state": "TX",
+"venue": "Montagne Center",
+"name": "Lamar",
+"lat": 30.084912,
+"lon": -94.14533
+},
+"2377": {
+"city": "Lake Charles",
+"state": "LA",
+"venue": "Townsley Law Arena",
+"name": "McNeese",
+"lat": 30.19902,
+"lon": -93.210835
+},
+"2447": {
+"city": "Thibodaux",
+"state": "LA",
+"venue": "David R. Stopher Gymnasium",
+"name": "Nicholls",
+"lat": 29.794874,
+"lon": -90.814578
+},
+"2617": {
+"city": "Nacogdoches",
+"state": "TX",
+"venue": "William R. Johnson Coliseum",
+"name": "Stephen F. Austin",
+"lat": 31.612364,
+"lon": -94.652046
+},
+"292": {
+"city": "Edinburg",
+"state": "TX",
+"venue": "UTRGV Fieldhouse",
+"name": "UT Rio Grande Valley",
+"lat": 26.318285,
+"lon": -98.153449
+},
+"2916": {
+"city": "San Antonio",
+"state": "TX",
+"venue": "McDermott Center",
+"name": "Incarnate Word",
+"lat": 29.462809,
+"lon": -98.524635
+},
+"2466": {
+"city": "Natchitoches",
+"state": "LA",
+"venue": "Prather Coliseum",
+"name": "Northwestern State",
+"lat": 31.734775,
+"lon": -93.100942
+},
+"2277": {
+"city": "Houston",
+"state": "TX",
+"venue": "Sharp Gymnasium",
+"name": "Houston Christian",
+"lat": 29.785743,
+"lon": -95.388806
+},
+"357": {
+"city": "Corpus Christi",
+"state": "TX",
+"venue": "Hilliard Center",
+"name": "Texas A&M-Corpus Christi",
+"lat": 27.754252,
+"lon": -97.173385
+},
+"2443": {
+"city": "New Orleans",
+"state": "LA",
+"venue": "Lakefront Arena",
+"name": "LSU New Orleans",
+"lat": 30.05342,
+"lon": -89.934502
+},
+"2545": {
+"city": "Hammond",
+"state": "LA",
+"venue": "University Center",
+"name": "SE Louisiana",
+"lat": 30.50565,
+"lon": -90.456493
+},
+"2010": {
+"city": "Huntsville",
+"state": "AL",
+"venue": "Event Center",
+"name": "Alabama A&M",
+"lat": 34.69772,
+"lon": -86.67667
+},
+"2755": {
+"city": "Grambling",
+"state": "LA",
+"venue": "Fredrick C. Hobdy Assembly Center",
+"name": "Grambling",
+"lat": 32.526332,
+"lon": -92.708019
+},
+"2504": {
+"city": "Prairie View",
+"state": "TX",
+"venue": "William J. Nicks Building",
+"name": "Prairie View A&M",
+"lat": 30.0933,
+"lon": -95.9877
+},
+"2016": {
+"city": "Lorman",
+"state": "MS",
+"venue": "Davey L. Whitney Complex",
+"name": "Alcorn State",
+"lat": 31.8724,
+"lon": -91.0518
+},
+"2065": {
+"city": "Daytona Beach",
+"state": "FL",
+"venue": "Moore Gymnasium (FL)",
+"name": "Bethune-Cookman",
+"lat": 29.19071,
+"lon": -81.097083
+},
+"50": {
+"city": "Tallahassee",
+"state": "FL",
+"venue": "Al Lawson Center",
+"name": "Florida A&M",
+"lat": 30.453529,
+"lon": -84.252272
+},
+"2296": {
+"city": "Jackson",
+"state": "MS",
+"venue": "Lee E. Williams Athletics and Assembly Center",
+"name": "Jackson State",
+"lat": 32.315834,
+"lon": -90.21285
+},
+"2582": {
+"city": "Baton Rouge",
+"state": "LA",
+"venue": "F.G. Clark Activity Center",
+"name": "Southern",
+"lat": 30.440443,
+"lon": -91.133166
+},
+"2011": {
+"city": "Montgomery",
+"state": "AL",
+"venue": "Dunn-Oliver Acadome",
+"name": "Alabama State",
+"lat": 32.348503,
+"lon": -86.267307
+},
+"2640": {
+"city": "Houston",
+"state": "TX",
+"venue": "H&PE Arena",
+"name": "Texas Southern",
+"lat": 29.785743,
+"lon": -95.388806
+},
+"2029": {
+"city": "Pine Bluff",
+"state": "AR",
+"venue": "H.O. Clemmons Arena",
+"name": "Arkansas-Pine Bluff",
+"lat": 34.211591,
+"lon": -92.017555
+},
+"2400": {
+"city": "Itta Bena",
+"state": "MS",
+"venue": "R.W. Harrison HPER Complex",
+"name": "Mississippi Valley State",
+"lat": 33.4951,
+"lon": -90.3198
+},
+"2449": {
+"city": "Fargo",
+"state": "ND",
+"venue": "Scheels Center",
+"name": "North Dakota State",
+"lat": 46.8647,
+"lon": -96.82908
+},
+"2437": {
+"city": "Omaha",
+"state": "NE",
+"venue": "Baxter Arena",
+"name": "Omaha",
+"lat": 41.262705,
+"lon": -96.053475
+},
+"233": {
+"city": "Vermillion",
+"state": "SD",
+"venue": "Sanford Coyote Sports Center",
+"name": "South Dakota",
+"lat": 42.781726,
+"lon": -96.925636
+},
+"140": {
+"city": "Kansas City",
+"state": "MO",
+"venue": "Swinney Center",
+"name": "Kansas City",
+"lat": 39.125155,
+"lon": -94.550313
+},
+"155": {
+"city": "Grand Forks",
+"state": "ND",
+"venue": "Betty Engelstad Sioux Center",
+"name": "North Dakota",
+"lat": 47.919595,
+"lon": -97.087328
+},
+"2571": {
+"city": "Brookings",
+"state": "SD",
+"venue": "First Bank & Trust Arena",
+"name": "South Dakota State",
+"lat": 44.303364,
+"lon": -96.787339
+},
+"198": {
+"city": "Tulsa",
+"state": "OK",
+"venue": "Mabee Center",
+"name": "Oral Roberts",
+"lat": 36.127949,
+"lon": -95.902316
+},
+"2026": {
+"city": "Boone",
+"state": "NC",
+"venue": "Holmes Convocation Center",
+"name": "App State",
+"lat": 36.213842,
+"lon": -81.665197
+},
+"2032": {
+"city": "Jonesboro",
+"state": "AR",
+"venue": "First National Bank Arena",
+"name": "Arkansas State",
+"lat": 35.819755,
+"lon": -90.679033
+},
+"290": {
+"city": "Statesboro",
+"state": "GA",
+"venue": "Jack and Ruth Ann Hill Convocation Center",
+"name": "Georgia Southern",
+"lat": 32.437726,
+"lon": -81.775637
+},
+"2348": {
+"city": "Ruston",
+"state": "LA",
+"venue": "Thomas Assembly Center",
+"name": "Louisiana Tech",
+"lat": 32.532986,
+"lon": -92.635327
+},
+"276": {
+"city": "Huntington",
+"state": "WV",
+"venue": "Cam Henderson Center",
+"name": "Marshall",
+"lat": 38.410651,
+"lon": -82.434689
+},
+"295": {
+"city": "Norfolk",
+"state": "VA",
+"venue": "Chartway Arena",
+"name": "Old Dominion",
+"lat": 36.923015,
+"lon": -76.244641
+},
+"2572": {
+"city": "Hattiesburg",
+"state": "MS",
+"venue": "Reed Green Coliseum",
+"name": "Southern Miss",
+"lat": 31.307305,
+"lon": -89.317434
+},
+"324": {
+"city": "Conway",
+"state": "SC",
+"venue": "The HTC Center",
+"name": "Coastal Carolina",
+"lat": 33.834533,
+"lon": -79.049173
+},
+"2247": {
+"city": "Atlanta",
+"state": "GA",
+"venue": "GSU Convocation Center",
+"name": "Georgia State",
+"lat": 33.762909,
+"lon": -84.422675
+},
+"256": {
+"city": "Harrisonburg",
+"state": "VA",
+"venue": "Atlantic Union Bank Center",
+"name": "James Madison",
+"lat": 38.436255,
+"lon": -78.873303
+},
+"309": {
+"city": "Lafayette",
+"state": "LA",
+"venue": "Cajundome",
+"name": "Louisiana",
+"lat": 30.2056,
+"lon": -92.028058
+},
+"6": {
+"city": "Mobile",
+"state": "AL",
+"venue": "Mitchell Center",
+"name": "South Alabama",
+"lat": 30.668246,
+"lon": -88.107853
+},
+"2653": {
+"city": "Troy",
+"state": "AL",
+"venue": "Trojan Arena",
+"name": "Troy",
+"lat": 31.80196,
+"lon": -85.96713
+},
+"2433": {
+"city": "Monroe",
+"state": "LA",
+"venue": "b1Bank Fant Coliseum",
+"name": "UL Monroe",
+"lat": 32.518986,
+"lon": -92.07718
+},
+"2046": {
+"city": "Clarksville",
+"state": "TN",
+"venue": "F&M Bank Arena",
+"name": "Austin Peay",
+"lat": 36.56643,
+"lon": -87.345216
+},
+"2110": {
+"city": "Conway",
+"state": "AR",
+"venue": "Farris Center",
+"name": "Central Arkansas",
+"lat": 35.074404,
+"lon": -92.467004
+},
+"2198": {
+"city": "Richmond",
+"state": "KY",
+"venue": "Baptist Health Arena",
+"name": "Eastern Kentucky",
+"lat": 37.729145,
+"lon": -84.299364
+},
+"2453": {
+"city": "Florence",
+"state": "AL",
+"venue": "CB&S Bank Arena at Flowers Hall",
+"name": "North Alabama",
+"lat": 34.82981,
+"lon": -87.662202
+},
+"2627": {
+"city": "Stephenville",
+"state": "TX",
+"venue": "EECU Center",
+"name": "Tarleton State",
+"lat": 32.214544,
+"lon": -98.219885
+},
+"250": {
+"city": "Arlington",
+"state": "TX",
+"venue": "College Park Center",
+"name": "UT Arlington",
+"lat": 32.700708,
+"lon": -97.124691
+},
+"2000": {
+"city": "Abilene",
+"state": "TX",
+"venue": "Moody Coliseum (Abilene)",
+"name": "Abilene Christian",
+"lat": 32.454514,
+"lon": -99.738147
+},
+"2031": {
+"city": "Little Rock",
+"state": "AR",
+"venue": "Jack Stephens Center",
+"name": "Little Rock",
+"lat": 34.725393,
+"lon": -92.358556
+},
+"2698": {
+"city": "Carrollton",
+"state": "GA",
+"venue": "The Coliseum",
+"name": "West Georgia",
+"lat": 33.581847,
+"lon": -85.083333
+},
+"2501": {
+"city": "Portland",
+"state": "OR",
+"venue": "Chiles Center",
+"name": "Portland",
+"lat": 45.536951,
+"lon": -122.649971
+},
+"2608": {
+"city": "Moraga",
+"state": "CA",
+"venue": "University Credit Union Pavilion",
+"name": "Saint Mary's",
+"lat": 37.845693,
+"lon": -122.123217
+},
+"301": {
+"city": "San Diego",
+"state": "CA",
+"venue": "Jenny Craig Pavilion",
+"name": "San Diego",
+"lat": 32.814977,
+"lon": -117.135562
+},
+"2539": {
+"city": "San Francisco",
+"state": "CA",
+"venue": "The Sobrato Center",
+"name": "San Francisco",
+"lat": 37.727239,
+"lon": -123.032229
+},
+"2541": {
+"city": "Santa Clara",
+"state": "CA",
+"venue": "Leavey Center",
+"name": "Santa Clara",
+"lat": 37.364621,
+"lon": -121.967973
+},
+"2172": {
+"city": "Denver",
+"state": "CO",
+"venue": "Hamilton Gymnasium",
+"name": "Denver",
+"lat": 39.76185,
+"lon": -104.881105
+},
+"2492": {
+"city": "Malibu",
+"state": "CA",
+"venue": "Firestone Fieldhouse",
+"name": "Pepperdine",
+"lat": 34.02586,
+"lon": -118.759643
+},
+"2351": {
+"city": "Los Angeles",
+"state": "CA",
+"venue": "Gersten Pavilion",
+"name": "Loyola Marymount",
+"lat": 34.019394,
+"lon": -118.410825
+},
+"2547": {
+"city": "Seattle",
+"state": "WA",
+"venue": "Redhawk Center",
+"name": "Seattle U",
+"lat": 47.619335,
+"lon": -122.351538
+},
+"279": {
+"city": "Stockton",
+"state": "CA",
+"venue": "Alex G. Spanos Center",
+"name": "Pacific",
+"lat": 37.976553,
+"lon": -121.308598
+},
+"2230": {
+"city": "Bronx",
+"state": "NY",
+"venue": "Rose Hill Gym",
+"name": "Fordham",
+"lat": 40.861,
+"lon": -73.8855
+},
+"179": {
+"city": "Saint Bonaventure",
+"state": "NY",
+"venue": "Reilly Center",
+"name": "St. Bonaventure",
+"lat": 42.0795,
+"lon": -78.4753
+},
+"288": {
+"city": "Nashville",
+"state": "TN",
+"venue": "Allen Arena",
+"name": "Lipscomb",
+"lat": 36.1627,
+"lon": -86.7816
+},
+"2086": {
+"city": "Indianapolis",
+"state": "IN",
+"venue": "Hinkle Fieldhouse",
+"name": "Butler",
+"lat": 39.7684,
+"lon": -86.1581
+},
+"2599": {
+"city": "Queens",
+"state": "NY",
+"venue": "Carnesecca Arena",
+"name": "St. John's",
+"lat": 40.7223,
+"lon": -73.7949
+},
+"164": {
+"city": "Piscataway",
+"state": "NJ",
+"venue": "Jersey Mike\u2019s Arena",
+"name": "Rutgers",
+"lat": 40.5237,
+"lon": -74.4636
+},
+"2463": {
+"city": "Northridge",
+"state": "CA",
+"venue": "Premier America Credit Union Arena",
+"name": "Cal State Northridge",
+"lat": 34.24,
+"lon": -118.5291
+},
+"85": {
+"city": "Indianapolis",
+"state": "IN",
+"venue": "James T. Morris Arena",
+"name": "IU Indianapolis",
+"lat": 39.7684,
+"lon": -86.1581
+},
+"2523": {
+"city": "Moon Township",
+"state": "PA",
+"venue": "UPMC Events Center",
+"name": "Robert Morris",
+"lat": 40.5165,
+"lon": -80.2156
+},
+"2771": {
+"city": "North Andover",
+"state": "MA",
+"venue": "Lawler Arena",
+"name": "Merrimack",
+"lat": 42.667,
+"lon": -71.1253
+},
+"2363": {
+"city": "Riverdale",
+"state": "NY",
+"venue": "Draddy Gymnasium",
+"name": "Manhattan",
+"lat": 40.8898,
+"lon": -73.9067
+},
+"2057": {
+"city": "Nashville",
+"state": "TN",
+"venue": "Curb Event Center Arena",
+"name": "Belmont",
+"lat": 36.1627,
+"lon": -86.7816
+},
+"62": {
+"city": "Honolulu",
+"state": "HI",
+"venue": "Stan Sheriff Center",
+"name": "Hawai'i",
+"lat": 21.2969,
+"lon": -157.8171
+},
+"284": {
+"city": "South Easton",
+"state": "MA",
+"venue": "Merkert Gymnasium",
+"name": "Stonehill",
+"lat": 42.0298,
+"lon": -71.092
+},
+"112358": {
+"city": "Brooklyn",
+"state": "NY",
+"venue": "Brooklyn Athletic Center",
+"name": "Long Island University",
+"lat": 40.6904,
+"lon": -73.9817
+},
+"2681": {
+"city": "Staten Island",
+"state": "NY",
+"venue": "Spiro Sports Center",
+"name": "Wagner",
+"lat": 40.6197,
+"lon": -74.1028
+},
+"2815": {
+"city": "Saint Charles",
+"state": "MO",
+"venue": "Hyland Arena",
+"name": "Lindenwood",
+"lat": 38.7881,
+"lon": -90.4974
+},
+"2634": {
+"city": "Nashville",
+"state": "TN",
+"venue": "Gentry Center",
+"name": "Tennessee State",
+"lat": 36.1627,
+"lon": -86.7816
+},
+"68": {
+"city": "Boise",
+"state": "ID",
+"venue": "ExtraMile Arena",
+"name": "Boise State",
+"lat": 43.615,
+"lon": -116.2023
+},
+"61": {
+"city": "Athens",
+"state": "GA",
+"venue": "Stegeman Coliseum",
+"name": "Georgia",
+"lat": 33.948,
+"lon": -83.3773
+},
+"238": {
+"city": "Nashville",
+"state": "TN",
+"venue": "Memorial Gymnasium (TN)",
+"name": "Vanderbilt",
+"lat": 36.1627,
+"lon": -86.7816
+},
+"96": {
+"city": "Lexington",
+"state": "KY",
+"venue": "Rupp Arena",
+"name": "Kentucky",
+"lat": 38.0406,
+"lon": -84.5037
+},
+"2382": {
+"city": "Macon",
+"state": "GA",
+"venue": "Hawkins Arena",
+"name": "Mercer",
+"lat": 32.8288,
+"lon": -83.6499
+},
+"2900": {
+"city": "Saint Paul",
+"state": "MN",
+"venue": "Lee & Penny Anderson Arena",
+"name": "St. Thomas",
+"lat": 44.944,
+"lon": -93.1915
+}
+}

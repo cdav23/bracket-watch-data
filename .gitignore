@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+feed/
+tools/logo_cache/
+tools/logo_cache_dark/
+*.log
+*.bak

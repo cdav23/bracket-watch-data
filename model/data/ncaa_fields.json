@@ -1,0 +1,5644 @@
+{
+"m": {
+"2021": [
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia",
+"id": "258",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Missouri",
+"id": "142",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "VCU",
+"id": "2670",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Wichita State",
+"id": "2724",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UC Santa Barbara",
+"id": "2540",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Ohio",
+"id": "195",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Eastern Washington",
+"id": "331",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Grand Canyon",
+"id": "2253",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Appalachian State",
+"id": "2026",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "St. Bonaventure",
+"id": "179",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgetown",
+"id": "46",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNC Greensboro",
+"id": "2430",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Abilene Christian",
+"id": "2000",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iona",
+"id": "314",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Mount St. Mary's",
+"id": "116",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas Southern",
+"id": "2640",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida",
+"id": "57",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Wisconsin",
+"id": "275",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah State",
+"id": "328",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Winthrop",
+"id": "2737",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "North Texas",
+"id": "249",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colgate",
+"id": "2142",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Oral Roberts",
+"id": "198",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Hartford",
+"id": "42",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma State",
+"id": "197",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 6,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Clemson",
+"id": "228",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Loyola Chicago",
+"id": "2350",
+"seed": 8,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Georgia Tech",
+"id": "59",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Rutgers",
+"id": "164",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Syracuse",
+"id": "183",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon State",
+"id": "204",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Liberty",
+"id": "2335",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Morehead State",
+"id": "2413",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Cleveland State",
+"id": "325",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Drexel",
+"id": "2182",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2022": [
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Boise State",
+"id": "68",
+"seed": 8,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Memphis",
+"id": "235",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Davidson",
+"id": "2166",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Rutgers",
+"id": "164",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "New Mexico State",
+"id": "166",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Montana State",
+"id": "147",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Cal State Fullerton",
+"id": "2239",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Georgia State",
+"id": "2247",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Saint Mary's",
+"id": "2608",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Murray State",
+"id": "93",
+"seed": 7,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "San Francisco",
+"id": "2539",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Wyoming",
+"id": "2751",
+"seed": 12,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 12,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Akron",
+"id": "2006",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Yale",
+"id": "43",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Saint Peter's",
+"id": "2612",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colorado State",
+"id": "36",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Seton Hall",
+"id": "2550",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Loyola Chicago",
+"id": "2350",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UAB",
+"id": "5",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Chattanooga",
+"id": "236",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Longwood",
+"id": "2344",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Delaware",
+"id": "48",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Wright State",
+"id": "2750",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Bryant",
+"id": "2803",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Auburn",
+"id": "2",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Wisconsin",
+"id": "275",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Providence",
+"id": "2507",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Miami (FL)",
+"id": "2390",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Richmond",
+"id": "257",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colgate",
+"id": "2142",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"id": "55",
+"school": "Jacksonville State",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas Southern",
+"id": "2640",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas A&M\u2013Corpus Christi",
+"id": "357",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2023": [
+{
+"school": "Alabama",
+"id": "333",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia",
+"id": "258",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Missouri",
+"id": "142",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah State",
+"id": "328",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Charleston",
+"id": "232",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Furman",
+"id": "231",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UC Santa Barbara",
+"id": "2540",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas A&M\u2013Corpus Christi",
+"id": "357",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Southeast Missouri State",
+"id": "2546",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kansas State",
+"id": "2306",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Memphis",
+"id": "235",
+"seed": 8,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Florida Atlantic",
+"id": "2226",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Providence",
+"id": "2507",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oral Roberts",
+"id": "198",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Louisiana",
+"id": "309",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Montana State",
+"id": "147",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas Southern",
+"id": "2640",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairleigh Dickinson",
+"id": "161",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Xavier",
+"id": "2752",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Miami (FL)",
+"id": "2390",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Auburn",
+"id": "2",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Penn State",
+"id": "213",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Mississippi State",
+"id": "344",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Pittsburgh",
+"id": "221",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kent State",
+"id": "2309",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kennesaw State",
+"id": "338",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colgate",
+"id": "2142",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Northern Kentucky",
+"id": "94",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Saint Mary's",
+"id": "2608",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Northwestern",
+"id": "77",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Boise State",
+"id": "68",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona State",
+"id": "9",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nevada",
+"id": "2440",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "VCU",
+"id": "2670",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iona",
+"id": "314",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Grand Canyon",
+"id": "2253",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNC Asheville",
+"id": "2427",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Howard",
+"id": "47",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2024": [
+{
+"school": "UConn",
+"id": "41",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Auburn",
+"id": "2",
+"seed": 4,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Washington State",
+"id": "265",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida Atlantic",
+"id": "2226",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Northwestern",
+"id": "77",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Duquesne",
+"id": "2184",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UAB",
+"id": "5",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Yale",
+"id": "43",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Morehead State",
+"id": "2413",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stetson",
+"id": "56",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Saint Mary's",
+"id": "2608",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Clemson",
+"id": "228",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Dayton",
+"id": "2168",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Mississippi State",
+"id": "344",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nevada",
+"id": "2440",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "New Mexico",
+"id": "167",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Grand Canyon",
+"id": "2253",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Charleston",
+"id": "232",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colgate",
+"id": "2142",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Long Beach State",
+"id": "299",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Howard",
+"id": "47",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Wagner",
+"id": "2681",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Wisconsin",
+"id": "275",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida",
+"id": "57",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Boise State",
+"id": "68",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "James Madison",
+"id": "256",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Oakland",
+"id": "2473",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Western Kentucky",
+"id": "98",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Longwood",
+"id": "2344",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah State",
+"id": "328",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia",
+"id": "258",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado State",
+"id": "36",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "McNeese",
+"id": "2377",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Samford",
+"id": "2535",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Akron",
+"id": "2006",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Saint Peter's",
+"id": "2612",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Montana State",
+"id": "147",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Grambling State",
+"id": "2755",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2025": [
+{
+"school": "Duke",
+"id": "150",
+"seed": 1,
+"overall": 2,
+"berth": "auto"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 2,
+"overall": 6,
+"berth": "at"
+},
+{
+"school": "Wisconsin",
+"id": "275",
+"seed": 3,
+"overall": 12,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 4,
+"overall": 16,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 5,
+"overall": 19,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 6,
+"overall": 21,
+"berth": "at"
+},
+{
+"school": "Saint Mary's",
+"id": "2608",
+"seed": 7,
+"overall": 27,
+"berth": "at"
+},
+{
+"school": "Mississippi State",
+"id": "344",
+"seed": 8,
+"overall": 32,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 9,
+"overall": 35,
+"berth": "at"
+},
+{
+"school": "Vanderbilt",
+"id": "238",
+"seed": 10,
+"overall": 39,
+"berth": "at"
+},
+{
+"school": "VCU",
+"id": "2670",
+"seed": 11,
+"overall": 45,
+"berth": "auto"
+},
+{
+"school": "Liberty",
+"id": "2335",
+"seed": 12,
+"overall": 50,
+"berth": "auto"
+},
+{
+"school": "Akron",
+"id": "2006",
+"seed": 13,
+"overall": 53,
+"berth": "auto"
+},
+{
+"school": "Montana",
+"id": "149",
+"seed": 14,
+"overall": 58,
+"berth": "auto"
+},
+{
+"school": "Robert Morris",
+"id": "2523",
+"seed": 15,
+"overall": 59,
+"berth": "auto"
+},
+{
+"school": "American",
+"id": "44",
+"seed": 16,
+"overall": 65,
+"berth": "auto"
+},
+{
+"school": "Mount St. Mary's",
+"id": "116",
+"seed": 16,
+"overall": 66,
+"berth": "auto"
+},
+{
+"school": "Florida",
+"id": "57",
+"seed": 1,
+"overall": 4,
+"berth": "auto"
+},
+{
+"school": "St. John's",
+"id": "2599",
+"seed": 2,
+"overall": 8,
+"berth": "auto"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 3,
+"overall": 9,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 4,
+"overall": 15,
+"berth": "at"
+},
+{
+"school": "Memphis",
+"id": "235",
+"seed": 5,
+"overall": 20,
+"berth": "auto"
+},
+{
+"school": "Missouri",
+"id": "142",
+"seed": 6,
+"overall": 23,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 7,
+"overall": 28,
+"berth": "at"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 8,
+"overall": 31,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 9,
+"overall": 36,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 10,
+"overall": 37,
+"berth": "at"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 11,
+"overall": 44,
+"berth": "auto"
+},
+{
+"school": "Colorado State",
+"id": "36",
+"seed": 12,
+"overall": 48,
+"berth": "auto"
+},
+{
+"school": "Grand Canyon",
+"id": "2253",
+"seed": 13,
+"overall": 54,
+"berth": "auto"
+},
+{
+"school": "UNC Wilmington",
+"id": "350",
+"seed": 14,
+"overall": 57,
+"berth": "auto"
+},
+{
+"school": "Omaha",
+"id": "2437",
+"seed": 15,
+"overall": 61,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 16,
+"overall": 63,
+"berth": "auto"
+},
+{
+"school": "Auburn",
+"id": "2",
+"seed": 1,
+"overall": 1,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 2,
+"overall": 7,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 3,
+"overall": 10,
+"berth": "at"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 4,
+"overall": 13,
+"berth": "at"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 5,
+"overall": 17,
+"berth": "auto"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 6,
+"overall": 24,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 7,
+"overall": 26,
+"berth": "at"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 8,
+"overall": 29,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 9,
+"overall": 33,
+"berth": "at"
+},
+{
+"school": "New Mexico",
+"id": "167",
+"seed": 10,
+"overall": 38,
+"berth": "at"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 11,
+"overall": 43,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 11,
+"overall": 46,
+"berth": "at"
+},
+{
+"school": "UC San Diego",
+"id": "28",
+"seed": 12,
+"overall": 47,
+"berth": "auto"
+},
+{
+"school": "Yale",
+"id": "43",
+"seed": 13,
+"overall": 51,
+"berth": "auto"
+},
+{
+"school": "Lipscomb",
+"id": "288",
+"seed": 14,
+"overall": 55,
+"berth": "auto"
+},
+{
+"school": "Bryant",
+"id": "2803",
+"seed": 15,
+"overall": 62,
+"berth": "auto"
+},
+{
+"school": "Alabama State",
+"id": "2011",
+"seed": 16,
+"overall": 67,
+"berth": "auto"
+},
+{
+"school": "Saint Francis",
+"id": "2598",
+"seed": 16,
+"overall": 68,
+"berth": "auto"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 1,
+"overall": 3,
+"berth": "auto"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 2,
+"overall": 5,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 3,
+"overall": 11,
+"berth": "at"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 4,
+"overall": 14,
+"berth": "at"
+},
+{
+"school": "Clemson",
+"id": "228",
+"seed": 5,
+"overall": 18,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 6,
+"overall": 22,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 7,
+"overall": 25,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 8,
+"overall": 30,
+"berth": "auto"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 9,
+"overall": 34,
+"berth": "at"
+},
+{
+"school": "Utah State",
+"id": "328",
+"seed": 10,
+"overall": 40,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 11,
+"overall": 41,
+"berth": "at"
+},
+{
+"school": "Xavier",
+"id": "2752",
+"seed": 11,
+"overall": 42,
+"berth": "at"
+},
+{
+"school": "McNeese",
+"id": "2377",
+"seed": 12,
+"overall": 49,
+"berth": "auto"
+},
+{
+"school": "High Point",
+"id": "2272",
+"seed": 13,
+"overall": 52,
+"berth": "auto"
+},
+{
+"school": "Troy",
+"id": "2653",
+"seed": 14,
+"overall": 56,
+"berth": "auto"
+},
+{
+"school": "Wofford",
+"id": "2747",
+"seed": 15,
+"overall": 60,
+"berth": "auto"
+},
+{
+"school": "SIU Edwardsville",
+"id": "2565",
+"seed": 16,
+"overall": 64,
+"berth": "auto"
+}
+],
+"2026": [
+{
+"school": "Duke",
+"id": "150",
+"seed": 1,
+"overall": 1,
+"berth": "auto"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 2,
+"overall": 6,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 3,
+"overall": 9,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 4,
+"overall": 15,
+"berth": "at"
+},
+{
+"school": "St. John's",
+"id": "2599",
+"seed": 5,
+"overall": 18,
+"berth": "auto"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 6,
+"overall": 23,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 7,
+"overall": 28,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 8,
+"overall": 31,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 9,
+"overall": 34,
+"berth": "at"
+},
+{
+"school": "UCF",
+"id": "2116",
+"seed": 10,
+"overall": 38,
+"berth": "at"
+},
+{
+"school": "South Florida",
+"id": "58",
+"seed": 11,
+"overall": 46,
+"berth": "auto"
+},
+{
+"school": "Northern Iowa",
+"id": "2460",
+"seed": 12,
+"overall": 49,
+"berth": "auto"
+},
+{
+"school": "California Baptist",
+"id": "2856",
+"seed": 13,
+"overall": 51,
+"berth": "auto"
+},
+{
+"school": "North Dakota State",
+"id": "2449",
+"seed": 14,
+"overall": 55,
+"berth": "auto"
+},
+{
+"school": "Furman",
+"id": "231",
+"seed": 15,
+"overall": 61,
+"berth": "auto"
+},
+{
+"school": "Siena",
+"id": "2561",
+"seed": 16,
+"overall": 63,
+"berth": "auto"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 1,
+"overall": 2,
+"berth": "auto"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 2,
+"overall": 8,
+"berth": "auto"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 3,
+"overall": 11,
+"berth": "auto"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 4,
+"overall": 16,
+"berth": "auto"
+},
+{
+"school": "Wisconsin",
+"id": "275",
+"seed": 5,
+"overall": 20,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 6,
+"overall": 24,
+"berth": "at"
+},
+{
+"school": "Miami (FL)",
+"id": "193",
+"seed": 7,
+"overall": 27,
+"berth": "at"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 8,
+"overall": 30,
+"berth": "at"
+},
+{
+"school": "Utah State",
+"id": "328",
+"seed": 9,
+"overall": 33,
+"berth": "auto"
+},
+{
+"school": "Missouri",
+"id": "142",
+"seed": 10,
+"overall": 39,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 11,
+"overall": 42,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 11,
+"overall": 41,
+"berth": "at"
+},
+{
+"school": "High Point",
+"id": "2272",
+"seed": 12,
+"overall": 50,
+"berth": "auto"
+},
+{
+"school": "Hawaii",
+"id": "62",
+"seed": 13,
+"overall": 54,
+"berth": "auto"
+},
+{
+"school": "Kennesaw State",
+"id": "338",
+"seed": 14,
+"overall": 58,
+"berth": "auto"
+},
+{
+"school": "Queens",
+"id": "2511",
+"seed": 15,
+"overall": 62,
+"berth": "auto"
+},
+{
+"id": "112358",
+"school": "LIU",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Florida",
+"id": "57",
+"seed": 1,
+"overall": 4,
+"berth": "at"
+},
+{
+"school": "Houston",
+"id": "248",
+"seed": 2,
+"overall": 5,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 3,
+"overall": 10,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 4,
+"overall": 13,
+"berth": "at"
+},
+{
+"school": "Vanderbilt",
+"id": "238",
+"seed": 5,
+"overall": 17,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 6,
+"overall": 22,
+"berth": "at"
+},
+{
+"school": "Saint Mary's",
+"id": "2608",
+"seed": 7,
+"overall": 26,
+"berth": "at"
+},
+{
+"school": "Clemson",
+"id": "228",
+"seed": 8,
+"overall": 29,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 9,
+"overall": 36,
+"berth": "at"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 10,
+"overall": 40,
+"berth": "at"
+},
+{
+"school": "VCU",
+"id": "2670",
+"seed": 11,
+"overall": 45,
+"berth": "auto"
+},
+{
+"school": "McNeese",
+"id": "2377",
+"seed": 12,
+"overall": 47,
+"berth": "auto"
+},
+{
+"school": "Troy",
+"id": "2653",
+"seed": 13,
+"overall": 53,
+"berth": "auto"
+},
+{
+"school": "Penn",
+"id": "219",
+"seed": 14,
+"overall": 56,
+"berth": "auto"
+},
+{
+"school": "Idaho",
+"id": "70",
+"seed": 15,
+"overall": 60,
+"berth": "auto"
+},
+{
+"school": "Prairie View A&M",
+"id": "2504",
+"seed": 16,
+"overall": 68,
+"berth": "auto"
+},
+{
+"school": "Lehigh",
+"id": "2329",
+"seed": 16,
+"overall": 67,
+"berth": "auto"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 1,
+"overall": 3,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 2,
+"overall": 7,
+"berth": "at"
+},
+{
+"school": "Virginia",
+"id": "258",
+"seed": 3,
+"overall": 12,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 4,
+"overall": 14,
+"berth": "at"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 5,
+"overall": 19,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 6,
+"overall": 21,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 7,
+"overall": 25,
+"berth": "at"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 8,
+"overall": 32,
+"berth": "at"
+},
+{
+"school": "Saint Louis",
+"id": "139",
+"seed": 9,
+"overall": 35,
+"berth": "at"
+},
+{
+"school": "Santa Clara",
+"id": "2541",
+"seed": 10,
+"overall": 37,
+"berth": "at"
+},
+{
+"school": "Miami (OH)",
+"id": "2390",
+"seed": 11,
+"overall": 44,
+"berth": "at"
+},
+{
+"school": "SMU",
+"id": "2567",
+"seed": 11,
+"overall": 43,
+"berth": "at"
+},
+{
+"school": "Akron",
+"id": "2006",
+"seed": 12,
+"overall": 48,
+"berth": "auto"
+},
+{
+"school": "Hofstra",
+"id": "2275",
+"seed": 13,
+"overall": 52,
+"berth": "auto"
+},
+{
+"school": "Wright State",
+"id": "2750",
+"seed": 14,
+"overall": 57,
+"berth": "auto"
+},
+{
+"school": "Tennessee State",
+"id": "2634",
+"seed": 15,
+"overall": 59,
+"berth": "auto"
+},
+{
+"school": "UMBC",
+"id": "2378",
+"seed": 16,
+"overall": 66,
+"berth": "auto"
+},
+{
+"school": "Howard",
+"id": "47",
+"seed": 16,
+"overall": 65,
+"berth": "auto"
+}
+]
+},
+"w": {
+"2021": [
+{
+"school": "Stanford",
+"id": "24",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Missouri State",
+"id": "2623",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Northwestern",
+"id": "77",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma State",
+"id": "197",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Wake Forest",
+"id": "154",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UCF",
+"id": "2116",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Dakota",
+"id": "233",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UC Davis",
+"id": "302",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Wright State",
+"id": "2750",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Drexel",
+"id": "2182",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Marist",
+"id": "2368",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Utah Valley",
+"id": "3084",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia Tech",
+"id": "59",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon State",
+"id": "204",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Bradley",
+"id": "71",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stephen F. Austin",
+"id": "2617",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Lehigh",
+"id": "2329",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Wyoming",
+"id": "2751",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Mount St. Mary's",
+"id": "116",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Mercer",
+"id": "2382",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Rutgers",
+"id": "164",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Florida",
+"id": "58",
+"seed": 8,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Washington State",
+"id": "265",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Belmont",
+"id": "2057",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "VCU",
+"id": "2670",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stony Brook",
+"id": "2619",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Troy",
+"id": "2653",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Syracuse",
+"id": "183",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida Gulf Coast",
+"id": "526",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Central Michigan",
+"id": "2117",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Idaho State",
+"id": "304",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Jackson State",
+"id": "2296",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "High Point",
+"id": "2272",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2022": [
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Miami (FL)",
+"id": "2390",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Florida",
+"id": "58",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Dayton",
+"id": "2168",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "DePaul",
+"id": "305",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Stephen F. Austin",
+"id": "2617",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNLV",
+"id": "2439",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UT Arlington",
+"id": "250",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Illinois State",
+"id": "2287",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Howard",
+"id": "47",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Incarnate Word",
+"id": "2916",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "BYU",
+"id": "252",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Dakota",
+"id": "233",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Belmont",
+"id": "2057",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Buffalo",
+"id": "2084",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "American",
+"id": "44",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stanford",
+"id": "24",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah",
+"id": "254",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia Tech",
+"id": "59",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arkansas",
+"id": "8",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Missouri State",
+"id": "2623",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Delaware",
+"id": "48",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Jackson State",
+"id": "2296",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairfield",
+"id": "2217",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Montana State",
+"id": "147",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 6,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UCF",
+"id": "2116",
+"seed": 7,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Washington State",
+"id": "265",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas State",
+"id": "2306",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida",
+"id": "57",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UMass",
+"id": "113",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Charlotte",
+"id": "2429",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Mercer",
+"id": "2382",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Mount St. Mary's",
+"id": "116",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Longwood",
+"id": "2344",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2023": [
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Florida",
+"id": "58",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Mississippi State",
+"id": "344",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Portland",
+"id": "2501",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Sacramento State",
+"id": "16",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Southern Utah",
+"id": "253",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Holy Cross",
+"id": "107",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Purdue",
+"id": "2509",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "St. John's",
+"id": "2599",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Toledo",
+"id": "2649",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Saint Louis",
+"id": "139",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "James Madison",
+"id": "256",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Chattanooga",
+"id": "236",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah",
+"id": "254",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Washington State",
+"id": "265",
+"seed": 5,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma State",
+"id": "197",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Miami (FL)",
+"id": "2390",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNLV",
+"id": "2439",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Florida Gulf Coast",
+"id": "526",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Cleveland State",
+"id": "325",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Gardner\u2013Webb",
+"id": "2241",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Tennessee Tech",
+"id": "2635",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Monmouth",
+"id": "2405",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stanford",
+"id": "24",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "East Carolina",
+"id": "151",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iona",
+"id": "314",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Southern",
+"id": "2582",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Sacred Heart",
+"id": "2529",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2024": [
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Oregon State",
+"id": "204",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marquette",
+"id": "269",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas A&M",
+"id": "245",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida Gulf Coast",
+"id": "526",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairfield",
+"id": "2217",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Eastern Washington",
+"id": "331",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kent State",
+"id": "2309",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Sacred Heart",
+"id": "2529",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Presbyterian",
+"id": "2506",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stanford",
+"id": "24",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah",
+"id": "254",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Green Bay",
+"id": "2739",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UC Irvine",
+"id": "300",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Chattanooga",
+"id": "236",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Drexel",
+"id": "2182",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas State",
+"id": "2306",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNLV",
+"id": "2439",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Drake",
+"id": "2181",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Portland",
+"id": "2501",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Rice",
+"id": "242",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "California Baptist",
+"id": "2856",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Holy Cross",
+"id": "107",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UT Martin",
+"id": "2630",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Syracuse",
+"id": "183",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas",
+"id": "2305",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Richmond",
+"id": "257",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Auburn",
+"id": "2",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona",
+"id": "12",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Vanderbilt",
+"id": "238",
+"seed": 12,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Columbia",
+"id": "171",
+"seed": 12,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Marshall",
+"id": "276",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Jackson State",
+"id": "2296",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Maine",
+"id": "311",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas A&M\u2013Corpus Christi",
+"id": "357",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2025": [
+{
+"school": "UCLA",
+"id": "26",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Florida State",
+"id": "52",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Richmond",
+"id": "257",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia Tech",
+"id": "59",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Harvard",
+"id": "108",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "George Mason",
+"id": "2244",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Ball State",
+"id": "2050",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Grand Canyon",
+"id": "2253",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "San Diego State",
+"id": "21",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UC San Diego",
+"id": "28",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Southern",
+"id": "2582",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "UConn",
+"id": "41",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Kansas State",
+"id": "2306",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma State",
+"id": "197",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "California",
+"id": "25",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Mississippi State",
+"id": "344",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 10,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Murray State",
+"id": "93",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairfield",
+"id": "2217",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Liberty",
+"id": "2335",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Florida Gulf Coast",
+"id": "526",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Arkansas State",
+"id": "2032",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UNC Greensboro",
+"id": "2430",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Vanderbilt",
+"id": "238",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Utah",
+"id": "254",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Indiana",
+"id": "84",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Columbia",
+"id": "171",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Washington",
+"id": "264",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Green Bay",
+"id": "2739",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Norfolk State",
+"id": "2450",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Oregon State",
+"id": "204",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Lehigh",
+"id": "2329",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Tennessee Tech",
+"id": "2635",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 2,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Creighton",
+"id": "156",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Florida",
+"id": "58",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Montana State",
+"id": "147",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stephen F. Austin",
+"id": "2617",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairleigh Dickinson",
+"id": "161",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "High Point",
+"id": "2272",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "William & Mary",
+"id": "2729",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+],
+"2026": [
+{
+"school": "UConn",
+"id": "41",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vanderbilt",
+"id": "238",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ohio State",
+"id": "194",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "North Carolina",
+"id": "153",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Maryland",
+"id": "120",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Notre Dame",
+"id": "87",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Illinois",
+"id": "356",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa State",
+"id": "66",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Syracuse",
+"id": "183",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Colorado",
+"id": "38",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Fairfield",
+"id": "2217",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Murray State",
+"id": "93",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Western Illinois",
+"id": "2710",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Howard",
+"id": "47",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "High Point",
+"id": "2272",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UTSA",
+"id": "2636",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "South Carolina",
+"id": "2579",
+"seed": 1,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Iowa",
+"id": "2294",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "TCU",
+"id": "2628",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma",
+"id": "201",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Michigan State",
+"id": "127",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Washington",
+"id": "264",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Georgia",
+"id": "61",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Clemson",
+"id": "228",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "USC",
+"id": "30",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia",
+"id": "258",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Arizona State",
+"id": "9",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "South Dakota State",
+"id": "2571",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Colorado State",
+"id": "36",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Idaho",
+"id": "70",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UC San Diego",
+"id": "28",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Fairleigh Dickinson",
+"id": "161",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Southern",
+"id": "2582",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Samford",
+"id": "2535",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "UCLA",
+"id": "26",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "LSU",
+"id": "99",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Duke",
+"id": "150",
+"seed": 3,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Minnesota",
+"id": "135",
+"seed": 4,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Ole Miss",
+"id": "145",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Baylor",
+"id": "239",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas Tech",
+"id": "2641",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oklahoma State",
+"id": "197",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Princeton",
+"id": "163",
+"seed": 9,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Villanova",
+"id": "222",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Nebraska",
+"id": "158",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Richmond",
+"id": "257",
+"seed": 11,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Gonzaga",
+"id": "2250",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Green Bay",
+"id": "2739",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Charleston",
+"id": "232",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Jacksonville",
+"id": "294",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "California Baptist",
+"id": "2856",
+"seed": 16,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Texas",
+"id": "251",
+"seed": 1,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Michigan",
+"id": "130",
+"seed": 2,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Louisville",
+"id": "97",
+"seed": 3,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "West Virginia",
+"id": "277",
+"seed": 4,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Kentucky",
+"id": "96",
+"seed": 5,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Alabama",
+"id": "333",
+"seed": 6,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "NC State",
+"id": "152",
+"seed": 7,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Oregon",
+"id": "2483",
+"seed": 8,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Virginia Tech",
+"id": "259",
+"seed": 9,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Tennessee",
+"id": "2633",
+"seed": 10,
+"overall": null,
+"berth": "at"
+},
+{
+"school": "Rhode Island",
+"id": "227",
+"seed": 11,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "James Madison",
+"id": "256",
+"seed": 12,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Miami (OH)",
+"id": "193",
+"seed": 13,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Vermont",
+"id": "261",
+"seed": 14,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Holy Cross",
+"id": "107",
+"seed": 15,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Missouri State",
+"id": "2623",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+},
+{
+"school": "Stephen F. Austin",
+"id": "2617",
+"seed": 16,
+"overall": null,
+"berth": "auto"
+}
+]
+}
+}
