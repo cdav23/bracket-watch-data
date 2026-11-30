@@ -192,7 +192,7 @@ def official(g, season, teams, games, log=None):
     The page is cached in data/net_{g}.json for NET_TTL."""
     path = D.DATA / f"net_{g}.json"
     cached = D.read_json(path)
-    if not cached or time.time() - path.stat().st_mtime > NET_TTL:
+    if not cached or D.file_age(path) > NET_TTL:
         try:
             page = D.get(NET_URL[g], tries=2)
             th = _through(page)

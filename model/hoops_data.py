@@ -48,12 +48,37 @@ def read_json(path):
         return None
 
 
-def write_json(path, obj):
-    """Write via a temp file so an interrupted save never leaves a broken cache."""
+def write_json(path, obj, fetched=True):
+    """Write via a temp file so an interrupted save never leaves a broken cache.
+    fetched: also record the download time in data/fetched.json (see file_age)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj), encoding="utf-8")
     tmp.replace(path)
+    if fetched:
+        idx = read_json(FETCHED) or {}
+        idx[_key(path)] = time.time()
+        write_json(FETCHED, idx, fetched=False)
+
+
+# When each cached file was downloaded. File timestamps can't be trusted for
+# that: a fresh git checkout (the scheduled GitHub build) stamps every file
+# with the checkout time, so old caches would look new forever.
+FETCHED = DATA / "fetched.json"
+
+
+def _key(path):
+    try:
+        return Path(path).resolve().relative_to(DATA.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def file_age(path):
+    """Seconds since a cached file was downloaded; files from before the index
+    count as old (fetched again on the next look)."""
+    t = (read_json(FETCHED) or {}).get(_key(path))
+    return time.time() - t if t else float("inf")
 
 
 def season_of(d):
@@ -75,7 +100,7 @@ def teams(g, season, refresh=False):
     every Division I team, from ESPN's standings for that season."""
     path = DATA / f"teams_{g}_{season}.json"
     if path.exists() and not refresh:
-        age = time.time() - path.stat().st_mtime
+        age = file_age(path)
         cached = read_json(path)
         if cached and (season < season_of(date.today()) or age < TEAMS_TTL):
             return cached
@@ -177,7 +202,7 @@ def day(g, d, today=None, force=False):
     path = DATA / "days" / g / f"{ymd}.json"
     if path.exists() and not force and d != today:
         cached = read_json(path) or {}
-        if cached.get("done") or (d > today and time.time() - path.stat().st_mtime < UPCOMING_TTL):
+        if cached.get("done") or (d > today and file_age(path) < UPCOMING_TTL):
             return _league(cached["games"])
     events = json.loads(get(SCOREBOARD.format(sport=SPORT[g], ymd=ymd))).get("events", [])
     games = [compact(e, g) for e in events]
