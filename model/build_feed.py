@@ -157,9 +157,6 @@ def main(genders):
         print(f"{g}: {len(games)} games, {v['n']} sims, feed {len(js) // 1024} KB, {time.time() - t0:.0f}s", flush=True)
 
 
-if __name__ == "__main__":
-    main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"])
-
 
 # ---------- Bracketeer: first-round and Opening Round games ----------
 
@@ -250,3 +247,7 @@ def opening_round(v):
         out.append({"a": fav, "b": dog, "p": round(max(p, 1 - p) * 100, 1), "kind": kind, "seed": sd,
                     "rg": rg, "site": site, "next": nxt, "vs_next": vs})
     return out
+
+
+if __name__ == "__main__":
+    main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"])
