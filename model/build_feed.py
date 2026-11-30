@@ -101,7 +101,8 @@ def feed_for(v, logos):
                   "ln": b["line_of"].get(t), "pl": (v.get("prev_lines") or {}).get(t), "rg": r,
                   "pod": (sites["pod"].get(f"{r}|{B.SEED_POD[sd]}") or {}).get("site") if r else None,
                   "vs": slot_opp.get(t, []), "or": any(t in (a, c) for a, c, _ in b["opening"]),
-                  "ors": or_site.get(t), "auto": t in b["auto"], "nx": nxt, "lg": lg.get("lg"), "lb": lg.get("lb")}
+                  "ors": or_site.get(t), "auto": t in b["auto"], "nx": nxt, "lg": lg.get("lg"), "lb": lg.get("lb"),
+                  "pm": round((v.get("prev_make") or {}).get(t, s["make"] * 100), 1)}
     at = b["at_large"]
     in_or = {t for a, c, _ in b["opening"] for t in (a, c)}
     return {"v": FEED_VERSION, "g": v["g"], "season": v["season"], "model": SV.MODEL_VERSION,
@@ -113,7 +114,19 @@ def feed_for(v, logos):
             "byes": [t for t in at if t not in in_or][-4:], "last_in": [t for t in at if t in in_or][-4:],
             "first_out": b["out"][:4], "next_out": b["out"][4:8],
             "dropped": [t for t in (v.get("prev_lines") or {}) if t not in b["line_of"] and t in teams],
+            "rise": movers(out)[0], "fall": movers(out)[1],
             "teams": out}
+
+
+def movers(out):
+    """(biggest rise, biggest drop) in make-field odds since the start of the day before,
+    among teams that were or are at 10% or better; by the whole-percent figures shown."""
+    ch = [(round(x["mk"]) - round(x["pm"]), -x["mk"], t) for t, x in out.items() if max(x["mk"], x["pm"]) >= 10]
+    if not ch:
+        return None, None
+    up = max(ch)
+    down = min(ch, key=lambda c: (c[0], c[1]))
+    return (up[2] if up[0] > 0 else None), (down[2] if down[0] < 0 else None)
 
 
 def main(genders):
