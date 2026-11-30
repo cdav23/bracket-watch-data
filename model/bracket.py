@@ -104,6 +104,10 @@ def meetings(games):
     return out
 
 
+# how much worse a conference first-round game is than a later too-early meeting
+FIRST_ROUND_WEIGHT = 10
+
+
 def place(lines, teams, g, meets, pos, geo=None):
     """Bracket the 16 seed lines (4 units each, S-curve order) into the four
     regions following the committee's principles:
@@ -163,7 +167,10 @@ def place(lines, teams, g, meets, pos, geo=None):
                         else:
                             need = 2 if in_field[conf[a]] >= BIG_CONF else (4 if m >= 3 else 3 if m == 2 else 2)
                         if r < need:
-                            bad += 1
+                            # a first-round meeting is the last resort ("permit two teams from
+                            # the same conference to meet each other after the first round");
+                            # a later early meeting is a smaller miss
+                            bad += FIRST_ROUND_WEIGHT if r == 1 else 1
                         if a in top4_of and b in top4_of and seed <= 4 and s2 <= 4:
                             bad += 1
                     if g == "m" and {a, b} == {overall1, overall5}:
@@ -257,8 +264,12 @@ def place_sites(regions, g, geo, rank, order):
     Men: the top 16 pick from the eight first/second-round sites in true-seed
     order, closest first, two pods per site, never at their own home arena.
     Women: each pod is played at its top-16 seed's campus; the two regional
-    sites hold two regions each, the No. 1 overall seed's closest site taking
-    its region (1) and region 4, the other site regions 2 and 3."""
+    sites hold two regions each, and the 1-seeds take them in true-seed order,
+    each the closest site with a region left ("By order of the s-curve, the
+    committee will assign each team to a regional ... taking into account
+    distance", ncaa.com 2026-05-07, data/ncaa_selection_women_2027.txt).
+    Regions are numbered by their 1-seed's true seed; the Final Four pairs
+    regions 1 v 4 and 2 v 3."""
     out = {"label": {}, "pod": {}}
     if g == "m":
         for r in REGIONS:
@@ -273,11 +284,12 @@ def place_sites(regions, g, geo, rank, order):
                 cap[p[0]] -= 1
                 out["pod"][f"{r}|{s}"] = {"site": p[0]}
     else:
-        one = regions[order[0]][1][0]
-        near = min(WOMEN_REGIONAL, key=lambda w: miles(geo, one, w[1:])) if geo else WOMEN_REGIONAL[0]
-        far = [w for w in WOMEN_REGIONAL if w is not near][0]
+        room = {w[0]: 2 for w in WOMEN_REGIONAL}
         for i, r in enumerate(order):
-            site = near if i in (0, 3) else far
+            one = regions[r][1][0]
+            open_ = [w for w in WOMEN_REGIONAL if room[w[0]] > 0]
+            site = min(open_, key=lambda w: miles(geo, one, w[1:])) if geo else open_[0]
+            room[site[0]] -= 1
             out["label"][r] = f"{site[0]} {i + 1}"
         for r in REGIONS:
             for s in (1, 2, 3, 4):

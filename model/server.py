@@ -65,7 +65,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Washington showed +36 from a pre-tournament snapshot).
 MODEL_VERSION = "2026-11-30 all-quadrant resume + committee noise + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
-BRACKET_RULES = "2026-11-03 conference separation + geography + make"
+BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
 LOGO = "https://a.espncdn.com/i/teamlogos/ncaa/500/{id}.png"
 CONF_LOGO = "https://a.espncdn.com/i/teamlogos/ncaa_conf/{v}/{id}.png"
@@ -935,8 +935,9 @@ def rules_note(v):
            "region the rules allow; the top 16 pick first/second-round sites the same way (two pods per site, never "
            "a team's home arena); Opening Round games at Dayton or Wichita, six each, closest first."
            if v["g"] == "m" else
-           " Sites: each pod plays at its top-16 seed's campus, Opening Round games included; the No. 1 overall "
-           "seed's closer regional (Philadelphia or Las Vegas) holds its region (1) and region 4, the other regions 2 and 3.")
+           " Sites: each pod plays at its top-16 seed's campus, Opening Round games included; the 1-seeds take the "
+           "regionals (Philadelphia and Las Vegas, two regions each) in true-seed order, each the closer one with a "
+           "region left; regions are numbered by their 1-seed's true seed, and the Final Four pairs 1 v 4 and 2 v 3.")
     return out + "." + geo
 
 
