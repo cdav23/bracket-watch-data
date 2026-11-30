@@ -186,6 +186,18 @@ def _through(page):
     return datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
 
 
+def archive(g, season, page):
+    """Keep every NET release of the season: data/net_history/{g}_{through}.json
+    (rank, record and quadrant rows as ncaa.com lists them), for building
+    Selection Sunday histories later. Last season's page is not kept."""
+    th = date.fromisoformat(page["through"])
+    if D.season_of(th) != season:
+        return
+    path = D.DATA / "net_history" / f"{g}_{page['through']}.json"
+    if not path.exists():
+        D.write_json(path, page, fetched=False)
+
+
 def official(g, season, teams, games, log=None):
     """The NCAA's current NET as ({team: rank}, through date), or None while
     ncaa.com still shows last season's (before the first release, ~December).
@@ -200,6 +212,7 @@ def official(g, season, teams, games, log=None):
             if th and len(rows) > 300:
                 cached = {"through": th.isoformat(), "rows": rows}
                 D.write_json(path, cached)
+                archive(g, season, cached)
         except Exception as e:
             if log:
                 log(f"NET {g}: {e}")
