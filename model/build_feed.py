@@ -71,6 +71,12 @@ def feed_for(v, logos):
     for k, val in (b["notes"].get("opening_sites") or {}).items():
         for t in k.split("|"):
             or_site[t] = val.get("site", "")
+    today_game = {}
+    for x in v.get("today") or []:
+        if x.get("st") == "off":
+            continue
+        for t in (x["h"], x["a"]):
+            today_game.setdefault(t, x)
     stakes = {}
     for x in v["swings"]:
         gm = x["game"]
@@ -81,7 +87,8 @@ def feed_for(v, logos):
     for t, info in teams.items():
         s = sim[t]
         r, sd = seed_of.get(t, (None, None))
-        ng = stakes[t]["g"] if t in stakes else v["next_game"].get(t)
+        # today's game first (any opponent, before, during or after it), else the next one
+        ng = today_game.get(t) or (stakes[t]["g"] if t in stakes else None) or v["next_game"].get(t)
         nxt = None
         if ng:
             home = ng["h"] == t
@@ -89,8 +96,14 @@ def feed_for(v, logos):
             nxt = {"opp": opp, "on": ng["an"] if home else ng["hn"], "date": ng["date"],
                    "site": "N" if ng["neutral"] else ("H" if home else "A"),
                    "oa": teams.get(opp, {}).get("abbr", (ng["an"] if home else ng["hn"])[:4].upper())}
-            if t in stakes:
-                nxt.update({"if_w": stakes[t]["if_w"], "if_l": stakes[t]["if_l"], "today": True})
+            if t in today_game:
+                nxt["today"] = True
+                nxt["st"] = ng["st"]
+                if ng["st"] == "post" and ng.get("hs") is not None:
+                    nxt["won"] = (ng["hs"] > ng["as"]) == home
+                    nxt["score"] = [ng["hs"], ng["as"]] if home else [ng["as"], ng["hs"]]   # this team's first
+            if t in stakes and ng.get("st") != "post":
+                nxt.update({"if_w": stakes[t]["if_w"], "if_l": stakes[t]["if_l"]})
         lg = logos.get(t) or {}
         out[t] = {"n": info["short"], "s": SHORT.get(info["short"], ""), "a": info["abbr"],
                   "c": info.get("color") or "888888", "c2": info.get("alt") or "", "cf": info.get("conf_abbr", ""),
