@@ -1,6 +1,8 @@
 name: Build feed
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"      # every hour at :17 (GitHub may start it a few minutes late)
 permissions:
   contents: write
 concurrency:
