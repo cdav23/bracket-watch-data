@@ -31,6 +31,7 @@ Games in `watch` (today's) are tracked so the page can show how each
 result moves every team's chance of making the field. Stdlib only."""
 
 import itertools
+import math
 import random
 from collections import Counter
 from datetime import date as _date
@@ -643,6 +644,12 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     Opening Round chance (opening), mean seed when in, 1-seed and top-4-seed
     chances, and the mean overall position (1..field, field+1 when out) for
     a model ranking."""
+    # Every simulated season gets its own two random streams, drawn from one
+    # master stream: one for team-level draws (rating nudges, conference
+    # tournaments, committee noise), one for the remaining games. Each game
+    # reads its draws from a fixed slot (day, game id) in its season's game
+    # stream, so a finished game does not shift anyone else's numbers.
+    master = random.Random(seed)
     rnd = random.Random(seed)
     drift_q = (drift_sd ** 2) / 100.0 if drift_sd else 0.0
     rest_pen = REST_PENALTY.get(g, 0.0)
@@ -661,6 +668,8 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     knocked_out = set()   # their losers
     todo = []
     todo_day = []         # day number of each remaining game (for drift)
+    slot_keys = []        # (day, game id) of every regular-season game, played or not
+    todo_key = []         # the same key for each remaining game
     watch = set(watch)
     watched = []          # (game id, index in todo)
     for x in games:
@@ -670,6 +679,7 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
             knocked_out.add(x["a"] if won == x["h"] else x["h"])
         if x["st"] == "off" or not D.is_regular(x):
             continue          # conference tournaments and the postseason are not regular season
+        slot_keys.append((_day_number(x["date"]), str(x["id"])))
         h, a = x["h"], x["a"]
         if x["st"] == "post":
             win, lose = (h, a) if x["hs"] > x["as"] else (a, h)
@@ -694,6 +704,7 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
             todo.append((h, a, hid, aid, x["neutral"], bool(x["conf"] and h in teams and a in teams
                                                              and teams[h]["conf"] == teams[a]["conf"])))
             todo_day.append(_day_number(x["date"]))
+            todo_key.append(slot_keys[-1])
     res = Resume(field_weights, ratings, hca, sigma, net_rank, g) if (field_weights and net_rank) else None
     base_rs, d1w0, d1l0, sos = {}, {}, {}, {}
     regrade = bool(regrade and res)
@@ -754,6 +765,16 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
             left[aid] = left.get(aid, 0) + 1
         # games behind each team's season-end rating (plus the prior's weight)
         rg_n0 = {t: gp.get(t, 0) + left.get(t, 0) + sigma ** 2 / prior_sd ** 2 for t in ranked}
+    slot_of = {k: i for i, k in enumerate(sorted(slot_keys))}
+    per_slot = 6 if drift_q else 2      # uniforms per game: result, plus two drift steps
+    # remaining games in slot order, with the bits to skip before each one's draws
+    slot_order = sorted(range(len(todo_key)), key=lambda i: slot_of[todo_key[i]])
+    skip_bits, prev = [], -1
+    for i in slot_order:
+        sl = slot_of[todo_key[i]]
+        skip_bits.append(64 * per_slot * (sl - prev - 1))
+        prev = sl
+    n_draw = per_slot // 2
     # how unsure each rating is: last season's change (prior_sd) combined with the games played so far
     spread = {t: (1.0 / prior_sd ** 2 + gp.get(t, 0) / sigma ** 2) ** -0.5 for t in d1}
     acc = {t: {"w": 0.0, "l": 0.0, "cw": 0.0, "cl": 0.0, "title": 0, "outright": 0,
@@ -765,7 +786,20 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     top4_by_sim = []      # teams on the top four seed lines, per sim
     results = []          # per sim: tuple of home-won booleans for watched games
     widx = [i for _, i in watched]
+    m_log, m_cos, m_sqrt, tau = math.log, math.cos, math.sqrt, 2.0 * math.pi
     for _ in range(sims):
+        rnd = random.Random(master.getrandbits(64))
+        grng = random.Random(master.getrandbits(64))
+        gu, gskip = grng.random, grng.getrandbits
+
+        def gz():
+            # one standard normal from exactly two uniforms (Box-Muller), so slots stay aligned
+            return m_sqrt(-2.0 * m_log(1.0 - gu())) * m_cos(tau * gu())
+        zs_all = [None] * len(todo)
+        for j, i in enumerate(slot_order):
+            if skip_bits[j]:
+                gskip(skip_bits[j])
+            zs_all[i] = tuple(gz() for _ in range(n_draw))
         nudge = {t: rnd.gauss(0.0, spread[t]) for t in d1}
         w, l = dict(base_w), dict(base_l)
         cw = {t: base_cw.get(t, 0) for t in d1}
@@ -785,18 +819,20 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
             day0 = todo_day[0] - 1 if todo_day else 0
         gauss = rnd.gauss
         for i, (h, a, hid, aid, neutral, conf) in enumerate(todo):
+            zg = zs_all[i][0]
             if drift_q:
+                zs = zs_all[i][1:]
                 d = todo_day[i]
-                for t in (hid, aid):
+                for t, z in zip((hid, aid), zs):
                     if t != M.NON_D1:
                         gap = d - last.get(t, day0)
                         if gap > 0:
-                            drift[t] = drift.get(t, 0.0) + gauss(0.0, (gap * drift_q) ** 0.5)
+                            drift[t] = drift.get(t, 0.0) + z * (gap * drift_q) ** 0.5
                             last[t] = d
                 dm = (pre_mg[i] + nudge.get(hid, 0.0) + drift.get(hid, 0.0) - nudge.get(aid, 0.0) - drift.get(aid, 0.0)
-                      + gauss(0.0, sigma))
+                      + zg * sigma)
             else:
-                dm = pre_mg[i] + nudge.get(hid, 0.0) - nudge.get(aid, 0.0) + gauss(0.0, sigma)
+                dm = pre_mg[i] + nudge.get(hid, 0.0) - nudge.get(aid, 0.0) + zg * sigma
             if regrade:
                 r_ = dm - pre_mg[i]
                 resid[hid] = resid.get(hid, 0.0) + r_

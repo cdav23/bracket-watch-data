@@ -63,7 +63,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
 # ignored, so "tip-off -> now" never mixes two different models (11/2: George
 # Washington showed +36 from a pre-tournament snapshot).
-MODEL_VERSION = "2026-11-30 all-quadrant resume + committee noise + drift + men's tourney rest + per-sim quad re-grading"
+MODEL_VERSION = "2026-12-01 per-game random slots + all-quadrant resume + committee noise + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
