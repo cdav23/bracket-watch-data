@@ -68,7 +68,15 @@ MODEL_VERSION = "2026-11-30 all-quadrant resume + committee noise + drift + men'
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
 LOGO = "https://a.espncdn.com/i/teamlogos/ncaa/500/{id}.png"
-CONF_LOGO = "https://a.espncdn.com/i/teamlogos/ncaa_conf/{v}/{id}.png"
+CONF_LOGO = "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/{slug}.png"
+# ESPN conference id -> logo file name (ESPN's numbered conference logo files are gone)
+CONF_SLUG = {"1": "america_east", "2": "acc", "3": "atlantic_10", "4": "big_east", "5": "big_sky", "6": "big_south",
+             "7": "big_ten", "8": "big_12", "9": "big_west", "10": "coastal", "11": "conference_usa", "12": "ivy",
+             "13": "metro", "14": "mid_american", "16": "meac", "18": "missouri_valley", "19": "northeast",
+             "20": "ohio_valley", "21": "pac_12", "22": "patriot_league", "23": "sec", "24": "southern",
+             "25": "southland", "26": "swac", "27": "sun_belt", "29": "west_coast", "30": "uac",
+             "44": "mountain_west", "45": "horizon", "46": "atlantic_sun", "47": "summit_league",
+             "49": "summit_league", "62": "american"}
 
 # Settings from the walk-forward tests on 2025-26 (tools/model_test.py, tools/round2.py)
 PARAMS = {
@@ -710,17 +718,21 @@ def team_cell(v, t, fallback, logo_first=True):
 
 
 def conf_logo(v, x):
-    """Conference logo for a conference game (light and dark-theme versions)."""
+    """Conference logo on a light badge for a conference game, else ''."""
     if not x.get("conf"):
         return ""
     c = tinfo(v, x["h"]).get("conf")
     if not c:
         return ""
     name = esc(tinfo(v, x["h"]).get("conf_name", ""))
-    light, dark = CONF_LOGO.format(v="500", id=c), CONF_LOGO.format(v="500-dark", id=c)
-    return (f'<img class="clogo cl-light" src="{light}" title="{name} game" alt="">'
-            f'<img class="clogo cl-dark" src="{dark}" title="{name} game" alt=""'
-            f' onerror="this.onerror=null;this.classList.add(\'cl-fallback\');this.src=\'{light}\'">')
+    src = CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))
+    return f'<img class="cbadge" src="{src}" title="{name} game" alt="" onerror="this.remove()">'
+
+
+def mid_cell(v, x, score):
+    """Middle of the team row: the conference badge (conference games) above the score."""
+    badge = conf_logo(v, x)
+    return f'<span class="score{" has-badge" if badge else ""}">{badge}{f"<b>{score}</b>" if score else ""}</span>'
 
 
 def period_label(g, n):
@@ -1041,8 +1053,8 @@ def render_today(v, sort="importance"):
         score = f'{x["as"]}&ndash;{x["hs"]}' if x["st"] == "in" else ""
         badge = importance_badge(s["leverage"], rank[x["id"]]) if x["id"] in rank else ""
         cards.append(f"""<div class="gcard{' live-card' if x['st'] == 'in' else ''}" data-teams="{search_keys(v, hid, aid)}">
-  <div class="gtop">{badge}{status_html(v, x)}{conf_logo(v, x)}{tags_html(x)}<span class="spread">{line_text(v, x)}</span></div>
-  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span><span class="score">{score}</span><span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
+  <div class="gtop">{badge}{status_html(v, x)}{tags_html(x)}<span class="spread">{line_text(v, x)}</span></div>
+  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span>{mid_cell(v, x, score)}<span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
   <div class="wpbar"><div style="flex:{100 - ph:.1f};background:{ac}"></div><div style="flex:{ph:.1f};background:{hc}"></div></div>
   <div class="wplab"><span>{100 - ph:.0f}%</span><span>{f'live win chance <span class="kick">(tip-off {100 - ph0:.0f}&ndash;{ph0:.0f})</span>' if live else 'win chance'}</span><span>{ph:.0f}%</span></div>
   <div class="deltas">{deltas or ("" if top4s else '<div class="quiet">No team&rsquo;s chance of making the field moves even half a point either way.</div>')}{top4s}</div>
@@ -1334,8 +1346,8 @@ def render_finals(v):
         if not rows:
             continue
         cards.append(f"""<div class="gcard" data-teams="{search_keys(v, hid, aid)}">
-  <div class="gtop"><span>{status_html(v, x)}</span>{conf_logo(v, x)}</div>
-  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span><span class="score">{x['as']}&ndash;{x['hs']}</span><span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
+  <div class="gtop"><span>{status_html(v, x)}</span></div>
+  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span>{mid_cell(v, x, f"{x['as']}&ndash;{x['hs']}")}<span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
   <div class="deltas">{rows}</div>
 </div>""")
     if not cards:
@@ -1398,9 +1410,7 @@ def render_conferences(v):
 <td {heat(s['title'] * 100)}>{pct(s['title'] * 100)}</td><td>{pct(s['outright'] * 100)}</td>
 <td {heat(s['seed'][0] * 100)}>{pct(s['seed'][0] * 100)}</td><td {heat(top4) if n > 4 else ''}>{pct(top4) if n > 4 else '&ndash;'}</td>
 <td {heat(s['ct'] * 100)}>{pct(s['ct'] * 100)}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100)}</td></tr>""")
-        light, dark = CONF_LOGO.format(v="500", id=c), CONF_LOGO.format(v="500-dark", id=c)
-        clogo = (f'<img class="clogo cl-light" src="{light}" alt=""><img class="clogo cl-dark" src="{dark}" alt=""'
-                 f' onerror="this.onerror=null;this.classList.add(\'cl-fallback\');this.src=\'{light}\'">')
+        clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
         f = C.fmt(teams[members[0]].get("conf_abbr", ""), v["g"]) or C.default_format(n)
         badge = '' if f.get("sure") else ' <span class="assumed" title="Not yet announced for 2027: last season&rsquo;s format fitted to the current membership">assumed</span>'
         blocks.append(f"""<div class="ccard"><div class="chead"><b>{clogo} {esc(cname)}</b><span>{n} teams</span></div>
@@ -1459,9 +1469,7 @@ def render_tourneys(v):
         # the column shows only where that moves a number by half a point or more
         show_auto = any(abs(sim[t]["ct"] - sim[t]["auto"]) >= 0.005 for t in mem)
         badge ='' if f.get("sure") else ' <span class="assumed" title="Not confirmed for 2027">assumed</span>'
-        light, dark = CONF_LOGO.format(v="500", id=c), CONF_LOGO.format(v="500-dark", id=c)
-        clogo = (f'<img class="clogo cl-light" src="{light}" alt=""><img class="clogo cl-dark" src="{dark}" alt=""'
-                 f' onerror="this.onerror=null;this.classList.add(\'cl-fallback\');this.src=\'{light}\'">')
+        clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
         summary.append(f"""<tr><td class="l"><a href="#ct-{esc(c)}" class="clink">{clogo} {esc(info0.get('conf_name', ''))}</a></td>
 <td class="team">{logo(fav[0], 18)}{poll_rank(v, fav[0])}<span class="nm">{esc(team_name(v, fav[0]))}</span></td><td {heat(sim[fav[0]]['ct'] * 100)}>{pct(sim[fav[0]]['ct'] * 100)}</td>
 <td class="team">{logo(fav[1], 18)}{poll_rank(v, fav[1])}<span class="nm">{esc(team_name(v, fav[1]))}</span></td><td>{pct(sim[fav[1]]['ct'] * 100)}</td>
@@ -1626,8 +1634,11 @@ table.odds { max-width:1150px; } table.power { max-width:950px; }
 .gteams .tline { gap:0; }
 .mrk { white-space:nowrap; }
 .prk { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:18px; padding:0 4px; border-radius:5px; background:var(--accent); color:#000; font-weight:800; font-size:11px; margin-right:4px; flex:none; }
-.clogo { height:16px; width:auto; align-self:center; vertical-align:middle; } .cl-dark { display:none; } .cl-fallback { background:#fff; border-radius:3px; padding:1px; }
-:root[data-theme="dark"] .cl-light { display:none; } :root[data-theme="dark"] .cl-dark { display:inline; }
+.clogo { height:18px; width:auto; vertical-align:middle; background:#fff; border-radius:4px; padding:1px 3px; }
+.gteams .score { flex-direction:column; justify-content:center; gap:3px; flex:none; }
+.cbadge { height:30px; width:auto; max-width:64px; object-fit:contain; background:#fff; border-radius:8px; padding:4px 6px; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
+.score.has-badge b { line-height:1; } .score.has-badge:has(b) .cbadge { height:22px; padding:3px 5px; border-radius:6px; }
+
 .wpbar { display:flex; height:7px; border-radius:4px; overflow:hidden; }
 .wplab { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin:2px 0 8px; }
 .delta { display:grid; grid-template-columns:18px 1fr 58px 104px 104px; align-items:center; gap:6px; font-size:13px; padding:2px 0; }
