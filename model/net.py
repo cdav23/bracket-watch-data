@@ -102,7 +102,14 @@ ALIAS = {"miami fl": "miami", "california baptist": "ca baptist", "saint marys c
          "csu fullerton": "fullerton", "purdue fort wayne": "purdue fw", "coastal carolina": "coastal", "west ga": "west georgia",
          "nc state": "nc st", "niu": "n illinois", "southeast mo st": "se missouri", "southeast missouri st": "se missouri",
          "southeastern la": "se louisiana", "southeastern louisiana": "se louisiana", "south carolina st": "sc st",
-         "mississippi val": "miss valley st", "mississippi valley st": "miss valley st", "hawaii": "hawaii"}
+         "mississippi val": "miss valley st", "mississippi valley st": "miss valley st", "hawaii": "hawaii",
+         # ncaa.com spellings that differ from ESPN's short names
+         "george washington": "g washington", "st thomas mn": "st thomas", "north dakota st": "n dakota st",
+         "uc santa barbara": "santa barbara", "aandm corpus christi": "texas aandm cc", "queens nc": "queens",
+         "south dakota st": "s dakota st", "new orleans": "lsu n orleans", "san jose st": "san josé st",
+         "abilene christian": "abilene chrstn", "c connecticut st": "c connecticut", "houston christian": "hou christian",
+         "northwestern st": "nwestern st", "usc upstate": "sc upstate", "arkansas pine bluff": "ar pine bluff",
+         "loyola maryland": "loyola md", "csu bakersfield": "bakersfield"}
 WORDS = {"eastern": "e", "western": "w", "northern": "n", "southern": "s", "central": "c",
          "ill": "illinois", "ky": "kentucky", "mich": "michigan", "wash": "washington", "ariz": "arizona", "colo": "colorado",
          "ark": "arkansas", "caro": "carolina", "conn": "connecticut", "ind": "indiana", "tenn": "tennessee", "ga": "georgia",
