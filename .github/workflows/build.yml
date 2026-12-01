@@ -2,7 +2,7 @@ name: Build feed
 on:
   workflow_dispatch:
   schedule:
-    - cron: "5 * * * *"       # every hour at :05 (GitHub may start it a few minutes late)
+    - cron: "15,45 * * * *"   # twice an hour; GitHub may start runs late or skip some
 permissions:
   contents: write
 concurrency:
