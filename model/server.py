@@ -1626,7 +1626,8 @@ table.odds { max-width:1150px; } table.power { max-width:950px; }
 .t-plat { background:linear-gradient(135deg,#f2fdff,#7fd8ff); color:#002a3a; box-shadow:0 0 6px rgba(127,216,255,.8); }
 .gtop { display:flex; gap:8px; font-size:12px; color:var(--muted); font-weight:600; align-items:center; min-width:0; } .gtop .spread { margin-left:auto; white-space:nowrap; }
 .dtag { font-size:10.5px; border:1px solid var(--border); border-radius:4px; padding:0 5px; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.gteams { display:flex; align-items:center; justify-content:space-between; gap:6px; font-weight:700; font-size:15px; margin:8px 0 6px; }
+.gteams { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px; font-weight:700; font-size:15px; margin:8px 0 6px; }
+.gteams > span:first-child { justify-content:flex-start; min-width:0; } .gteams > .home { justify-content:flex-end; min-width:0; }
 .gteams span { display:flex; align-items:center; gap:6px; } .score { font-size:18px; }
 .gteams .tn { display:flex; flex-direction:column; align-items:flex-start; gap:0; line-height:1.15; }
 .gteams .home .tn { align-items:flex-end; }
