@@ -155,6 +155,7 @@ def main(genders):
         js = json.dumps(feed_for(v, logos), separators=(",", ":"))
         (FEED / f"feed_{g}.json").write_text(js, encoding="utf-8")
         print(f"{g}: {len(games)} games, {v['n']} sims, feed {len(js) // 1024} KB, {time.time() - t0:.0f}s", flush=True)
+    print("BUILD=1", flush=True)
 
 
 
@@ -250,4 +251,6 @@ def opening_round(v):
 
 
 if __name__ == "__main__":
-    main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"])
+    import softfail
+    softfail.run(lambda: main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"]),
+                 keep=[D.DATA], marker=D.DATA / "source_down.json")
