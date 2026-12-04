@@ -969,15 +969,21 @@ def render_bracket(v):
         regions.append(f'<div class="region"><h3>{esc(sites["label"].get(r, r))}</h3>{games}</div>')
     at = b["at_large"]
     in_or = {t for a, c, _ in b["opening"] for t in (a, c)}
-    byes = [t for t in at if t not in in_or][-4:]
-    last_in = [t for t in at if t in in_or][-4:]
-    first_out, next_out = b["out"][:4], b["out"][4:8]
+    def at_large(t):
+        return v["sim"][t]["make"] - v["sim"][t]["auto"]
+
+    def by_at_large(ts):
+        # display order only: who's in and the seed lines come from the bracket
+        return sorted(ts, key=lambda t: -at_large(t))
+    byes = by_at_large([t for t in at if t not in in_or][-4:])
+    last_in = by_at_large([t for t in at if t in in_or][-4:])
+    first_out, next_out = by_at_large(b["out"][:4]), by_at_large(b["out"][4:8])
     prev = v.get("prev_lines") or {}
     dropped = [t for t in prev if t not in b["line_of"] and t in v["teams"]] if v.get("prev_day") else []
 
     def lst(title, ts):
         items = "".join(f'<li>{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}</span>'
-                        f'<span class="rec">{rec(v, t)} &middot; {pct(v["sim"][t]["make"] * 100)}</span></li>' for t in ts)
+                        f'<span class="rec">{rec(v, t)} &middot; {pct(at_large(t) * 100)}</span></li>' for t in ts)
         return f'<div class="blist"><h3>{title}</h3><ul>{items or "<li class=quiet>none</li>"}</ul></div>'
     osites = (b.get("notes") or {}).get("opening_sites") or {}
     ors = "".join(f'<div class="orgame"><span class="cf">{"At-large" if k == "at-large" else "Automatic bids"} &middot; for a {b["line_of"][x]} seed'
@@ -994,7 +1000,7 @@ def render_bracket(v):
     else:
         since = "Arrows start tomorrow: each day's bracket is compared with the day before."
     return f"""<div class="title-row"><h2>Mock bracket</h2></div>
-<p class="note">One projected field, rebuilt with every model run: automatic bids go to each conference's likeliest tournament champion, at-large spots to the likeliest other teams, and everyone is ordered by average spot in the simulated fields (S-curve), four per seed line, snaked across the regions. {"76 teams: the 12 lowest at-large teams and 12 lowest automatic qualifiers meet in the Opening Round (OR), each game for one spot. " if v["field"] > 68 else ""}{since} Conference badges mark automatic bids; the percentages in the lists are each team's chance of making the field. Teams are then placed by the committee's bracketing rules and 2027 sites (regional and first/second-round sites shown in each region; details under the bracket).</p>
+<p class="note">One projected field, rebuilt with every model run: automatic bids go to each conference's likeliest tournament champion, at-large spots to the likeliest other teams, and everyone is ordered by average spot in the simulated fields (S-curve), four per seed line, snaked across the regions. {"76 teams: the 12 lowest at-large teams and 12 lowest automatic qualifiers meet in the Opening Round (OR), each game for one spot. " if v["field"] > 68 else ""}{since} Conference badges mark automatic bids; the percentages in the lists below are at-large chances (making the field without winning the conference tournament), and each list is in that order. Teams are then placed by the committee's bracketing rules and 2027 sites (regional and first/second-round sites shown in each region; details under the bracket).</p>
 <div class="bracket">{''.join(regions)}</div>
 <div class="blists">{lst("Last Four Byes", byes)}{lst("Last Four In", last_in)}{lst("First Four Out", first_out)}{lst("Next Four Out", next_out)}{lst("Dropped out", dropped) if dropped else ""}</div>
 <h3 class="lop-h">Opening Round</h3><div class="orgrid">{ors}</div>
