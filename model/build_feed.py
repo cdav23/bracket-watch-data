@@ -119,14 +119,19 @@ def feed_for(v, logos):
                   "pm": round((v.get("prev_make") or {}).get(t, s["make"] * 100), 1)}
     at = b["at_large"]
     in_or = {t for a, c, _ in b["opening"] for t in (a, c)}
+
+    def by_at_large(ts):
+        # bubble lists show at-large odds, so they read in that order (display only;
+        # who's in and the seed lines come from the bracket above)
+        return sorted(ts, key=lambda t: -(out[t]["mk"] - out[t]["au"]))
     return {"v": FEED_VERSION, "g": v["g"], "season": v["season"], "model": SV.MODEL_VERSION,
             "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "sims": v["n"], "net_official": v["net_through"] is not None, "net_through": v["net_through"],
             "field": v["field"],
             "regions": {r: sites["label"][r].split("·")[-1].strip() for r in sites["label"]},
             "one": b["curve"][:4],
-            "byes": [t for t in at if t not in in_or][-4:], "last_in": [t for t in at if t in in_or][-4:],
-            "first_out": b["out"][:4], "next_out": b["out"][4:8],
+            "byes": by_at_large([t for t in at if t not in in_or][-4:]), "last_in": by_at_large([t for t in at if t in in_or][-4:]),
+            "first_out": by_at_large(b["out"][:4]), "next_out": by_at_large(b["out"][4:8]),
             "dropped": [t for t in (v.get("prev_lines") or {}) if t not in b["line_of"] and t in teams],
             "rise": movers(out)[0], "fall": movers(out)[1],
             "r64": first_round(v), "opening": opening_round(v),
