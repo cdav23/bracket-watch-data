@@ -571,8 +571,7 @@ SIM_WORKERS = 2        # processes per build (this PC: 2 cores); 1 = all in this
 _POOL = None
 
 # Games in progress. LIVE_SIMS: the sims start a live game from its score and
-# time left instead of from tip-off (the feed turns it on; the web app reruns
-# its sims only when a game goes final, so it keeps it off). The final margin
+# time left instead of from tip-off (the web app and the feed turn it on). The final margin
 # is the current lead plus the pregame edge for the share of the game left,
 # give or take LIVE_SPREAD scaled by the square root of the share left, with
 # LATE_CUSHION minutes added for fouling and extra possessions. Fit on

@@ -57,6 +57,8 @@ def sim_net(g, season, teams, games, eff):
     off = N.official(g, season, teams, games)
     return off[0] if off else N.stand_in(teams, eff, {})
 MIN_REBUILD = 10 * 60      # re-rate + re-simulate at most this often per gender (game nights bring finals nonstop)
+LIVE_REBUILD = 15 * 60     # games in progress (score/clock only): re-simulate at most this often per gender
+S.LIVE_SIMS.update(m=True, w=True)   # the sims start games in progress from their score and time left
 PAGE_REFRESH = 60
 RARE_UPSET = 0.05          # below this upset chance the "if the underdog wins" seasons are too few
 MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
@@ -594,8 +596,12 @@ def fingerprint(games):
     return tuple((x["id"], x["st"], x.get("hs"), x.get("as")) for x in games if x["st"] in ("post", "off"))
 
 
+def live_fingerprint(games):
+    return tuple((x["id"], x.get("hs"), x.get("as"), x.get("period"), x.get("clock")) for x in games if x["st"] == "in")
+
+
 def poll_loop():
-    last_full, games, prints, built = {}, {}, {}, {}
+    last_full, games, prints, built, lprints = {}, {}, {}, {}, {}
     while True:
         season = D.season_of(date.today())
         err = None
@@ -615,14 +621,16 @@ def poll_loop():
                     games[g] += [x for x in fresh.values() if x["id"] not in known]
                     games[g].sort(key=lambda x: x["date"])
                 fp = fingerprint(games[g])
+                lfp = live_fingerprint(games[g])
                 v = state.snapshot(g)[0]
                 started = v is not None and any(x["st"] != "pre" and x["id"] not in v["tipoff"]
                                                  for x in games[g] if local_day(x["date"]) == date.today())
-                due = time.time() - built.get(g, 0) > MIN_REBUILD
-                if v is None or ((fp != prints.get(g) or started) and due):
+                since = time.time() - built.get(g, 0)
+                live_due = bool(lfp) and lfp != lprints.get(g) and since > LIVE_REBUILD
+                if v is None or ((fp != prints.get(g) or started) and since > MIN_REBUILD) or live_due:
                     built[g] = time.time()
                     v = build_view(g, season, games[g], previous=v)
-                    prints[g] = fp
+                    prints[g], lprints[g] = fp, lfp
                     state.store(g, v)
                 else:
                     # live scores only: keep the model, swap in today's games
