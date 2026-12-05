@@ -570,6 +570,39 @@ REGRADE = {"m": True, "w": True}
 SIM_WORKERS = 2        # processes per build (this PC: 2 cores); 1 = all in this process
 _POOL = None
 
+# Games in progress. LIVE_SIMS: the sims start a live game from its score and
+# time left instead of from tip-off (the feed turns it on; the web app reruns
+# its sims only when a game goes final, so it keeps it off). The final margin
+# is the current lead plus the pregame edge for the share of the game left,
+# give or take LIVE_SPREAD scaled by the square root of the share left, with
+# LATE_CUSHION minutes added for fouling and extra possessions. Fit on
+# play-by-play of 1,400 2025-26 games (server.live_home_prob uses the same).
+LIVE_SIMS = {"m": False, "w": False}
+LIVE_SPREAD = {"m": 14.0, "w": 12.0}
+LATE_CUSHION = {"m": 0.75, "w": 3.0}
+
+
+def clock_minutes(c):
+    """ESPN display clock ("12:34", "45.2" in the last minute) -> minutes."""
+    try:
+        if ":" in c:
+            m, sec = c.split(":")
+            return int(m) + float(sec) / 60.0
+        return float(c) / 60.0
+    except (ValueError, AttributeError):
+        return 0.0
+
+
+def live_state(x, g):
+    """(home lead, share of the game left, spread of the final margin) for a
+    game in progress; halves for men, quarters for women, 5-minute overtimes."""
+    n = D.REG_PERIODS[g]
+    per = x.get("period") or 1
+    clk = clock_minutes(x.get("clock", ""))
+    left = max(0.0, (n - per) * (40.0 / n) + clk if per <= n else clk)
+    lead = (x.get("hs") or 0) - (x.get("as") or 0)
+    return lead, left / 40.0, LIVE_SPREAD[g] * math.sqrt((left + LATE_CUSHION[g]) / 40.0)
+
 
 def _pool():
     global _POOL
@@ -581,7 +614,8 @@ def _pool():
 
 
 def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=None, watch=(), g="m", field=FIELD,
-             net_rank=None, field_weights=None, workers=None, committee_sd=None, drift_sd=None, regrade=None):
+             net_rank=None, field_weights=None, workers=None, committee_sd=None, drift_sd=None, regrade=None,
+             live=None):
     """The seasons are split into `workers` parts with their own fixed seeds,
     run side by side (one here, the rest in a helper process) and added up.
     Same data and seed -> same numbers, whether the helper ran or not."""
@@ -591,7 +625,8 @@ def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=No
     kw = dict(prior_sd=prior_sd, watch=list(watch), g=g, field=field, net_rank=net_rank, field_weights=field_weights,
               committee_sd=COMMITTEE_SD.get(g, 0.0) if committee_sd is None else committee_sd,
               drift_sd=DRIFT_SD.get(g, 0.0) if drift_sd is None else drift_sd,
-              regrade=REGRADE.get(g, False) if regrade is None else regrade)
+              regrade=REGRADE.get(g, False) if regrade is None else regrade,
+              live=LIVE_SIMS.get(g, False) if live is None else live)
     if workers <= 1 or sims < 200:
         return _finish(_simulate_part(*args, sims=sims, seed=seed, **kw), field)
     n = [sims // workers + (1 if i < sims % workers else 0) for i in range(workers)]
@@ -634,7 +669,7 @@ def _merge(parts):
 
 
 def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=None, watch=(), g="m", field=FIELD,
-                   net_rank=None, field_weights=None, committee_sd=0.0, drift_sd=0.0, regrade=False):
+                   net_rank=None, field_weights=None, committee_sd=0.0, drift_sd=0.0, regrade=False, live=False):
     """Raw counts for `sims` seasons (see _finish).
     Returns {"teams": {team: stats}, "swing": {game id: {...}}, "n": sims}.
     Team stats: mean wins/losses (with conference tournament games) and
@@ -672,7 +707,11 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     todo_key = []         # the same key for each remaining game
     watch = set(watch)
     watched = []          # (game id, index in todo)
+    todo_live = []        # (home lead, share left, spread) of each remaining game in progress, else None
+    live_ct = {}          # conference tournament games in progress: {frozenset(pair): (home, lead, share left, spread)}
     for x in games:
+        if live and x["st"] == "in" and D.is_conf_tourney(x):
+            live_ct[frozenset((x["h"], x["a"]))] = (x["h"],) + live_state(x, g)
         if x["st"] == "post" and D.is_conf_tourney(x):
             won = x["h"] if x["hs"] > x["as"] else x["a"]
             known[frozenset((x["h"], x["a"]))] = won
@@ -705,6 +744,7 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
                                                              and teams[h]["conf"] == teams[a]["conf"])))
             todo_day.append(_day_number(x["date"]))
             todo_key.append(slot_keys[-1])
+            todo_live.append(live_state(x, g) if live and x["st"] == "in" else None)
     res = Resume(field_weights, ratings, hca, sigma, net_rank, g) if (field_weights and net_rank) else None
     base_rs, d1w0, d1l0, sos = {}, {}, {}, {}
     regrade = bool(regrade and res)
@@ -829,10 +869,11 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
                         if gap > 0:
                             drift[t] = drift.get(t, 0.0) + z * (gap * drift_q) ** 0.5
                             last[t] = d
-                dm = (pre_mg[i] + nudge.get(hid, 0.0) + drift.get(hid, 0.0) - nudge.get(aid, 0.0) - drift.get(aid, 0.0)
-                      + zg * sigma)
+                mu = pre_mg[i] + nudge.get(hid, 0.0) + drift.get(hid, 0.0) - nudge.get(aid, 0.0) - drift.get(aid, 0.0)
             else:
-                dm = pre_mg[i] + nudge.get(hid, 0.0) - nudge.get(aid, 0.0) + zg * sigma
+                mu = pre_mg[i] + nudge.get(hid, 0.0) - nudge.get(aid, 0.0)
+            lv = todo_live[i]
+            dm = mu + zg * sigma if lv is None else lv[0] + mu * lv[1] + zg * lv[2]
             if regrade:
                 r_ = dm - pre_mg[i]
                 resid[hid] = resid.get(hid, 0.0) + r_
@@ -880,7 +921,11 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
                   + (hca if x_home else 0.0))
             if tired:
                 mg += rest_pen * ((1 if tired[1] else 0) - (1 if tired[0] else 0))
-            tot = mg + rnd.gauss(0.0, sigma)
+            lv = live_ct.get(frozenset((x, y))) if live_ct else None
+            if lv is None:
+                tot = mg + rnd.gauss(0.0, sigma)
+            else:
+                tot = (lv[1] if x == lv[0] else -lv[1]) + mg * lv[2] + rnd.gauss(0.0, lv[3])
             won = x if tot > 0 else y
             lost = y if won == x else x
             if regrade:

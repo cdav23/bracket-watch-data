@@ -20,6 +20,9 @@ FEED = ROOT / "feed"
 LOGOS = ROOT / "logos.json"      # {team id: {"lg": 12px, "lb": 20px}} made by tools/make_logos.py
 FEED_VERSION = 1
 
+# games in progress start from their score and time left (see hoops_sim.LIVE_SIMS)
+SV.S.LIVE_SIMS.update(m=True, w=True)
+
 # names too long for a tile: tried after the full name, before the abbreviation
 SHORT = {"North Carolina": "N Carolina", "South Carolina": "S Carolina", "East Carolina": "E Carolina",
          "Boston College": "Boston Col", "Bowling Green": "Bowling Grn", "Mississippi St": "Miss St",

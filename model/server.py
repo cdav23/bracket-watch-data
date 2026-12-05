@@ -1289,8 +1289,8 @@ def render_myteam(v, team=None):
 # 2025-26 games (score at every minute and the last 5 minutes): the old
 # spread 11 / cushion 0.75 was too sure (shown 94% in the last 5 minutes won
 # 88% men, 91% women). Log loss men .3909 -> .3831, women .3142 -> .3096.
-LIVE_SPREAD = {"m": 14.0, "w": 12.0}     # points: final-margin spread for a whole game
-LATE_CUSHION = {"m": 0.75, "w": 3.0}     # minutes; see live_home_prob
+LIVE_SPREAD = S.LIVE_SPREAD     # points: final-margin spread for a whole game
+LATE_CUSHION = S.LATE_CUSHION   # minutes; see live_home_prob
 LIVE_NOTE = ("Live games: the bar is the live win chance from the score, time left and pregame edge (tip-off chance in "
              "brackets), and each team's field chance blends its two outcomes by that live chance. ")
 
