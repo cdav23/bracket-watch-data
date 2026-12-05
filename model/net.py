@@ -86,7 +86,7 @@ def stand_in(teams, eff, wab):
 
 NET_URL = {"m": "https://www.ncaa.com/rankings/basketball-men/d1/ncaa-mens-basketball-net-rankings",
            "w": "https://www.ncaa.com/rankings/basketball-women/d1/ncaa-womens-basketball-net-rankings"}
-NET_TTL = 3 * 3600      # how long a fetched NET page is kept
+NET_TTL = 30 * 60       # how long a fetched NET page is kept
 
 
 ALIAS = {"miami fl": "miami", "california baptist": "ca baptist", "saint marys ca": "saint marys", "st johns ny": "st johns", "southern california": "usc",
