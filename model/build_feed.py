@@ -129,7 +129,7 @@ def feed_for(v, logos):
         return sorted(ts, key=lambda t: -(out[t]["mk"] - out[t]["au"]))
     return {"v": FEED_VERSION, "g": v["g"], "season": v["season"], "model": SV.MODEL_VERSION,
             "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "sims": v["n"], "net_official": v["net_through"] is not None, "net_through": v["net_through"],
+            "sims": v["n"], "net_official": v["net_through"] is not None, "net_through": v["net_through"].isoformat() if v["net_through"] else None,
             "field": v["field"],
             "regions": {r: sites["label"][r].split("·")[-1].strip() for r in sites["label"]},
             "one": b["curve"][:4],
