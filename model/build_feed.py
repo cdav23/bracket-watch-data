@@ -12,8 +12,11 @@ from pathlib import Path
 
 import bracket as B
 import hoops_data as D
+import hoops_eff as E
 import hoops_model as M
 import server as SV
+
+E.BOX_MIRROR = None   # this repo's box scores are the source the live app copies
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "feed"

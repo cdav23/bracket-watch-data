@@ -28,6 +28,11 @@ import hoops_data as D
 
 BOX = D.DATA / "box"
 FT_WEIGHT = 0.475
+# The GDN feed repo's box scores are the single source: the live app copies
+# them so both rate teams from identical numbers (ESPN sometimes corrects a box
+# score after the first download). build_feed.py sets this to None, since the
+# feed's own file is the source there.
+BOX_MIRROR = "https://raw.githubusercontent.com/cdav23/bracket-watch-data/main/model/data/box/{g}_{season}.jsonl"
 
 
 class EParams:
@@ -157,6 +162,39 @@ _WANT = ("fieldGoalsAttempted", "offensiveRebounds", "totalTurnovers", "turnover
 _failed = {}          # game id -> tries, so a game ESPN never fills doesn't get asked for forever
 
 
+def _box_rows(text):
+    rows = {}
+    for ln in text.splitlines():
+        try:
+            r = json.loads(ln)
+            rows[r["id"]] = r
+        except Exception:
+            pass
+    return rows
+
+
+def sync_box(g, season):
+    """Replace the local box scores with BOX_MIRROR's copy. Local rows for games
+    the mirror doesn't have yet are kept until it does. Returns how many local
+    rows were kept, or None if the mirror couldn't be read."""
+    if not BOX_MIRROR:
+        return None
+    try:
+        mirror = _box_rows(D.get(BOX_MIRROR.format(g=g, season=season), tries=2))
+    except Exception:
+        return None
+    if len(mirror) < 50:
+        return None
+    path = BOX / f"{g}_{season}.jsonl"
+    local = _box_rows(path.read_text(encoding="utf-8")) if path.exists() else {}
+    extra = [r for k, r in local.items() if k not in mirror]
+    lines = [json.dumps(r) for r in mirror.values()] + [json.dumps(r) for r in extra]
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return len(extra)
+
+
 def update_box(g, season, games, max_new=400, pause=0.25):
     """Fetch the home team's FGA / OREB / TO / FTA for finished Division I vs
     Division I games not saved yet (ESPN's light team-stats feed, about 29 KB a
@@ -164,6 +202,7 @@ def update_box(g, season, games, max_new=400, pause=0.25):
     call, so one model run never stalls for long."""
     import time
     BOX.mkdir(parents=True, exist_ok=True)
+    sync_box(g, season)
     path = BOX / f"{g}_{season}.jsonl"
     have = set()
     if path.exists():
