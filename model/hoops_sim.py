@@ -560,7 +560,7 @@ COMMITTEE_SD = {"m": 0.45, "w": 0.45}
 # sim walks every team's strength randomly between its remaining games; the
 # sd of that change over 100 days, in points per game.
 # 3.5 from the same replays (Dec 1 top-4 calibration 0.80 -> 0.93, Mar 1 0.86 -> 1.09).
-DRIFT_SD = {"m": 3.5, "w": 3.5}
+DRIFT_SD = {"m": 3.5, "w": 3.5 * 1.08}   # women x1.08: server.RATING_SPREAD
 # REST: in a conference tournament, a team that played the day before against
 # an opponent that did not falls short of its predicted margin by this much
 # (2019-20..2025-26 conference tournaments, home-side bias removed: men -2.0

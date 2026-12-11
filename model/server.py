@@ -65,7 +65,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
 # ignored, so "tip-off -> now" never mixes two different models (11/2: George
 # Washington showed +36 from a pre-tournament snapshot).
-MODEL_VERSION = "2026-12-11 neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
+MODEL_VERSION = "2026-12-11 women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
@@ -88,9 +88,17 @@ PARAMS = {
     "w": M.Params(cap=25.0, ridge=2.0, carry=1.0, sigma=9.5),
 }
 
+# RATING SPREAD: the fitted ratings come out squeezed for women: in walk-forward
+# 2024-25 / 2025-26, actual margins ran 1.08x the predicted ones in both seasons
+# (men 1.01), and teams on a winning streak beat predictions by +0.66 pts
+# (+0.13 after stretching). Ratings and home edge are stretched by this factor;
+# SIGMA, PRIOR_SD and hoops_sim.DRIFT_SD are widened by the same factor, so
+# win chances are unchanged and predicted margins come out the right size.
+RATING_SPREAD = {"m": 1.0, "w": 1.08}
+
 # How far a team's rating typically moves from one season to the next (sd, 2024-25 -> 2025-26):
 # the starting uncertainty of each rating in the simulations.
-PRIOR_SD = {"m": 4.6, "w": 5.6}
+PRIOR_SD = {"m": 4.6, "w": 5.6 * RATING_SPREAD["w"]}
 
 # BLEND (11/3/2026, tools/eff_test.py on 2024-25 and 2025-26, men and women):
 # the rating used everywhere is 65% efficiency rating (points per 100
@@ -102,7 +110,7 @@ PRIOR_SD = {"m": 4.6, "w": 5.6}
 # Params.sigma for win chances and the simulations.
 EFF_WEIGHT = 0.65
 EPARAMS = E.EParams(cap=50.0)
-SIGMA = {"m": 11.0, "w": 11.0}
+SIGMA = {"m": 11.0, "w": 11.0 * RATING_SPREAD["w"]}
 
 # HOME EDGE: early-season home games are mostly big schools hosting small ones,
 # so the fitted home edge opens at 5-7 points and takes a month to settle.
@@ -357,7 +365,10 @@ def blended_ratings(g, season, games, margin_r, margin_hca):
             out[t] = mr
         else:
             out[t] = EFF_WEIGHT * (er[t][0] + er[t][1]) * k + (1 - EFF_WEIGHT) * mr
-    return out, EFF_WEIGHT * eh * k + (1 - EFF_WEIGHT) * margin_hca, {"avg": avg, "tempo": tempo, "eff": er, "hca": eh}
+    f = RATING_SPREAD[g]
+    if f != 1.0:
+        out = {t: v * f for t, v in out.items()}
+    return out, f * (EFF_WEIGHT * eh * k + (1 - EFF_WEIGHT) * margin_hca), {"avg": avg, "tempo": tempo, "eff": er, "hca": eh}
 
 
 def get_polls(g):
