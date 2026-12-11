@@ -65,7 +65,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
 # ignored, so "tip-off -> now" never mixes two different models (11/2: George
 # Washington showed +36 from a pre-tournament snapshot).
-MODEL_VERSION = "2026-12-11 women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
+MODEL_VERSION = "2026-12-11 men's schedule-credit cut 0.5 + women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES

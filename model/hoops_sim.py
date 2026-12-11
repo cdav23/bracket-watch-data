@@ -556,6 +556,15 @@ def place_field(ordered, autos, at_large, score, field):
 # replays used a stand-in NET (noisier than the real one), so 0.45, a little
 # under the best value.
 COMMITTEE_SD = {"m": 0.45, "w": 0.45}
+
+# SCHEDULE CREDIT FOR MIDDLING RECORDS: below this D1 win %, a team's
+# schedule-strength credit is cut in proportion to how far below it is
+# (score -= cut * (SOS_CREDIT_WP - win %) * schedule strength). Backtest
+# 2022-2026 men: power-conference bubble teams with weak records were
+# forecast 23.7% and made it 14.7%. Cut 0.5 improved 3 of 5 seasons (1.0
+# improved 4 of 5 but cut SEC bubble teams further than the backtest supports).
+SOS_CREDIT_WP = 0.62
+SOS_CREDIT_CUT = {"m": 0.5, "w": 0.0}
 # DRIFT: teams really change during a season (injuries, development). Each
 # sim walks every team's strength randomly between its remaining games; the
 # sd of that change over 100 days, in points per game.
@@ -1027,10 +1036,14 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
         if res:
             fw = field_weights
             fw_w, fw_s, fw_r = fw["wpct"], fw["sos"], fw["rating"]
+            sk = SOS_CREDIT_CUT.get(g, 0.0)
             for t in d1:
                 gt = d1w[t] + d1l[t]
-                score[t] = (rs[t] + fw_w * (d1w[t] / gt if gt else 0.5) + fw_s * sos_t[t]
+                wp_ = d1w[t] / gt if gt else 0.5
+                score[t] = (rs[t] + fw_w * wp_ + fw_s * sos_t[t]
                             + fw_r * (rat_t[t] + nudge[t] + drift.get(t, 0.0)))
+                if sk and wp_ < SOS_CREDIT_WP and sos_t[t] > 0:
+                    score[t] -= sk * (SOS_CREDIT_WP - wp_) * sos_t[t]
             if committee_sd > 0:
                 for t in d1:
                     score[t] += gauss(0.0, committee_sd)
