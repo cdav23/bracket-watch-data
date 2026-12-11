@@ -563,8 +563,9 @@ COMMITTEE_SD = {"m": 0.45, "w": 0.45}
 # 2022-2026 men: power-conference bubble teams with weak records were
 # forecast 23.7% and made it 14.7%. Cut 0.5 improved 3 of 5 seasons (1.0
 # improved 4 of 5 but cut SEC bubble teams further than the backtest supports).
+# Women 2022-2026: same pattern (20.1% vs 14.9%); 0.5 improved 4 of 5, one flat.
 SOS_CREDIT_WP = 0.62
-SOS_CREDIT_CUT = {"m": 0.5, "w": 0.0}
+SOS_CREDIT_CUT = {"m": 0.5, "w": 0.5}
 # DRIFT: teams really change during a season (injuries, development). Each
 # sim walks every team's strength randomly between its remaining games; the
 # sd of that change over 100 days, in points per game.
