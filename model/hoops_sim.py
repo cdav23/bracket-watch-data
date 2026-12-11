@@ -549,7 +549,7 @@ def place_field(ordered, autos, at_large, score, field):
 # team's selection score before the field and seed lines are picked.
 # Size from the 2024-25 / 2025-26 replays (Dec 1 - Mar 1 snapshots vs the real
 # fields): with DRIFT_SD below, 0.2 made top-4 odds honest at every date.
-# 2026-12-11 (Chris OK): raised to 0.45. Selection Sunday replays of 2022-26
+# Raised to 0.45. Selection Sunday replays of 2022-26
 # (both genders) showed 0.2 too confident on the bubble: 5-30% teams got in
 # ~3x as often as forecast, 60-90% teams missed too often. Best log loss was
 # 0.5 for men and 0.5-0.7 for women, for both at-large and top-4 odds. Those

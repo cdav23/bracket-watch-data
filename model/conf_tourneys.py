@@ -259,6 +259,8 @@ def play(f, order, game, known=None, out=(), strength=None, log=None, rest=False
             return k
         if (a in out) != (b in out):
             return b if a in out else a
+        if log is not None:
+            log["rnd"] = rnd              # round of the game being played, for game callbacks
         kw = {}
         if rest and neutral_round(rnd) and neutral_round(rnd - 1):
             ta, tb = played.get(a) == rnd - 1, played.get(b) == rnd - 1

@@ -373,6 +373,14 @@ def get_polls(g):
         return (old[0], old[1]) if old else ({}, "")
 
 
+DAY_START_HOUR = 4    # the hoops day turns over at 4 AM Eastern, after late West Coast games
+
+
+def game_day():
+    """Today's date for games and swings: before 4 AM it is still yesterday."""
+    return (datetime.now() - timedelta(hours=DAY_START_HOUR)).date()
+
+
 def local_day(iso):
     return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().date()
 
@@ -382,18 +390,40 @@ def kickoff_file(g):
     return D.DATA / f"tipoff_{g}.json"
 
 
-def record_tipoffs(g, games, make_before):
+def game_reach(x, teams):
+    """Teams a game can really move: the two teams, plus their conference
+    mates in a conference game (elsewhere the effect is below sim noise)."""
+    hid, aid = M.side_ids(x)
+    reach = {hid, aid}
+    if x.get("conf") and hid in teams:
+        c = teams[hid]["conf"]
+        reach |= {t for t, info in teams.items() if info["conf"] == c}
+    return reach
+
+
+def record_tipoffs(g, games, make_before, previous=None, teams=None):
     """Freeze each game's field chances as they stood just before tip-off:
     when a game is first seen live or final, store the chances from the
-    previous model run (taken while it was still upcoming)."""
+    previous model run (taken while it was still upcoming), plus that run's
+    chances for each result of this game (so a final can show this game's
+    own effect, apart from every other result that day)."""
     store = load_json(kickoff_file(g), {})
     changed = False
+    raw_before = (previous or {}).get("swing_raw") or {}
     if make_before:
         for x in games:
-            if x["st"] in ("in", "post") and x["id"] not in store and local_day(x["date"]) == date.today():
-                store[x["id"]] = {"day": date.today().isoformat(), "make": make_before, "ver": MODEL_VERSION}
+            if x["st"] in ("in", "post") and x["id"] not in store and local_day(x["date"]) == game_day():
+                snap = {"day": game_day().isoformat(), "make": make_before, "ver": MODEL_VERSION}
+                sw = raw_before.get(x["id"])
+                if sw and teams:
+                    reach = game_reach(x, teams)
+                    snap["swing"] = {t: [sw["if_home"].get(t, 0.0) * 100.0, sw["if_away"].get(t, 0.0) * 100.0] for t in reach}
+                    snap["n"] = [sw["n_home"], sw["n_away"]]
+                    t4 = (previous or {}).get("top4") or {}
+                    snap["top4"] = {t: [t4.get(t, 0.0), sw["top4_if_home"].get(t, 0.0) * 100.0, sw["top4_if_away"].get(t, 0.0) * 100.0] for t in reach}
+                store[x["id"]] = snap
                 changed = True
-    keep = (date.today() - timedelta(days=2)).isoformat()
+    keep = (game_day() - timedelta(days=2)).isoformat()
     for k in [k for k, v in store.items() if v.get("day", "") < keep]:
         del store[k]
         changed = True
@@ -463,8 +493,8 @@ def baseline(g, season, games, teams, fp, priors, field, kind="base"):
         yday = first.isoformat()
         as_of = first - timedelta(days=1)
     else:
-        yday = (date.today() - timedelta(days=1)).isoformat()
-        as_of = date.today() - timedelta(days=2)
+        yday = (game_day() - timedelta(days=1)).isoformat()
+        as_of = game_day() - timedelta(days=2)
     got = B.load_base(g, yday, BASE_VERSION, kind)
     lines, make = got if got else (None, {})
     if lines is None:
@@ -509,7 +539,7 @@ def build_view(g, season, games, previous=None):
     margin_r, margin_hca = M.fit(games, priors, fp, start=None)
     ratings, hca, effinfo = blended_ratings(g, season, games, margin_r, margin_hca)
     sigma = SIGMA[g]
-    today = date.today()
+    today = game_day()
     todays = [x for x in games if local_day(x["date"]) == today]
     watch = [x["id"] for x in todays if x["st"] in ("pre", "in") and D.is_regular(x)]
     field = S.field_size(season)
@@ -523,7 +553,7 @@ def build_view(g, season, games, previous=None):
     make = {t: s["make"] * 100.0 for t, s in st.items()}
     top4 = {t: s["top4"] * 100.0 for t, s in st.items()}
     make_before = (previous or {}).get("make")
-    tipoff = record_tipoffs(g, games, make_before)
+    tipoff = record_tipoffs(g, games, make_before, previous, teams)
     gp = S.team_games_played(games)
     # strength of schedule so far: average rating of opponents played (non-D1 counts as its pooled rating)
     opp = {}
@@ -557,10 +587,7 @@ def build_view(g, season, games, previous=None):
         # effect on everyone else (bubble competition) is far smaller than
         # the simulations' sampling noise, which across ~150 teams with a
         # chance would otherwise show up as fake swings.
-        reach = {hid, aid}
-        if x["conf"] and hid in teams:
-            c = teams[hid]["conf"]
-            reach |= {t for t, info in teams.items() if info["conf"] == c}
+        reach = game_reach(x, teams)
         deltas = swing_rows(sw["if_home"], sw["if_away"], make, n_home, n_away, reach)
         top4_deltas = swing_rows(sw["top4_if_home"], sw["top4_if_away"], top4, n_home, n_away, reach)
         rare = min(ph, 1.0 - ph) < RARE_UPSET
@@ -601,7 +628,7 @@ def live_fingerprint(games):
 
 
 def poll_loop():
-    last_full, games, prints, built, lprints = {}, {}, {}, {}, {}
+    last_full, games, prints, built, lprints, built_day = {}, {}, {}, {}, {}, {}
     while True:
         season = D.season_of(date.today())
         err = None
@@ -613,7 +640,7 @@ def poll_loop():
                 else:
                     # refresh just today (and yesterday, for late finishes)
                     fresh = {}
-                    for d in (date.today() - timedelta(days=1), date.today()):
+                    for d in (game_day() - timedelta(days=1), game_day()):
                         for x in D.day(g, d):
                             fresh[x["id"]] = x
                     games[g] = [fresh.get(x["id"], x) for x in games[g]]
@@ -624,22 +651,26 @@ def poll_loop():
                 lfp = live_fingerprint(games[g])
                 v = state.snapshot(g)[0]
                 started = v is not None and any(x["st"] != "pre" and x["id"] not in v["tipoff"]
-                                                 for x in games[g] if local_day(x["date"]) == date.today())
+                                                 for x in games[g] if local_day(x["date"]) == game_day())
                 since = time.time() - built.get(g, 0)
                 live_due = bool(lfp) and lfp != lprints.get(g) and since > LIVE_REBUILD
-                if v is None or ((fp != prints.get(g) or started) and since > MIN_REBUILD) or live_due:
+                # a new day needs its own games to watch, even with no new finals
+                new_day = built_day.get(g) != game_day()
+                if v is None or new_day or ((fp != prints.get(g) or started) and since > MIN_REBUILD) or live_due:
                     built[g] = time.time()
+                    built_day[g] = game_day()
                     v = build_view(g, season, games[g], previous=v)
                     prints[g], lprints[g] = fp, lfp
                     state.store(g, v)
                 else:
                     # live scores only: keep the model, swap in today's games
-                    today = date.today()
+                    today = game_day()
                     fresh = {x["id"]: x for x in games[g] if local_day(x["date"]) == today}
                     swings = [dict(s, game=fresh.get(s["game"]["id"], s["game"])) for s in v["swings"]]
                     v = dict(v, today=list(fresh.values()), swings=swings)
                     with state.lock:
                         state.view[g] = v
+                log_picks(pick_rows(v, games[g]), ROOT / "data" / f"picks_{g}.json")
             except Exception as e:
                 traceback.print_exc()
                 err = f"{D.GENDER_NAME[g]}: {e}"
@@ -719,8 +750,8 @@ def full_rec(v, t):
     return f'{s["now_w"]}-{s["now_l"]}, {s["now_cw"]}-{s["now_cl"]}'
 
 
-def team_cell(v, t, fallback, logo_first=True):
-    name = (f'<span class="tn"><span class="tline">{poll_rank(v, t)}{esc(team_name(v, t, fallback))}</span>'
+def team_cell(v, t, fallback, logo_first=True, tag=False):
+    name = (f'<span class="tn"><span class="tline">{poll_rank(v, t)}{esc(team_name(v, t, fallback))}{seed_tag(v, t) if tag else ""}</span>'
             f'<small class="trec">{full_rec(v, t)}{model_rank(v, t)}</small></span>')
     return f"{logo(t)}{name}" if logo_first else f"{name}{logo(t)}"
 
@@ -809,6 +840,17 @@ def importance_badge(leverage, rank):
     name, cls = next((n, c) for lo, n, c in IMPORTANCE_TIERS if score >= lo)
     return f'<span class="imp {cls}" title="{name} &middot; importance {score}/100 &middot; #{rank} today">{score}</span>'
 
+def net_tag(v):
+    """Small tag next to a page title: which games the NET in use counts; mouse-over = when it was posted."""
+    th = v.get("net_through")
+    if th:
+        at = N.posted(v["g"], th)
+        when = f"Picked up from ncaa.com {at:%a} {at:%b} {at.day}, {at:%I:%M %p}".replace(" 0", " ") if at else "From ncaa.com"
+        return (f' <span class="nettag" title="NCAA NET counting games through {th:%a}, {th:%b} {th.day}. {when}. '
+                f'The NCAA posts a new NET each morning; checked every 30 minutes.">NCAA NET &middot; games thru {th:%b} {th.day}</span>')
+    return ' <span class="nettag stand" title="The NCAA has not published this season&rsquo;s NET yet">NET* = our stand-in</span>'
+
+
 # ---------- pages ----------
 
 def render_odds(v, show="field"):
@@ -816,13 +858,15 @@ def render_odds(v, show="field"):
     order = sorted(v["teams"], key=lambda t: (-st[t]["make"], st[t]["avg_pos"]))
     if show != "all":
         order = [t for t in order if st[t]["make"] >= 0.005]
+    net = v.get("net", {})
+    star = "" if v.get("net_through") else "*"
     rows = []
     for i, t in enumerate(order):
         s, info = st[t], tinfo(v, t)
-        sep = '<tr class="sep"><td colspan="16">Outside the projected field</td></tr>' if i == v["field"] else ""
+        sep = '<tr class="sep"><td colspan="17">Outside the projected field</td></tr>' if i == v["field"] else ""
         rows.append(f"""{sep}<tr class="{'in-field' if i < v['field'] else ''}"><td class="rk">{i + 1}</td>
 <td class="team">{logo(t)}{poll_rank(v, t)}<span class="nm">{esc(info.get('short', ''))}</span></td>
-<td class="l cf">{esc(info.get('conf_abbr', ''))}</td><td>{s['now_w']}-{s['now_l']}</td><td class="num">{v['ratings'].get(t, 0):+.1f}</td>
+<td class="l cf">{esc(info.get('conf_abbr', ''))}</td><td>{s['now_w']}-{s['now_l']}</td><td class="num">{v['ratings'].get(t, 0):+.1f}</td><td class="netc">{net.get(t, '&ndash;')}</td>
 <td>{s['w']:.1f}-{s['l']:.1f}</td><td>{s['cw']:.1f}-{s['cl']:.1f}</td>
 <td {heat(s['make'] * 100)}><b>{pct(s['make'] * 100)}</b></td><td class="chg">{make_move(v, t, "prev_make")}</td><td class="chg">{make_move(v, t, "season_make")}</td><td>{pct(s['auto'] * 100)}</td><td>{pct(s['opening'] * 100)}</td>
 <td>{'&ndash;' if s['avg_seed'] is None else f"{s['avg_seed']:.1f}"}</td>
@@ -830,9 +874,9 @@ def render_odds(v, show="field"):
 <td class="cf">{v['model_rank'].get(t, '')}</td></tr>""")
     toggle = '<div class="seg">' + "".join(
         f'<a href="/?g={v["g"]}&show={k}" class="{"on" if show == k else ""}">{lab}</a>' for k, lab in (("field", "With a chance"), ("all", "All teams"))) + "</div>"
-    return f"""<div class="title-row"><h2>NCAA tournament odds</h2>{toggle}</div>
-<p class="note">In each of {v['n']:,} simulated seasons every conference plays its tournament in its 2027 format (see Conference Races); the champion takes the automatic bid, and the best other teams take the {v['field'] - 32} at-large spots, ranked by a r&eacute;sum&eacute; score fitted to the committee&rsquo;s real 2022&ndash;26 picks: wins and losses by opponent quality (the NET quadrants), strength of schedule, winning percentage and team strength, all from that simulated season including its conference tournaments. {"The field is 76 teams from 2027: the 12 lowest at-large teams and the 12 lowest automatic qualifiers play in the new 12-game Opening Round (Opening Rd column). " if v['field'] > 68 else ""}Until the NCAA releases its NET (usually the first week of December) our own stand-in sets the quadrants. Shaded = the {v['field']} most likely; numbers before names are the {esc(v['ap_label'] or 'AP')} AP poll; Model = overall seed order of the projected field.</p>
-<div class="odds-wrap"><div class="odds-main"><table class="odds"><thead><tr><th>#</th><th class="l">Team</th><th class="l">Conf</th><th>Rec</th><th>Rating</th><th>Proj</th><th>Proj conf</th>
+    return f"""<div class="title-row"><h2>NCAA tournament odds{net_tag(v)}</h2>{toggle}</div>
+<p class="note">In each of {v['n']:,} simulated seasons every conference plays its tournament in its 2027 format (see Conference Races); the champion takes the automatic bid, and the best other teams take the {v['field'] - 32} at-large spots, ranked by a r&eacute;sum&eacute; score fitted to the committee&rsquo;s real 2022&ndash;26 picks: wins and losses by opponent quality (the NET quadrants), strength of schedule, winning percentage and team strength, all from that simulated season including its conference tournaments. {"The field is 76 teams from 2027: the 12 lowest at-large teams and the 12 lowest automatic qualifiers play in the new 12-game Opening Round (Opening Rd column). " if v['field'] > 68 else ""}{'Quadrants use the NCAA NET.' if v.get('net_through') else 'Until the NCAA releases its NET (usually the first week of December) our own stand-in sets the quadrants.'} Shaded = the {v['field']} most likely; numbers before names are the {esc(v['ap_label'] or 'AP')} AP poll; Model = overall seed order of the projected field.</p>
+<div class="odds-wrap"><div class="odds-main"><table class="odds"><thead><tr><th>#</th><th class="l">Team</th><th class="l">Conf</th><th>Rec</th><th>Rating</th><th title="{'NCAA NET rank' if not star else 'Our stand-in NET until the NCAA publishes its first NET'}">NET{star}</th><th>Proj</th><th>Proj conf</th>
 <th>Make field</th><th title="Change in the chance of making the field since the start of yesterday (percentage points)">Day</th><th title="Change since the season began (percentage points)">Szn</th><th title="Wins the conference tournament (automatic bid)">Auto bid</th><th title="Plays in the Opening Round">Opening Rd</th><th title="Average seed when in the field">Avg seed</th><th>Top 4 seed</th><th>1 seed</th><th>Model</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>{top16_panel(v)}</div>"""
 
@@ -892,6 +936,31 @@ def season_tag(v, t):
     else:
         txt, tip = "&ndash;", f"Same {now} seed as when the season began"
     return f'<span class="szn" title="{tip}">szn {txt}</span>'
+
+
+REGION_ABBR = {"East": "E", "South": "S", "Midwest": "MW", "West": "W"}
+
+
+def seed_code(v, t):
+    """(seed, short tag) for a team in the mock bracket, e.g. (7, "7S"), (11, "11-R1 OR"); None if out."""
+    b = v.get("bracket") or {}
+    s, r = b.get("line_of", {}).get(t), b.get("region_of", {}).get(t)
+    if s is None or r is None:
+        return None
+    if v["g"] == "w":
+        lab = ((b.get("notes") or {}).get("sites") or {}).get("label", {}).get(r, "")
+        num = lab.strip()[-1:] if lab.strip()[-1:].isdigit() else ""
+        reg = f"-R{num}" if num else REGION_ABBR.get(r, r[:1])
+    else:
+        reg = REGION_ABBR.get(r, r[:1])
+    opening = any(t in (a, c) for a, c, _ in b.get("opening", []))
+    return s, f"{s}{reg}{' OR' if opening else ''}"
+
+
+def seed_tag(v, t):
+    """Small gray (seed+region) tag after a team name; the page script tints it when the seed moved."""
+    c = seed_code(v, t)
+    return f' <span class="sdt" data-tid="{t}" data-seed="{c[0]}">({c[1]})</span>' if c else ""
 
 
 def day_tag(v, t):
@@ -1042,14 +1111,14 @@ def render_today(v, sort="importance"):
         nowcell = lambda t, m: (f'<span class="now">{pct(m)} now</span>' if kick is None else
                                 f'<span class="now"><span class="kick">{pct(kick.get(t, 0.0))} &rarr;</span> <span class="{nowcls(t, m)}">{pct(m)}</span></span>')
         deltas = "".join(
-            f'<div class="delta{"" if sure else " noise"}{" kicked" if kick is not None else ""}">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}</span>'
+            f'<div class="delta{"" if sure else " noise"}{" kicked" if kick is not None else ""}">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}{seed_tag(v, t)}</span>'
             f'{nowcell(t, m)}'
             f'<span class="out {"up" if ia > ih else "down"}">{ab(aid, x["an"])} win &rarr; {pct(ia)}</span>'
             f'<span class="out {"up" if ih >= ia else "down"}">{ab(hid, x["hn"])} win &rarr; {pct(ih)}</span></div>'
             for t, d, m, ih, ia, sure in [(t, d, (ph * ih + (100 - ph) * ia) / 100 if live else m, ih, ia, sure)
                                           for t, d, m, ih, ia, sure in s["deltas"][:6]])
         top4s = "".join(
-            f'<div class="delta">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}</span>'
+            f'<div class="delta">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}{seed_tag(v, t)}</span>'
             f'<span class="now">{pct(m)} now</span>'
             f'<span class="out {"up" if ia > ih else "down"}">{ab(aid, x["an"])} win &rarr; {pct(ia)}</span>'
             f'<span class="out {"up" if ih >= ia else "down"}">{ab(hid, x["hn"])} win &rarr; {pct(ih)}</span></div>'
@@ -1068,7 +1137,7 @@ def render_today(v, sort="importance"):
         badge = importance_badge(s["leverage"], rank[x["id"]]) if x["id"] in rank else ""
         cards.append(f"""<div class="gcard{' live-card' if x['st'] == 'in' else ''}" data-teams="{search_keys(v, hid, aid)}">
   <div class="gtop">{badge}{status_html(v, x)}{tags_html(x)}<span class="spread">{line_text(v, x)}</span></div>
-  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span>{mid_cell(v, x, score)}<span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
+  <div class="gteams"><span>{team_cell(v, aid, x['an'], tag=True)}</span>{mid_cell(v, x, score)}<span class="home">{team_cell(v, hid, x['hn'], False, tag=True)}</span></div>
   <div class="wpbar"><div style="flex:{100 - ph:.1f};background:{ac}"></div><div style="flex:{ph:.1f};background:{hc}"></div></div>
   <div class="wplab"><span>{100 - ph:.0f}%</span><span>{f'live win chance <span class="kick">(tip-off {100 - ph0:.0f}&ndash;{ph0:.0f})</span>' if live else 'win chance'}</span><span>{ph:.0f}%</span></div>
   <div class="deltas">{deltas or ("" if top4s else '<div class="quiet">No team&rsquo;s chance of making the field moves even half a point either way.</div>')}{top4s}</div>
@@ -1189,7 +1258,7 @@ def render_myteam(v, team=None):
          if (s) location.replace('/myteam?g=%s&team=' + encodeURIComponent(s)); }
 })();
 </script>""" % (g, json.dumps(team or ""), g, g)
-    head = f'<div class="title-row"><h2>My Team</h2>{picker}</div>'
+    head = f'<div class="title-row"><h2>My Team{net_tag(v)}</h2>{picker}</div>'
     if not team:
         return head + '<p class="note">Pick your team: this page then shows its chances, its next game, and which of today&rsquo;s games matter most to it. Your pick is remembered in this browser (separately for men&rsquo;s and women&rsquo;s).</p>' + script
 
@@ -1340,34 +1409,82 @@ def tipoff_make(v, x):
     return snap.get("make") if snap.get("ver") == MODEL_VERSION else None
 
 
+def finals_rows(v, x, snap):
+    """(team, tip-off chance, chance after this result, now, solid) for a
+    final: this game's own effect when its pregame swings were frozen at
+    tip-off; otherwise the two teams' change since tip-off."""
+    kick, make = snap["make"], v["make"]
+    hid, aid = M.side_ids(x)
+    home_won = (x.get("hs") or 0) > (x.get("as") or 0)
+    rows = []
+    if snap.get("swing"):
+        nh, na = (max(1, n) for n in snap.get("n", [1, 1]))
+        n_res = nh if home_won else na
+        for t, (ih, ia) in snap["swing"].items():
+            if t not in v["teams"]:
+                continue
+            res, k = (ih if home_won else ia), kick.get(t, 0.0)
+            se = 100.0 * ((res / 100.0) * (1 - res / 100.0) / n_res) ** 0.5
+            rows.append((t, k, res, make.get(t, 0.0), t in (hid, aid) or abs(res - k) >= 2.0 * max(se, 0.25)))
+    else:
+        rows = [(t, kick.get(t, 0.0), make.get(t, 0.0), make.get(t, 0.0), True) for t in (hid, aid) if t in v["teams"]]
+    rows.sort(key=lambda r: (not r[4], -abs(r[2] - r[1])))
+    return [r for r in rows if abs(r[2] - r[1]) >= 1.0][:6]
+
+
+def finals_top4(v, x, snap):
+    """Top-4 seed lines for a final: this game's own effect (frozen at tip-off)."""
+    if not snap.get("top4") or (x.get("hs") or 0) == (x.get("as") or 0):
+        return []
+    home_won = (x.get("hs") or 0) > (x.get("as") or 0)
+    nh, na = (max(1, n) for n in snap.get("n", [1, 1]))
+    n_res, now = (nh if home_won else na), v.get("top4", {})
+    rows = []
+    for t, (k, ih, ia) in snap["top4"].items():
+        if t not in v["teams"]:
+            continue
+        r = ih if home_won else ia
+        se = 100.0 * ((r / 100.0) * (1 - r / 100.0) / n_res) ** 0.5
+        rows.append((t, k, r, now.get(t, 0.0), abs(r - k) >= 2.0 * max(se, 0.25)))
+    rows.sort(key=lambda r: (not r[4], -abs(r[2] - r[1])))
+    return [r for r in rows if abs(r[2] - r[1]) >= 1.0][:6]
+
+
 def render_finals(v):
-    """Today's finished games: who moved most since tip-off (includes every
-    other result since then, not just this game)."""
-    make = v["make"]
+    """Today's finished games: what this result did to field chances."""
     cards = []
     for x in sorted((x for x in v["today"] if x["st"] == "post"), key=lambda x: x["date"], reverse=True):
-        kick = tipoff_make(v, x)
-        if kick is None:
+        snap = v["tipoff"].get(x["id"]) or {}
+        if snap.get("ver") != MODEL_VERSION or not snap.get("make"):
             continue
         hid, aid = M.side_ids(x)
-        moved = sorted(((t, kick.get(t, 0.0), make.get(t, 0.0)) for t in set(kick) | {hid, aid} if t in v["teams"]),
-                       key=lambda m: -abs(m[2] - m[1]))
+        moved = finals_rows(v, x, snap)
+        t4rows = finals_top4(v, x, snap)
         rows = "".join(
-            f'<div class="fmove">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}</span>'
-            f'<span class="kick">{pct(k)}</span><span class="arr">&rarr;</span><span class="now">{pct(n)}</span>'
-            f'<span class="{"up" if n > k else "down"}">{"+" if n > k else "&minus;"}{abs(n - k):.0f}</span></div>'
-            for t, k, n in moved[:6] if abs(n - k) >= 0.5)
+            f'<div class="fmove{"" if solid else " noise"}">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}{seed_tag(v, t)}</span>'
+            f'<span class="kick">{pct(k)}</span><span class="arr">&rarr;</span><span class="now">{pct(r)}</span>'
+            f'<span class="{"up" if r > k else "down"}">{"+" if r > k else "&minus;"}{abs(r - k):.0f}</span>'
+            + (f'<span class="kick" title="field chance now, after every result since">now {pct(n)}</span>' if snap.get("swing") and abs(n - r) >= 1 else "")
+            + '</div>'
+            for t, k, r, n, solid in moved)
+        if t4rows:
+            rows += '<div class="khead">top-4 seed chance</div>' + "".join(
+                f'<div class="fmove{"" if solid else " noise"}">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}{seed_tag(v, t)}</span>'
+                f'<span class="kick">{pct(k)}</span><span class="arr">&rarr;</span><span class="now">{pct(r)}</span>'
+                f'<span class="{"up" if r > k else "down"}">{"+" if r > k else "&minus;"}{abs(r - k):.0f}</span>'
+                + (f'<span class="kick" title="top-4 chance now, after every result since">now {pct(n)}</span>' if abs(n - r) >= 1 else "")
+                + '</div>' for t, k, r, n, solid in t4rows)
         if not rows:
             continue
         cards.append(f"""<div class="gcard" data-teams="{search_keys(v, hid, aid)}">
   <div class="gtop"><span>{status_html(v, x)}</span></div>
-  <div class="gteams"><span>{team_cell(v, aid, x['an'])}</span>{mid_cell(v, x, f"{x['as']}&ndash;{x['hs']}")}<span class="home">{team_cell(v, hid, x['hn'], False)}</span></div>
+  <div class="gteams"><span>{team_cell(v, aid, x['an'], tag=True)}</span>{mid_cell(v, x, f"{x['as']}&ndash;{x['hs']}")}<span class="home">{team_cell(v, hid, x['hn'], False, tag=True)}</span></div>
   <div class="deltas">{rows}</div>
 </div>""")
     if not cards:
         return ""
-    return f"""<div class="tsec"><h3 class="lop-h">Final: field chances since tip-off</h3>
-<p class="note">Each team's chance of making the field at tip-off, and now. The change also counts every other result since then, not just this game. Finals where nobody moved a point are left out.</p>
+    return f"""<div class="tsec"><h3 class="lop-h">Final: what each result did</h3>
+<p class="note">Each team's chance of making the field at tip-off &rarr; with this result, from the simulations run just before the game: this game's own effect only. Up to six teams moved 1 point or more: the two teams, plus conference mates in a conference game (other teams' shifts from one game are below simulation noise). &ldquo;now&rdquo; (when different) also counts every other result since. Top-4 lines: the same for each team&rsquo;s chance of a top-4 seed. Faded = small enough to be simulation noise. Games whose pregame numbers weren't saved show just the two teams' change since tip-off.</p>
 <div class="ggrid">{''.join(cards)}</div></div>"""
 
 
@@ -1380,8 +1497,8 @@ def render_lopsided(v, swings):
         hid, aid = M.side_ids(x)
         ph = s["p_home"]
         rows.append(f"""<tr data-teams="{search_keys(v, hid, aid)}"><td class="l">{status_html(v, x)}</td>
-<td class="team">{logo(aid, 16)}{poll_rank(v, aid)}{esc(team_name(v, aid, x['an']))} <span class="trec">{rec(v, aid)}</span></td><td class="num">{100 - ph:.0f}%</td>
-<td class="c">{'vs' if x['neutral'] else 'at'}</td><td class="team">{logo(hid, 16)}{poll_rank(v, hid)}{esc(team_name(v, hid, x['hn']))} <span class="trec">{rec(v, hid)}</span></td><td class="num">{ph:.0f}%</td><td class="num">{line_text(v, x)}</td></tr>""")
+<td class="team">{logo(aid, 16)}{poll_rank(v, aid)}{esc(team_name(v, aid, x['an']))}{seed_tag(v, aid)} <span class="trec">{rec(v, aid)}</span></td><td class="num">{100 - ph:.0f}%</td>
+<td class="c">{'vs' if x['neutral'] else 'at'}</td><td class="team">{logo(hid, 16)}{poll_rank(v, hid)}{esc(team_name(v, hid, x['hn']))}{seed_tag(v, hid)} <span class="trec">{rec(v, hid)}</span></td><td class="num">{ph:.0f}%</td><td class="num">{line_text(v, x)}</td></tr>""")
     return f"""<div class="tsec"><h3 class="lop-h">Lopsided games ({len(rows)})</h3>
 <p class="note">The underdog wins too rarely in the simulations to measure what an upset would do. Win chances shown.</p>
 <table class="lop"><thead><tr><th class="l">Tip</th><th class="l">Visitor</th><th>Win</th><th></th><th class="l">Home</th><th>Win</th><th>Line</th></tr></thead>
@@ -1460,6 +1577,72 @@ def projected_seeds(members, sim, n_in):
     return {k + 1: (t, sim[t]["tseed"][k + 1] if k + 1 < len(sim[t]["tseed"]) else 0.0) for k, t in enumerate(order)}
 
 
+def render_ct_bracket(v, f, mem, n_in):
+    """The mock conference tournament as a left-to-right bracket tree (like
+    the printed conference brackets), drawn from the simulations: teams seeded
+    by average simulated seed, byes join where they enter, and at each junction
+    the team that wins that round more often in the simulations advances, with
+    that chance. The champion is the team that wins the tournament most often
+    (the summary's favorite and, if eligible, the mock bracket's automatic bid)."""
+    sim = v["sim"]
+    ex = set(f.get("exclude") or ())
+    seeds = projected_seeds([t for t in mem if t not in ex], sim, n_in)
+    order = [seeds[k][0] for k in sorted(seeds)]
+    order += sorted((t for t in mem if t not in ex and t not in order), key=lambda t: -v["ratings"].get(t, 0.0))
+    drawn = [t for t in mem if t not in ex]
+    champ = max(drawn, key=lambda t: (sim[t]["ct"], sim[t]["treach"][0], sum(sim[t]["treach"][1:]), v["ratings"].get(t, 0.0)))
+    games = []
+
+    def alive(t, r):
+        tr = sim[t]["treach"]
+        return sim[t]["ct"] if r >= len(tr) else tr[r]
+
+    def game(x, y, x_home, **kw):
+        r = log.get("rnd", 0) + 1          # round reached by the winner
+        if champ in (x, y):
+            w = champ
+        else:
+            w = max((x, y), key=lambda t: (alive(t, r), sim[t]["ct"], v["ratings"].get(t, 0.0)))
+        games.append((x, y, alive(w, r), w))
+        return w
+    log = {}
+    C.play(f, order, game, log=log, strength=lambda t: v["ratings"].get(t, 0.0))
+    seed_of = log.get("seed", {})
+    if not games:
+        return ""
+    last_win, nodes = {}, []
+    for i, (x, y, p, w) in enumerate(games):
+        nodes.append(([last_win.get(x, ("t", x)), last_win.get(y, ("t", y))], p, w))
+        last_win[w] = ("g", i)
+
+    def best(slot):
+        if slot[0] == "t":
+            return seed_of.get(slot[1], 99)
+        kids = nodes[slot[1]][0]
+        return min(best(kids[0]), best(kids[1]))
+
+    def team(t, extra=""):
+        return (f'<span class="ctt"><span class="sd">{seed_of.get(t, "")}</span>{logo(t, 16)}'
+                f'<span class="nm">{esc(team_name(v, t))}</span>{extra}</span>')
+
+    def render(slot, root=False):
+        if slot[0] == "t":
+            return f'<div class="ctleaf">{team(slot[1])}</div>'
+        kids, p, w = nodes[slot[1]]
+        kids = sorted(kids, key=lambda k: (k[0] != "g", best(k)))
+        if all(k[0] == "g" for k in kids) or all(k[0] == "t" for k in kids):
+            kids = sorted(kids, key=best)
+        inner = "".join(f'<div class="ctc">{render(k)}</div>' for k in kids)
+        if root:
+            return (f'<div class="ctn"><div class="ctk">{inner}</div><div class="ctj champ">'
+                    f'<span class="ctlab">Champion</span>{team(w, f"<span class=cp>{p * 100:.0f}%</span>")}'
+                    f'<span class="ctlab">{pct(sim[w]["ct"] * 100)} to win it all</span></div></div>')
+        return (f'<div class="ctn"><div class="ctk">{inner}</div>'
+                f'<div class="ctj">{team(w, f"<span class=cp>{p * 100:.0f}%</span>")}</div></div>')
+    deep = " deep" if log.get("rounds", 0) >= 6 else ""
+    return f'<div class="ctbr{deep}">{render(("g", len(games) - 1), root=True)}</div>'
+
+
 def render_tourneys(v):
     sim, teams, g = v["sim"], v["teams"], v["g"]
     confs = {}
@@ -1488,8 +1671,6 @@ def render_tourneys(v):
 <td class="team">{logo(fav[0], 18)}{poll_rank(v, fav[0])}<span class="nm">{esc(team_name(v, fav[0]))}</span></td><td {heat(sim[fav[0]]['ct'] * 100)}>{pct(sim[fav[0]]['ct'] * 100)}</td>
 <td class="team">{logo(fav[1], 18)}{poll_rank(v, fav[1])}<span class="nm">{esc(team_name(v, fav[1]))}</span></td><td>{pct(sim[fav[1]]['ct'] * 100)}</td>
 <td>{n_in} of {len(mem)}</td></tr>""")
-        chips = "".join(f'<span class="schip" title="{esc(team_name(v, t))}: {pr * 100:.0f}% to be the {sd} seed"><b>{sd}</b>{logo(t, 16)}{esc(abbr(v, t))}</span>'
-                        for sd, (t, pr) in sorted(seeds.items()))
         rows = []
         for t in ranked:
             st = sim[t]
@@ -1511,13 +1692,14 @@ def render_tourneys(v):
         heads = "".join(f"<th>{lab}</th>" for lab in labels)
         blocks.append(f"""<div class="ccard" id="ct-{esc(c)}"><div class="chead"><b>{clogo} {esc(info0.get('conf_name', ''))} Tournament</b><span>{n_in} of {len(mem)} teams</span></div>
 <div class="cfmt">{esc(f.get('src', ''))}{badge}</div>
-<div class="schips"><span class="cf">Projected seeds:</span>{chips}</div>
+{render_ct_bracket(v, f, mem, n_in)}
+<details class="ctodds"><summary>Round-by-round odds</summary>
 <table class="ctab"><thead><tr><th class="l">Team</th><th>Conf now</th><th title="Average tournament seed when in">Avg seed</th><th title="Qualifies for the tournament">In</th>{heads}<th title="Wins the tournament">Champion</th>{'<th title="Gets the automatic NCAA bid (the highest-seeded eligible team gets it if a school with no NCAA bid wins)">Auto bid</th>' if show_auto else ''}</tr></thead>
-<tbody>{''.join(rows)}</tbody></table>{more}</div>""")
+<tbody>{''.join(rows)}</tbody></table>{more}</details></div>""")
     return f"""<div class="title-row"><h2>Conference tournaments</h2></div>
-<p class="note">Every conference tournament played {v['n']:,} times in its 2027 format, after the rest of the regular season is simulated (so the seeds are still open). Columns are each team's chance to still be alive at that round &mdash; byes count as alive &mdash; and to win it all. The champion gets the automatic NCAA bid; an "Auto bid" column appears only in conferences with a school not yet eligible for the NCAA tournament, whose bid would go to the highest-seeded eligible team. "Projected seeds" orders the teams by their average simulated seed (hover for the chance of that exact seed). Real results are locked in once the tournaments start in March. Strongest conferences first; click a conference to jump to it.</p>
+<p class="note">Every conference tournament played {v['n']:,} times in its 2027 format, after the rest of the regular season is simulated (so the seeds are still open). Columns are each team's chance to still be alive at that round &mdash; byes count as alive &mdash; and to win it all. The champion gets the automatic NCAA bid; an "Auto bid" column appears only in conferences with a school not yet eligible for the NCAA tournament, whose bid would go to the highest-seeded eligible team. The mock bracket is drawn from the same simulations: teams are seeded by their average simulated seed, and at each junction the team that wins that round more often in the simulations advances (the percent = that team&rsquo;s chance to win that round, counted from today; byes join where they enter). The gold Champion box is the team that wins the tournament most often, the same team that gets the conference&rsquo;s automatic bid in the Mock Bracket (when it is eligible for the NCAA tournament). Open &ldquo;Round-by-round odds&rdquo; under any bracket for every team&rsquo;s chances. Real results are locked in once the tournaments start in March. Strongest conferences first; click a conference to jump to it.</p>
 <table class="lop ctsum"><thead><tr><th class="l">Conference</th><th class="l">Favorite</th><th>Win</th><th class="l">Next</th><th>Win</th><th>Field</th></tr></thead><tbody>{''.join(summary)}</tbody></table>
-<div class="cgrid" style="margin-top:16px">{''.join(blocks)}</div>"""
+<div class="cgrid ct1" style="margin-top:16px">{''.join(blocks)}</div>"""
 
 
 def wab_cell(v, t):
@@ -1538,6 +1720,105 @@ def resume_note(v):
             f"the record is for a typical top-25 team (rating {r.get('top25', 0):+.1f}) to match against the same "
             f"schedule (1 = hardest). Both are on the committee's list of metrics; ours come from these ratings, so "
             f"they won't match ESPN's or the NCAA's exactly.")
+
+
+# ---------- Track Record ----------
+# Every game's last pregame win chance is logged, then graded once it's final.
+TRACK_BUCKETS = [(50, 60), (60, 70), (70, 80), (80, 90), (90, 101)]
+
+
+def log_picks(rows, path):
+    """rows: [{id, date, home, away, hn, an, p (pregame home chance or None), final ((hs, as) or None)}]."""
+    try:
+        log = load_json(path, {})
+        changed = False
+        for r in rows:
+            k = str(r["id"])
+            e = log.get(k)
+            if r["p"] is not None and r["final"] is None:
+                new = {"date": r["date"], "home": r["home"], "away": r["away"], "hn": r["hn"], "an": r["an"], "p": round(r["p"], 4)}
+                if e != new:
+                    log[k] = new
+                    changed = True
+            elif e is not None and r["final"] is not None and "hs" not in e:
+                e["hs"], e["as"] = r["final"]
+                changed = True
+        if changed:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(log), encoding="utf-8")
+    except Exception:
+        traceback.print_exc()
+
+
+def render_track(v, path, since_note):
+    log = load_json(path, {})
+    done = sorted((e for e in log.values() if "hs" in e and e["hs"] != e["as"]), key=lambda e: e["date"] or "")
+    pending = sum(1 for e in log.values() if "hs" not in e)
+    head = '<div class="title-row"><h2>Track Record</h2></div>'
+    note = (f'<p class="note">Every game&rsquo;s last pregame win chance from this model (betting lines where it uses them), '
+            f'graded once the game is final. {since_note} {pending} game{"s" if pending != 1 else ""} logged and waiting on a result.</p>')
+    if not done:
+        return head + note + '<p class="quiet">No graded games yet: check back after the next games go final.</p>'
+    fav_p = lambda e: max(e["p"], 1.0 - e["p"])
+    fav_won = lambda e: (e["hs"] > e["as"]) == (e["p"] >= 0.5)
+    n = len(done)
+    hits = sum(fav_won(e) for e in done)
+    exp = sum(fav_p(e) for e in done)
+    brier = sum((e["p"] - (1.0 if e["hs"] > e["as"] else 0.0)) ** 2 for e in done) / n
+    tiles = [("Games graded", str(n)), ("Favorite won", f"{hits}&ndash;{n - hits}"), ("Hit rate", f"{100.0 * hits / n:.0f}%"),
+             ("Expected", f"{100.0 * exp / n:.0f}%"), ("Brier score", f"{brier:.3f}")]
+    tiles_html = "".join(f'<div class="mttile"><div class="mtv">{val}</div><div class="mtl">{lab}</div></div>' for lab, val in tiles)
+    rows = []
+    for lo, hi in TRACK_BUCKETS:
+        b = [e for e in done if lo <= 100.0 * fav_p(e) < hi]
+        if not b:
+            rows.append(f'<tr><td class="l">{lo}&ndash;{min(hi, 100)}%</td><td class="num">0</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">&ndash;</td></tr>')
+            continue
+        w = sum(fav_won(e) for e in b)
+        e_ = sum(fav_p(e) for e in b)
+        diff = 100.0 * (w - e_) / len(b)
+        rows.append(f'<tr><td class="l">{lo}&ndash;{min(hi, 100)}%</td><td class="num">{len(b)}</td><td class="num">{100.0 * e_ / len(b):.0f}%</td>'
+                    f'<td class="num"><b>{100.0 * w / len(b):.0f}%</b></td><td class="num {"up" if diff >= 0 else "down"}">{"+" if diff >= 0 else "&minus;"}{abs(diff):.0f}</td></tr>')
+    calib = ('<table class="mtsched"><thead><tr><th class="l">Favorite&rsquo;s chance</th><th>Games</th><th>Expected</th><th>Actual</th><th>Diff</th></tr></thead>'
+             f'<tbody>{"".join(rows)}</tbody></table>')
+    recent = []
+    for e in reversed(done[-30:]):
+        fav_home = e["p"] >= 0.5
+        fav = e["hn"] if fav_home else e["an"]
+        ok = fav_won(e)
+        recent.append(f'<tr><td class="l">{esc(track_day(e["date"]))}</td><td class="l">{esc(e["an"])} {e["as"]} at {esc(e["hn"])} {e["hs"]}</td>'
+                      f'<td class="l">{esc(fav)} {100.0 * fav_p(e):.0f}%</td><td class="num {"up" if ok else "down"}">{"&#10003;" if ok else "&#10007;"}</td></tr>')
+    recent_html = ('<table class="mtsched"><thead><tr><th class="l">Date</th><th class="l">Final</th><th class="l">Our favorite</th><th>Right?</th></tr></thead>'
+                   f'<tbody>{"".join(recent)}</tbody></table>')
+    return f"""{head}{note}<div class="mttiles">{tiles_html}</div>
+<h3 class="lop-h">Calibration</h3>
+<p class="note">Games grouped by how sure the model was. A well-calibrated model&rsquo;s 70% favorites win about 70% of the time, so Actual should track Expected; small groups bounce around. Brier score: 0 is perfect, 0.250 is a coin flip on every game.</p>
+{calib}
+<h3 class="lop-h">Latest results</h3>
+{recent_html}"""
+
+
+def track_day(d):
+    try:
+        return datetime.fromisoformat((d or "").replace("Z", "+00:00")).astimezone().strftime("%a %m/%d").replace(" 0", " ").replace("/0", "/")
+    except Exception:
+        return d or ""
+
+
+def pick_rows(v, games):
+    p = {s["game"]["id"]: s["p_home"] / 100.0 for s in v["swings"] if s["game"]["st"] == "pre"}
+    out = []
+    for x in games:
+        if x["id"] not in p and x["st"] != "post":
+            continue
+        hid, aid = M.side_ids(x)
+        out.append({"id": x["id"], "date": x["date"], "home": hid, "away": aid, "hn": team_name(v, hid, x.get("hn")), "an": team_name(v, aid, x.get("an")),
+                    "p": p.get(x["id"]), "final": (x["hs"], x["as"]) if x["st"] == "post" else None})
+    return out
+
+
+def render_trackrecord(v):
+    return render_track(v, ROOT / "data" / f"picks_{v['g']}.json", "Logging began Dec 5, 2026.")
 
 
 def render_power(v):
@@ -1580,7 +1861,7 @@ def render_sheets(v):
 <td>{q[0][0] + q[1][0]}-{q[0][1] + q[1][1]}</td>{quad_cell(v, t, 2)}{quad_cell(v, t, 3)}
 <td class="num">{wab_cell(v, t)}</td><td class="num">{sor_cell(v, t)}</td><td class="num">{rank_of.get(t, "&ndash;")}</td><td><b>{line.get(t, "&ndash;")}</b></td></tr>""")
     if v.get("net_through"):
-        src = f"NET = the NCAA's NET through games of {v['net_through'].strftime('%b')} {v['net_through'].day} (ncaa.com, checked every few hours)."
+        src = f"NET = the NCAA's NET through games of {v['net_through'].strftime('%b')} {v['net_through'].day} (ncaa.com, updated each morning, re-checked every 30 minutes)."
     else:
         src = ("NET* = our stand-in until the NCAA publishes this season's first NET (usually early December), then the real one "
                "replaces it automatically. The stand-in ranks teams by our efficiency rating (90%) and wins above bubble (10%); "
@@ -1590,7 +1871,7 @@ def render_sheets(v):
     qtxt = ("Quadrants grade each Division I game by the opponent's NET rank and the site: "
             + "; ".join(f"Quad {q + 1} = home {rng('home', q)}, neutral {rng('neutral', q)}, away {rng('away', q)}" for q in range(3))
             + "; Quad 4 = the rest. Non-Division I games don't count.")
-    return f"""<div class="title-row"><h2>Team sheets</h2></div>
+    return f"""<div class="title-row"><h2>Team sheets{net_tag(v)}</h2></div>
 <p class="note">Every team by NET, like the committee's team sheets. {src} {qtxt} Rows shaded = in the mock bracket; Seed = its seed line there. Power = our power-rating rank.{resume_note(v)}</p>
 <table class="power"><thead><tr><th>NET{star}</th><th class="l">Team</th><th class="l">Conf</th><th>Rec</th><th>Q1</th><th>Q2</th><th>Q1+2</th><th>Q3</th><th>Q4</th><th title="Wins above bubble">WAB</th><th title="Strength of record rank">SOR</th><th>Power</th><th>Seed</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>"""
@@ -1612,8 +1893,14 @@ h2 { font-size:18px; margin:0; } h3 { font-size:12px; letter-spacing:.06em; text
 .page-nav { display:flex; gap:4px; margin-bottom:10px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
 .page-nav a { padding:6px 14px; font-size:14px; font-weight:600; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; }
 .page-nav a.active { color:var(--text); border-bottom-color:var(--accent); }
+.mtsched { border-collapse:collapse; font-size:13px; min-width:420px; } .mtsched td, .mtsched th { padding:4px 10px; border-bottom:1px solid var(--border); }
+.mtsched th { color:var(--muted); font-size:11.5px; text-transform:uppercase; } .mtsched .l { text-align:left; } .mtsched tr.done td { color:var(--muted); }
+.mtsched .wc { padding:1px 6px; border-radius:4px; }
+.mtsched td .logo { vertical-align:middle; margin:0 4px; }
 .title-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:8px 0 4px; }
 .note { color:var(--muted); font-size:13px; margin:2px 0 12px; }
+.nettag { display:inline-block; margin-left:10px; padding:2px 8px; border-radius:6px; border:1px solid var(--accent); color:var(--accent); font-size:12px; font-weight:600; vertical-align:middle; }
+.nettag.stand { border-color:var(--border); color:var(--muted); }
 .seg { display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
 .seg a { padding:5px 12px; font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; }
 .seg a.on { background:var(--accent); color:#000; }
@@ -1625,6 +1912,7 @@ td.team { text-align:left; display:flex; align-items:center; gap:7px; font-weigh
 td.rk { font-weight:800; width:28px; }
 .logo { width:20px; height:20px; object-fit:contain; flex:none; display:inline-block; }
 .cf { color:var(--muted); font-weight:400; font-size:12px; }
+.netc { color:var(--muted); font-variant-numeric:tabular-nums; }
 .zero { color:var(--muted); opacity:.5; }
 tr.in-field td { background:rgba(251,146,60,.09); }
 tr.sep td { text-align:left; color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; padding-top:12px; border-bottom:2px dashed var(--border); }
@@ -1662,7 +1950,8 @@ table.odds { max-width:1150px; } table.power { max-width:950px; }
 .delta.kicked { grid-template-columns:18px 1fr 80px 96px 96px; } .delta.kicked .now { white-space:nowrap; } .khead { font-size:11px; color:var(--muted); padding:0 0 2px 24px; }
 .t4head { margin-top:6px; padding-top:4px; border-top:1px dashed var(--border); }
 .delta .kick, .fmove .kick { color:var(--muted); font-size:12px; text-align:right; }
-.fmove { display:grid; grid-template-columns:18px 1fr 44px 14px 44px 36px; align-items:center; gap:6px; font-size:13px; padding:2px 0; }
+.fmove.noise { opacity:.38; }
+.fmove { display:grid; grid-template-columns:18px 1fr 44px 14px 44px 36px 64px; align-items:center; gap:6px; font-size:13px; padding:2px 0; }
 .fmove .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; }
 .fmove .now { text-align:right; font-weight:600; } .fmove .arr { color:var(--muted); text-align:center; } .fmove .up, .fmove .down { text-align:right; }
 .delta .out { font-size:12px; text-align:right; font-variant-numeric:tabular-nums; }
@@ -1694,7 +1983,7 @@ table.ctab td { padding:4px 4px; }
 .bt .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; flex:1; min-width:0; }
 .bt .rec { color:var(--muted); font-size:11px; white-space:nowrap; flex:none; width:28px; text-align:right; font-variant-numeric:tabular-nums; }
 .odds-wrap { display:flex; gap:16px; align-items:flex-start; } .odds-main { flex:1; min-width:0; overflow-x:auto; }
-.top16 { flex:none; width:290px; position:sticky; top:10px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 10px 2px; }
+.top16 { flex:none; width:290px; position:sticky; top:calc(var(--tb, 0px) + 10px); background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 10px 2px; }
 .t16g { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .t16r h4 { margin:0 0 4px; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .t16 { display:flex; align-items:center; gap:4px; font-size:12px; padding:2px 0; border-bottom:1px solid var(--border); min-width:0; } .t16:last-child { border-bottom:0; }
 .t16 .sd { width:10px; flex:none; } .t16 .nm { font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -1720,7 +2009,26 @@ table.ctab td { padding:4px 4px; }
 .schip b { color:var(--accent); }
 .inel { font-size:10px; font-weight:700; color:#dc2626; border:1px solid #dc2626; border-radius:3px; padding:0 3px; margin-left:4px; white-space:nowrap; }
 table.ctsum { max-width:900px; } table.ctsum td.team { font-weight:600; } .clink { color:var(--text); text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:600; }
-.ccard { scroll-margin-top:10px; }
+.ccard { scroll-margin-top:calc(var(--tb, 0px) + 10px); }
+.ctbr { overflow-x:auto; padding:8px 0 4px; }
+.ctn { display:flex; align-items:center; }
+.ctk { display:flex; flex-direction:column; }
+.ctc { position:relative; display:flex; align-items:center; justify-content:flex-end; padding:3px 14px 3px 0; }
+.ctc::before { content:''; position:absolute; right:0; top:50%; width:14px; border-top:1px solid var(--muted); }
+.ctc:first-child::after { content:''; position:absolute; right:0; top:50%; bottom:0; border-right:1px solid var(--muted); }
+.ctc:last-child::after { content:''; position:absolute; right:0; top:0; bottom:50%; border-right:1px solid var(--muted); }
+.ctj { position:relative; padding-left:14px; }
+.ctj::before { content:''; position:absolute; left:0; top:50%; width:14px; border-top:1px solid var(--muted); }
+.ctt { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:5px; background:var(--bg); padding:2px 6px; font-size:12.5px; white-space:nowrap; min-width:132px; }
+.ctt .sd { font-size:11px; color:var(--muted); min-width:14px; text-align:right; } .ctt .nm { font-weight:600; }
+.ctt .cp { margin-left:auto; padding-left:6px; font-size:11px; color:var(--muted); font-weight:600; }
+.ctj.champ { display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.ctj.champ .ctt { border-color:#ca8a04; border-width:2px; } .ctlab { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.cgrid.ct1 { grid-template-columns:1fr; }
+.ctbr.deep .ctt { min-width:0; padding:2px 5px; font-size:12px; gap:3px; }
+.ctbr.deep .ctc { padding-right:10px; } .ctbr.deep .ctc::before { width:10px; }
+.ctbr.deep .ctj { padding-left:10px; } .ctbr.deep .ctj::before { width:10px; }
+.ctodds { margin-top:6px; } .ctodds summary { cursor:pointer; color:var(--muted); font-size:12.5px; padding:4px 0; }
 .tsearch { display:flex; align-items:center; gap:8px; flex:1; justify-content:flex-end; }
 .tsearch input, .mtsel { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:13.5px; width:240px; max-width:100%; }
 .tsearch input:focus, .mtsel:focus { outline:none; border-color:var(--accent); }
@@ -1737,7 +2045,9 @@ table.ctsum { max-width:900px; } table.ctsum td.team { font-weight:600; } .clink
 .mto .up { color:#16a34a; font-weight:700; } .mto .down { color:#dc2626; }
 @media (max-width:800px) { .mtrow { grid-template-columns:1fr; } }
 footer { margin-top:30px; color:var(--muted); font-size:12px; }
-@media (max-width:700px) { body { padding:10px 16px 30px; } table.odds, table.power, table.ctab { display:block; overflow-x:auto; } }
+.topbar { position:sticky; top:0; z-index:50; background:var(--bg); margin:-12px -20px 10px; padding:12px 20px 0; box-shadow:0 1px 0 var(--border); }
+.topbar .meta { margin-bottom:0; padding-bottom:8px; }
+@media (max-width:700px) { .topbar { margin:-10px -16px 10px; padding:10px 16px 0; } body { padding:10px 16px 30px; } table.odds, table.power, table.ctab { display:block; overflow-x:auto; } }
 """
 
 PAGE = """<!doctype html>
@@ -1745,13 +2055,18 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>{css}</style></head>
 <body>
+<div class="topbar">
 <header><h1>Hoops <span>'27</span> Predictor &middot; {gname}</h1>
 <div class="hdr-r"><a class="btn {on_m}" href="{path}?g=m">Men's</a><a class="btn {on_w}" href="{path}?g=w">Women's</a><button class="btn" id="theme-toggle"></button></div></header>
 <nav class="page-nav">
   <a href="/?g={g}" class="{a_odds}">Bracket Odds</a><a href="/bracket?g={g}" class="{a_bracket}">Mock Bracket</a><a href="/today?g={g}" class="{a_today}">Today</a><a href="/myteam?g={g}" class="{a_myteam}">My Team</a>
-  <a href="/conf?g={g}" class="{a_conf}">Conference Races</a><a href="/tourneys?g={g}" class="{a_tourneys}">Conf Tournaments</a><a href="/power?g={g}" class="{a_power}">Power Ratings</a><a href="/sheets?g={g}" class="{a_sheets}">Team Sheets</a>
+  <a href="/conf?g={g}" class="{a_conf}">Conference Races</a><a href="/tourneys?g={g}" class="{a_tourneys}">Conf Tournaments</a><a href="/power?g={g}" class="{a_power}">Power Ratings</a><a href="/sheets?g={g}" class="{a_sheets}">Team Sheets</a><a href="/track?g={g}" class="{a_track}">Track Record</a>
 </nav>
 <div class="meta">{meta} &middot; simulations run {updated} &middot; scores checked {checked} &middot; refreshing in <span id="countdown">{refresh}s</span> {error}</div>
+</div>
+<script>(function() {{ var tb = document.querySelector('.topbar');
+  function setTb() {{ document.documentElement.style.setProperty('--tb', tb.offsetHeight + 'px'); }}
+  setTb(); window.addEventListener('resize', setTb); }})();</script>
 {body}
 <footer>Data: ESPN (schedules, scores, conferences, lines, AP poll). Ratings tuned on every 2025&ndash;26 game. Rough in-house estimates, not official.</footer>
 <script>
@@ -1767,6 +2082,156 @@ applyTheme(saved || 'dark');
 </script></body></html>"""
 
 
+FLASH_JS = r"""<style>
+@keyframes hfUp { 0%, 65% { background:rgba(22,163,74,.65); color:#fff; } 100% { } }
+@keyframes hfDn { 0%, 65% { background:rgba(220,38,38,.65); color:#fff; } 100% { } }
+.hf-up { animation:hfUp 3s ease-out; } .hf-dn { animation:hfDn 3s ease-out; }
+table.odds tr td.sl-up, .bt.sl-up { background:rgba(22,163,74,.20); box-shadow:inset 3px 0 0 #16a34a; }
+table.odds tr td.sl-dn, .bt.sl-dn { background:rgba(220,38,38,.18); box-shadow:inset 3px 0 0 #dc2626; }
+.movers { display:flex; flex-wrap:wrap; align-items:center; gap:3px 14px; font-size:13px; padding:5px 0 6px; border-top:1px solid var(--border); }
+.movers b { white-space:nowrap; }
+.movers a { font-weight:700; cursor:pointer; white-space:nowrap; text-decoration:none; }
+.movers a.u { color:#16a34a; } .movers a.d { color:#dc2626; }
+.movers .more, .movers .clr { color:var(--muted); cursor:pointer; font-size:12px; white-space:nowrap; }
+.movers .clr { margin-left:auto; } .movers .quiet { color:var(--muted); }
+.movers .extra { display:none; } .movers.open .extra { display:inline; }
+</style>
+<script>
+(function() {
+  // Quick flash: what moved since this page was last shown (about a minute ago).
+  // Movers bar + lasting tint: what moved since the last Clear, kept across refreshes.
+  // Bracket Odds tracks the chance of making the field; the mock bracket tracks seed lines.
+  var q = new URLSearchParams(location.search), G = q.get('g') || 'm', ODDS = location.pathname === '/';
+  var KEY = 'hoopsFlash:' + location.pathname + ':' + G, SEEN = 'hoopsSeen:' + location.pathname + ':' + G;
+  var cur = {}, cells = {}, names = {}, marks = {};
+  function tid(el) { var i = el.querySelector('img.logo'); if (!i) return null;
+    var x = (i.getAttribute('src') || '').match(/\/(\d+)\.png/); return x ? x[1] : null; }
+  function nm(el) { var n = el.querySelector('.nm'); if (!n) return '';
+    return ((n.lastChild && n.lastChild.nodeType === 3) ? n.lastChild.textContent : n.textContent).trim(); }
+  function add(id, k, val, el) { if (id == null || val == null || isNaN(val)) return; cur[id + '|' + k] = val; cells[id + '|' + k] = el; }
+  function mark(id, el) { (marks[id] = marks[id] || []).push(el); }
+  var tbl = document.querySelector('table.odds');
+  if (tbl) {
+    var hs = [].map.call(tbl.querySelectorAll('thead th'), function(t) { return t.textContent.trim(); });
+    var mk = hs.indexOf('Make field');
+    tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+      var id = tid(tr), td = tr.children; if (!id) return;
+      if (mk >= 0 && td[mk]) add(id, 'make', parseFloat(td[mk].textContent.replace(/[<>]/g, '')), td[mk]);
+      var rk = tr.querySelector('td.rk'); if (rk) add(id, 'rank', -parseFloat(rk.textContent), rk);
+      names[id] = nm(tr);
+      if (rk) mark(id, rk); var tm = tr.querySelector('td.team'); if (tm) mark(id, tm);
+    });
+  }
+  document.querySelectorAll('.bt, .t16').forEach(function(b) {
+    if (b.classList.contains('orpair')) return;
+    var id = tid(b); if (!id) return;
+    var sd = b.querySelector(':scope > .sd');
+    if (!sd) { var p = b.closest('.orpair'); sd = p && p.querySelector(':scope > .sd'); }
+    if (!sd) return;
+    var t16 = b.classList.contains('t16');
+    add(id, t16 ? 't16' : 'seed', -parseFloat(sd.textContent), b);
+    if (!t16) { names[id] = names[id] || nm(b); if (!ODDS) mark(id, b); }
+  });
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function save(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+
+  var prev = load(KEY);
+  if (prev && prev.v) {
+    Object.keys(cur).forEach(function(k) {
+      if (!(k in prev.v)) { if (/\|(seed|t16)$/.test(k) && Object.keys(prev.v).some(function(x) { return /\|(seed|t16)$/.test(x); })) cells[k].classList.add('hf-up'); return; }
+      var d = cur[k] - prev.v[k];
+      if (Math.abs(d) >= 0.5) cells[k].classList.add(d > 0 ? 'hf-up' : 'hf-dn');
+    });
+  }
+  save(KEY, { v: cur });
+
+  var K = ODDS ? 'make' : 'seed';
+  function snap() { var v = {}; Object.keys(cur).forEach(function(k) { if (k.slice(-K.length - 1) === '|' + K) v[k.split('|')[0]] = cur[k]; }); return v; }
+  var now = snap(), seen = load(SEEN);
+  if (!seen || !seen.v) { seen = { t: Date.now(), v: now, n: names }; save(SEEN, seen); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var movers = [];
+  Object.keys(now).forEach(function(id) {
+    var was = seen.v[id];
+    if (ODDS) {
+      var d = now[id] - (was == null ? 0 : was);
+      if (Math.abs(d) >= 1) movers.push({ id: id, up: d > 0, size: Math.abs(d), txt: names[id] + ' ' + (d > 0 ? '+' : '') + Math.round(d) });
+    } else if (was == null) {
+      movers.push({ id: id, up: true, size: 20, txt: names[id] + ' new (' + (-now[id]) + ')' });
+    } else if (now[id] !== was) {
+      movers.push({ id: id, up: now[id] > was, size: Math.abs(now[id] - was), txt: names[id] + ' ' + (-was) + '&rarr;' + (-now[id]) });
+    }
+  });
+  if (!ODDS) Object.keys(seen.v).forEach(function(id) {
+    if (!(id in now)) movers.push({ id: null, up: false, size: 20, txt: ((seen.n || {})[id] || 'A team') + ' out (was ' + (-seen.v[id]) + ')' });
+  });
+  movers.sort(function(a, b) { return b.size - a.size; });
+  movers.forEach(function(m) { if (m.id && marks[m.id]) marks[m.id].forEach(function(el) { el.classList.add(m.up ? 'sl-up' : 'sl-dn'); }); });
+
+  var t = new Date(seen.t), td = new Date();
+  var when = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (t.toDateString() !== td.toDateString()) when = t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ' ' + when;
+  var what = ODDS ? 'chance of making the field, 1 point or more' : 'seed line';
+  var SHOW = 10, bar = document.createElement('div'); bar.className = 'movers';
+  var html = '<b title="Moves in the ' + what + ' since you last clicked Clear">Since ' + esc(when) + ':</b>';
+  if (!movers.length) html += '<span class="quiet">no moves yet</span>';
+  movers.forEach(function(m, i) {
+    html += '<a class="' + (m.up ? 'u' : 'd') + (i >= SHOW ? ' extra' : '') + '" data-id="' + (m.id || '') + '">' + (m.up ? '&#9650; ' : '&#9660; ') + esc(m.txt).replace('&amp;rarr;', '&rarr;') + '</a>';
+  });
+  if (movers.length > SHOW) html += '<span class="more">+' + (movers.length - SHOW) + ' more</span>';
+  html += '<span class="clr" title="Start a fresh look from now">Clear</span>';
+  bar.innerHTML = html;
+  var tb = document.querySelector('.topbar'); if (!tb) return;
+  tb.appendChild(bar); window.dispatchEvent(new Event('resize'));
+  bar.addEventListener('click', function(e) {
+    var a = e.target.closest('a'), el;
+    if (e.target.classList.contains('more')) { var o = bar.classList.toggle('open'); e.target.textContent = o ? 'fewer' : '+' + (movers.length - SHOW) + ' more'; window.dispatchEvent(new Event('resize')); return; }
+    if (e.target.classList.contains('clr')) { save(SEEN, { t: Date.now(), v: now, n: names }); location.reload(); return; }
+    if (!a || !a.dataset.id || !(el = (marks[a.dataset.id] || [])[0])) return;
+    var tgt = el.closest('tr') || el;
+    var top = tgt.getBoundingClientRect().top + window.scrollY - tb.offsetHeight - 80;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    var up = a.classList.contains('u');
+    (marks[a.dataset.id] || []).forEach(function(x) { x.classList.remove('hf-up', 'hf-dn'); void x.offsetWidth; x.classList.add(up ? 'hf-up' : 'hf-dn'); });
+  });
+})();
+</script>"""
+
+
+TODAY_JS = r"""<style>
+@keyframes hfUp { 0%, 65% { background:rgba(22,163,74,.65); color:#fff; } 100% { } }
+@keyframes hfDn { 0%, 65% { background:rgba(220,38,38,.65); color:#fff; } 100% { } }
+.sdt { font-size:11px; font-weight:700; color:var(--muted); margin-left:4px; white-space:nowrap; border-radius:4px; }
+.sdt.sl-up { background:rgba(22,163,74,.22); color:#16a34a; padding:0 3px; }
+.sdt.sl-dn { background:rgba(220,38,38,.20); color:#dc2626; padding:0 3px; }
+.sdt.hf-up { animation:hfUp 3s ease-out; padding:0 3px; } .sdt.hf-dn { animation:hfDn 3s ease-out; padding:0 3px; }
+</style>
+<script>
+(function() {
+  // Seed tags: quick flash if a seed changed since this page was last shown; lasting tint if it moved
+  // since the last Clear on the Mock Bracket (the same "since your last look" as its movers bar).
+  var S = __SEEDS__, G = new URLSearchParams(location.search).get('g') || 'm';
+  var SEEN = 'hoopsSeen:/bracket:' + G, KEY = 'hoopsFlash:/today:' + G;
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function save(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  var now = {}, names = {};
+  Object.keys(S).forEach(function(id) { now[id] = -S[id][0]; names[id] = S[id][1]; });
+  var seen = load(SEEN);
+  if (!seen || !seen.v) { seen = { t: Date.now(), v: now, n: names }; save(SEEN, seen); }
+  var t = new Date(seen.t), when = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (t.toDateString() !== new Date().toDateString()) when = t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ' ' + when;
+  var prev = load(KEY);
+  document.querySelectorAll('.sdt').forEach(function(el) {
+    var id = el.dataset.tid, cur = -parseFloat(el.dataset.seed), was = seen.v[id];
+    if (was == null) { el.classList.add('sl-up'); el.title = 'New to the field since ' + when; }
+    else if (was !== cur) { el.classList.add(cur > was ? 'sl-up' : 'sl-dn'); el.title = 'Was a ' + (-was) + ' seed at ' + when + ' (since your last look; Clear on the Mock Bracket)'; }
+    if (prev && prev.v && id in prev.v && prev.v[id] !== cur) el.classList.add(cur > prev.v[id] ? 'hf-up' : 'hf-dn');
+  });
+  save(KEY, { v: now });
+})();
+</script>"""
+
+
 def render_page(active, fn, path, g, **kw):
     v, updated, error, checked = state.snapshot(g)
     err = f'&middot; <span style="color:#dc2626">last update error: {esc(error)}</span>' if error else ""
@@ -1778,15 +2243,21 @@ def render_page(active, fn, path, g, **kw):
         ap = f" &middot; AP: {esc(v['ap_label'])}" if v.get("ap_label") else ""
         meta = f"{v['season'] - 1}&ndash;{str(v['season'])[2:]} season &middot; {v['n_final']:,} games played &middot; {v['n']:,} simulations{ap}"
     t = lambda d: d.strftime("%I:%M:%S %p").lstrip("0") if d else "&ndash;"
-    return PAGE.format(css=CSS, body=body, meta=meta, error=err, refresh=PAGE_REFRESH, updated=t(updated), checked=t(checked),
+    html = PAGE.format(css=CSS, body=body, meta=meta, error=err, refresh=PAGE_REFRESH, updated=t(updated), checked=t(checked),
                        gname=D.GENDER_NAME[g], g=g, path=path, on_m="on" if g == "m" else "", on_w="on" if g == "w" else "",
-                       **{f"a_{k}": ("active" if active == k else "") for k in ("odds", "bracket", "today", "myteam", "conf", "tourneys", "power", "sheets")})
+                       **{f"a_{k}": ("active" if active == k else "") for k in ("odds", "bracket", "today", "myteam", "conf", "tourneys", "power", "sheets", "track")})
+    if active in ("odds", "bracket") and v is not None:
+        html = html.replace("</body></html>", FLASH_JS + "</body></html>")
+    if active == "today" and v is not None:
+        seeds = {t: [seed_code(v, t)[0], team_name(v, t)] for t in (v.get("bracket") or {}).get("line_of", {})}
+        html = html.replace("</body></html>", TODAY_JS.replace("__SEEDS__", json.dumps(seeds).replace("</", "<\\/")) + "</body></html>")
+    return html
 
 
 ROUTES = {"/": ("odds", render_odds, "show"), "/bracket": ("bracket", render_bracket, None), "/today": ("today", render_today, "sort"),
           "/myteam": ("myteam", render_myteam, "team"),
           "/conf": ("conf", render_conferences, None), "/tourneys": ("tourneys", render_tourneys, None), "/power": ("power", render_power, None),
-          "/sheets": ("sheets", render_sheets, None)}
+          "/sheets": ("sheets", render_sheets, None), "/track": ("track", render_trackrecord, None)}
 
 
 def ratings_json(g):

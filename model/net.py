@@ -205,6 +205,15 @@ def archive(g, season, page):
         D.write_json(path, page, fetched=False)
 
 
+def posted(g, th):
+    """When this release was first picked up from ncaa.com (its archive file's time), or None."""
+    path = D.DATA / "net_history" / f"{g}_{th.isoformat()}.json"
+    try:
+        return datetime.fromtimestamp(path.stat().st_mtime)
+    except OSError:
+        return None
+
+
 def official(g, season, teams, games, log=None):
     """The NCAA's current NET as ({team: rank}, through date), or None while
     ncaa.com still shows last season's (before the first release, ~December).
