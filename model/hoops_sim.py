@@ -549,7 +549,13 @@ def place_field(ordered, autos, at_large, score, field):
 # team's selection score before the field and seed lines are picked.
 # Size from the 2024-25 / 2025-26 replays (Dec 1 - Mar 1 snapshots vs the real
 # fields): with DRIFT_SD below, 0.2 made top-4 odds honest at every date.
-COMMITTEE_SD = {"m": 0.2, "w": 0.2}
+# 2026-12-11 (Chris OK): raised to 0.45. Selection Sunday replays of 2022-26
+# (both genders) showed 0.2 too confident on the bubble: 5-30% teams got in
+# ~3x as often as forecast, 60-90% teams missed too often. Best log loss was
+# 0.5 for men and 0.5-0.7 for women, for both at-large and top-4 odds. Those
+# replays used a stand-in NET (noisier than the real one), so 0.45, a little
+# under the best value.
+COMMITTEE_SD = {"m": 0.45, "w": 0.45}
 # DRIFT: teams really change during a season (injuries, development). Each
 # sim walks every team's strength randomly between its remaining games; the
 # sd of that change over 100 days, in points per game.
