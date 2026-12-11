@@ -713,6 +713,8 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     watch = set(watch)
     watched = []          # (game id, index in todo)
     todo_live = []        # (home lead, share left, spread) of each remaining game in progress, else None
+    todo_flip = []        # neutral-site game whose listed home team is the higher team id: its draws are applied
+                          # from the other side, so swapping ESPN's home/away listing changes nothing
     live_ct = {}          # conference tournament games in progress: {frozenset(pair): (home, lead, share left, spread)}
     for x in games:
         if live and x["st"] == "in" and D.is_conf_tourney(x):
@@ -750,6 +752,7 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
             todo_day.append(_day_number(x["date"]))
             todo_key.append(slot_keys[-1])
             todo_live.append(live_state(x, g) if live and x["st"] == "in" else None)
+            todo_flip.append(bool(x["neutral"]) and str(h) > str(a))
     res = Resume(field_weights, ratings, hca, sigma, net_rank, g) if (field_weights and net_rank) else None
     base_rs, d1w0, d1l0, sos = {}, {}, {}, {}
     regrade = bool(regrade and res)
@@ -865,10 +868,13 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
         gauss = rnd.gauss
         for i, (h, a, hid, aid, neutral, conf) in enumerate(todo):
             zg = zs_all[i][0]
+            flip = todo_flip[i]
+            if flip:
+                zg = -zg
             if drift_q:
                 zs = zs_all[i][1:]
                 d = todo_day[i]
-                for t, z in zip((hid, aid), zs):
+                for t, z in zip((aid, hid) if flip else (hid, aid), zs):
                     if t != M.NON_D1:
                         gap = d - last.get(t, day0)
                         if gap > 0:

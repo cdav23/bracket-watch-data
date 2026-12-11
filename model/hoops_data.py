@@ -193,6 +193,24 @@ def compact(e, gender="m"):
     return g
 
 
+NEAR_DAYS = 14   # upcoming days this close are refreshed every hour, later ones every 6 hours
+
+
+def _upcoming_stale(cached, path, d, today):
+    """An upcoming day is re-downloaded once per refresh window: the clock hour
+    for the next NEAR_DAYS days, else the 6-hour block starting at 0/6/12/18
+    Eastern. Windows follow the clock, not the file's age, so the live app and
+    the GDN feed refresh in step and work from the same schedule."""
+    try:
+        fetched = datetime.fromisoformat(cached["fetched"]).astimezone()
+    except (KeyError, TypeError, ValueError):
+        return file_age(path) >= UPCOMING_TTL
+    hours = 1 if (d - today).days <= NEAR_DAYS else 6
+    start = datetime.now().astimezone().replace(minute=0, second=0, microsecond=0)
+    start = start.replace(hour=start.hour - start.hour % hours)
+    return fetched < start
+
+
 def day(g, d, today=None, force=False):
     """Every Division I game on one day (local calendar date of ESPN's
     scoreboard). Finished days are cached for good, upcoming ones for a few
@@ -202,7 +220,7 @@ def day(g, d, today=None, force=False):
     path = DATA / "days" / g / f"{ymd}.json"
     if path.exists() and not force and d != today:
         cached = read_json(path) or {}
-        if cached.get("done") or (d > today and file_age(path) < UPCOMING_TTL):
+        if cached.get("done") or (d > today and not _upcoming_stale(cached, path, d, today)):
             return _league(cached["games"])
     events = json.loads(get(SCOREBOARD.format(sport=SPORT[g], ymd=ymd))).get("events", [])
     games = [compact(e, g) for e in events]
