@@ -704,7 +704,7 @@ def _simulate_part(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, s
     drift_q = (drift_sd ** 2) / 100.0 if drift_sd else 0.0
     rest_pen = REST_PENALTY.get(g, 0.0)
     gp = team_games_played(games)
-    d1 = list(teams)
+    d1 = sorted(teams, key=int)    # fixed order: per-team random draws must not follow ESPN's list order
     by_conf = {}
     for t in d1:
         by_conf.setdefault(teams[t]["conf"], []).append(t)
