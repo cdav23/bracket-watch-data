@@ -727,7 +727,9 @@ def pct(x, digits=0):
         return "&lt;1%"
     if x == 0:
         return '<span class="zero">&ndash;</span>'
-    return f"{x:.{digits}f}%"
+    # halves round up, as the GDN apps do (Python's format rounds them to even)
+    q = 10 ** digits
+    return f"{math.floor(round(x * q, 6) + 0.5) / q:.{digits}f}%"
 
 
 def heat(x):
