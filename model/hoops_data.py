@@ -177,6 +177,7 @@ def compact(e, gender="m"):
         "conf": bool(c.get("conferenceCompetition")),
         "stype": e.get("season", {}).get("type"),
         "note": ((c.get("notes") or [{}])[0].get("headline") or ""),
+        "tv": ", ".join(dict.fromkeys(n for b in c.get("broadcasts") or [] for n in b.get("names") or [] if n)),
     }
     if st in ("in", "post"):
         g["hs"] = int(h.get("score") or 0)
