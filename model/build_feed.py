@@ -89,7 +89,7 @@ def feed_for(v, logos):
         gm = x["game"]
         for (t, d, now, ih, ia, solid) in x["deltas"]:
             home = t == gm["h"]
-            stakes[t] = {"if_w": round(ih if home else ia, 1), "if_l": round(ia if home else ih, 1), "g": gm}
+            stakes[t] = {"if_w": round(ih if home else ia, 2), "if_l": round(ia if home else ih, 2), "g": gm}
     out = {}
     for t, info in teams.items():
         s = sim[t]
@@ -115,14 +115,14 @@ def feed_for(v, logos):
         out[t] = {"n": info["short"], "s": SHORT.get(info["short"], ""), "a": info["abbr"],
                   "c": info.get("color") or "888888", "c2": info.get("alt") or "", "cf": info.get("conf_abbr", ""),
                   "cn": conf_short(info.get("conf_name", "")), "w": s["now_w"], "l": s["now_l"],
-                  "mk": round(s["make"] * 100, 1), "au": round(s["auto"] * 100, 1), "one": round(s["one"] * 100, 1),
-                  "t4": round(s["top4"] * 100, 1), "as": round(s["avg_seed"], 1) if s["avg_seed"] else None,
+                  "mk": round(s["make"] * 100, 2), "au": round(s["auto"] * 100, 2), "one": round(s["one"] * 100, 2),
+                  "t4": round(s["top4"] * 100, 2), "as": round(s["avg_seed"], 1) if s["avg_seed"] else None,
                   "pos": v["model_rank"].get(t), "net": v["net"].get(t), "ap": v["ap"].get(t),
                   "ln": b["line_of"].get(t), "pl": (v.get("prev_lines") or {}).get(t), "rg": r,
                   "pod": (sites["pod"].get(f"{r}|{B.SEED_POD[sd]}") or {}).get("site") if r else None,
                   "vs": slot_opp.get(t, []), "or": any(t in (a, c) for a, c, _ in b["opening"]),
                   "ors": or_site.get(t), "auto": t in b["auto"], "nx": nxt, "lg": lg.get("lg"), "lb": lg.get("lb"),
-                  "pm": round((v.get("prev_make") or {}).get(t, s["make"] * 100), 1)}
+                  "pm": round((v.get("prev_make") or {}).get(t, s["make"] * 100), 2)}
     at = b["at_large"]
     in_or = {t for a, c, _ in b["opening"] for t in (a, c)}
 
@@ -226,8 +226,8 @@ def first_round(v):
             ra, rb = _reach(v, ua), _reach(v, ub)
             p = sum(pa * pb * _win(v, x, y, host) for x, pa in ra.items() for y, pb in rb.items())
             pair = {**(ra if len(ua) == 2 else {}), **(rb if len(ub) == 2 else {})}
-            games.append({"s": [hi, lo], "a": list(ua), "b": list(ub), "p": round(p * 100, 1),
-                          "orp": {t: round(q * 100, 1) for t, q in pair.items()}, "site": site})
+            games.append({"s": [hi, lo], "a": list(ua), "b": list(ub), "p": round(p * 100, 2),
+                          "orp": {t: round(q * 100, 2) for t, q in pair.items()}, "site": site})
         out[rg] = games
     return out
 
@@ -255,8 +255,8 @@ def opening_round(v):
         vs = {}
         if nxt:
             _, fr_host = _pod(v, rg, 17 - sd, geo)
-            vs = {t: round(_win(v, t, nxt[0], fr_host) * 100, 1) for t in (fav, dog)}
-        out.append({"a": fav, "b": dog, "p": round(max(p, 1 - p) * 100, 1), "kind": kind, "seed": sd,
+            vs = {t: round(_win(v, t, nxt[0], fr_host) * 100, 2) for t in (fav, dog)}
+        out.append({"a": fav, "b": dog, "p": round(max(p, 1 - p) * 100, 2), "kind": kind, "seed": sd,
                     "rg": rg, "site": site, "next": nxt, "vs_next": vs})
     return out
 
