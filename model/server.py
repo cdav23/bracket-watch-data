@@ -640,7 +640,7 @@ def live_fingerprint(games):
 
 
 def poll_loop():
-    last_full, games, prints, built, lprints, built_day = {}, {}, {}, {}, {}, {}
+    last_full, games, prints, built, lprints, built_day, built_net = {}, {}, {}, {}, {}, {}, {}
     while True:
         season = D.season_of(date.today())
         err = None
@@ -668,9 +668,13 @@ def poll_loop():
                 live_due = bool(lfp) and lfp != lprints.get(g) and since > LIVE_REBUILD
                 # a new day needs its own games to watch, even with no new finals
                 new_day = built_day.get(g) != game_day()
-                if v is None or new_day or ((fp != prints.get(g) or started) and since > MIN_REBUILD) or live_due:
+                # a new NET (posted each morning) changes quadrants even with no new finals
+                net_th = N.through(g, season)
+                new_net = g in built_net and net_th != built_net[g]
+                if v is None or new_day or new_net or ((fp != prints.get(g) or started) and since > MIN_REBUILD) or live_due:
                     built[g] = time.time()
                     built_day[g] = game_day()
+                    built_net[g] = net_th
                     v = build_view(g, season, games[g], previous=v)
                     prints[g], lprints[g] = fp, lfp
                     state.store(g, v)

@@ -214,10 +214,8 @@ def posted(g, th):
         return None
 
 
-def official(g, season, teams, games, log=None):
-    """The NCAA's current NET as ({team: rank}, through date), or None while
-    ncaa.com still shows last season's (before the first release, ~December).
-    The page is cached in data/net_{g}.json for NET_TTL."""
+def _cached(g, season, log=None):
+    """The saved NET page for g, fetched again once older than NET_TTL."""
     path = D.DATA / f"net_{g}.json"
     cached = D.read_json(path)
     if not cached or D.file_age(path) > NET_TTL:
@@ -232,6 +230,20 @@ def official(g, season, teams, games, log=None):
         except Exception as e:
             if log:
                 log(f"NET {g}: {e}")
+    return cached
+
+
+def through(g, season, log=None):
+    """Date of the games the current NET counts (ISO string), or None."""
+    cached = _cached(g, season, log)
+    return cached["through"] if cached else None
+
+
+def official(g, season, teams, games, log=None):
+    """The NCAA's current NET as ({team: rank}, through date), or None while
+    ncaa.com still shows last season's (before the first release, ~December).
+    The page is cached in data/net_{g}.json for NET_TTL."""
+    cached = _cached(g, season, log)
     if not cached:
         return None
     th = date.fromisoformat(cached["through"])
