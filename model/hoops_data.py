@@ -300,8 +300,14 @@ def season_games(g, season, today=None, upto=None, pause=0.0, log=None):
             if x["id"] not in seen:       # a game can show up on two scoreboard days
                 seen.add(x["id"])
                 out.append(x)
-    out.sort(key=lambda x: x["date"])
+    out.sort(key=game_order)
     return out
+
+
+def game_order(x):
+    """Fixed sort key: start time, then game id, so games that tip at the same
+    time keep one order whatever order ESPN listed them in."""
+    return (x["date"], str(x["id"]))
 
 
 if __name__ == "__main__":

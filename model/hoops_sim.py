@@ -636,6 +636,7 @@ def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=No
     Same data and seed -> same numbers, whether the helper ran or not."""
     global _POOL
     workers = SIM_WORKERS if workers is None else workers
+    games = sorted(games, key=D.game_order)    # list order must not change any draw
     args = (games, teams, ratings, hca, sigma)
     kw = dict(prior_sd=prior_sd, watch=list(watch), g=g, field=field, net_rank=net_rank, field_weights=field_weights,
               committee_sd=COMMITTEE_SD.get(g, 0.0) if committee_sd is None else committee_sd,
