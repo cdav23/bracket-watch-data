@@ -2289,7 +2289,8 @@ ROUTES = {"/": ("odds", render_odds, "show"), "/bracket": ("bracket", render_bra
 def ratings_json(g):
     """Read-only ratings for other local apps (Best Bets): neutral-court margin
     ratings in points (ESPN team ids, prior + returning players included), home
-    edge, game SD, and the efficiency model's offense / defense / tempo for totals."""
+    edge, game SD, the efficiency model's offense / defense / tempo for totals, and the
+    bracket odds (make / top-4 seed / 1 seed, percent)."""
     v, updated, _, _ = state.snapshot(g)
     if v is None:
         return {"ready": False}
@@ -2297,7 +2298,9 @@ def ratings_json(g):
     return {"ready": True, "g": g, "season": v["season"], "updated": updated.isoformat() if updated else None,
             "ratings": v["ratings"], "hca": v["hca"], "sigma": v["sigma"], "gp": v.get("gp", {}),
             "eff": {t: list(x) for t, x in (eff.get("eff") or {}).items()}, "avg": eff.get("avg"),
-            "tempo": eff.get("tempo"), "eff_hca": eff.get("hca")}
+            "tempo": eff.get("tempo"), "eff_hca": eff.get("hca"), "net_through": v.get("net_through"),
+            "odds": {t: [round(100 * x["make"], 2), round(100 * x["top4"], 2), round(100 * x["one"], 2)]
+                     for t, x in v["sim"].items()}}
 
 
 class Handler(BaseHTTPRequestHandler):
