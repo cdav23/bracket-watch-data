@@ -195,6 +195,8 @@ def compact(e, gender="m"):
 
 
 NEAR_DAYS = 14   # upcoming days this close are refreshed every hour, later ones every 6 hours
+RECHECK_DAYS = 3  # finished days this recent are fetched again once a day, for score corrections
+RECHECK_HOUR = 6  # Eastern hour the daily re-check window opens
 
 
 def _upcoming_stale(cached, path, d, today):
@@ -212,6 +214,22 @@ def _upcoming_stale(cached, path, d, today):
     return fetched < start
 
 
+def _recheck_due(cached, d, today):
+    """A recently finished day is downloaded once more each day after
+    RECHECK_HOUR, so late score corrections reach the model. The window follows
+    the clock, so the live app and the GDN feed pick up the same corrections."""
+    if not 1 <= (today - d).days <= RECHECK_DAYS:
+        return False
+    now = datetime.now().astimezone()
+    start = now.replace(hour=RECHECK_HOUR, minute=0, second=0, microsecond=0)
+    if now < start:
+        return False
+    try:
+        return datetime.fromisoformat(cached["fetched"]).astimezone() < start
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
 def day(g, d, today=None, force=False):
     """Every Division I game on one day (local calendar date of ESPN's
     scoreboard). Finished days are cached for good, upcoming ones for a few
@@ -221,7 +239,8 @@ def day(g, d, today=None, force=False):
     path = DATA / "days" / g / f"{ymd}.json"
     if path.exists() and not force and d != today:
         cached = read_json(path) or {}
-        if cached.get("done") or (d > today and not _upcoming_stale(cached, path, d, today)):
+        if (cached.get("done") and not _recheck_due(cached, d, today)) or \
+                (d > today and not _upcoming_stale(cached, path, d, today)):
             return _league(cached["games"])
     events = json.loads(get(SCOREBOARD.format(sport=SPORT[g], ymd=ymd))).get("events", [])
     games = [compact(e, g) for e in events]
