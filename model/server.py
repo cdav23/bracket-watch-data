@@ -58,6 +58,7 @@ def sim_net(g, season, teams, games, eff):
     return off[0] if off else N.stand_in(teams, eff, {})
 MIN_REBUILD = 10 * 60      # re-rate + re-simulate at most this often per gender (game nights bring finals nonstop)
 LIVE_REBUILD = 15 * 60     # games in progress (score/clock only): re-simulate at most this often per gender
+SAFE_REBUILD = 60 * 60     # rebuild at least this often, whatever changed (keeps the view in step with the feed)
 S.LIVE_SIMS.update(m=True, w=True)   # the sims start games in progress from their score and time left
 PAGE_REFRESH = 60
 RARE_UPSET = 0.05          # below this upset chance the "if the underdog wins" seasons are too few
@@ -65,7 +66,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
 # ignored, so "tip-off -> now" never mixes two different models (11/2: George
 # Washington showed +36 from a pre-tournament snapshot).
-MODEL_VERSION = "2026-12-14 rebuild on schedule changes + 2026-12-12 fixed game order + team order for random draws + 2026-12-11 schedule-credit cut 0.5 (men + women) + women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
+MODEL_VERSION = "2026-12-14 rebuild on schedule changes + hourly + 2026-12-12 fixed game order + team order for random draws + 2026-12-11 schedule-credit cut 0.5 (men + women) + women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
@@ -678,7 +679,7 @@ def poll_loop():
                 # a new NET (posted each morning) changes quadrants even with no new finals
                 net_th = N.through(g, season)
                 new_net = g in built_net and net_th != built_net[g]
-                if v is None or new_day or new_net or ((fp != prints.get(g) or sfp != sprints.get(g) or started) and since > MIN_REBUILD) or live_due:
+                if v is None or new_day or new_net or ((fp != prints.get(g) or sfp != sprints.get(g) or started) and since > MIN_REBUILD) or live_due or since > SAFE_REBUILD:
                     built[g] = time.time()
                     built_day[g] = game_day()
                     built_net[g] = net_th
