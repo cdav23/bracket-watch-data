@@ -2298,7 +2298,7 @@ def ratings_json(g):
     return {"ready": True, "g": g, "season": v["season"], "updated": updated.isoformat() if updated else None,
             "ratings": v["ratings"], "hca": v["hca"], "sigma": v["sigma"], "gp": v.get("gp", {}),
             "eff": {t: list(x) for t, x in (eff.get("eff") or {}).items()}, "avg": eff.get("avg"),
-            "tempo": eff.get("tempo"), "eff_hca": eff.get("hca"), "net_through": v.get("net_through"),
+            "tempo": eff.get("tempo"), "eff_hca": eff.get("hca"), "net_through": str(v["net_through"]) if v.get("net_through") else None,
             "odds": {t: [round(100 * x["make"], 2), round(100 * x["top4"], 2), round(100 * x["one"], 2)]
                      for t, x in v["sim"].items()}}
 
