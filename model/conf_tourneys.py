@@ -155,8 +155,8 @@ FORMATS = {
         "w": dict(n=4, rounds=[R(1, 4)], site="neutral", sure=True, src="top 4 (Ivy Madness)" " - women's same as the men's (confirmed)")},
     "land": {"m": dict(n=8, rounds=[R(5, 8), R(3, 4), R(1, 2)], site="neutral", sure=True, src="top 8 of 12; ladder (2026 format)" " (hoopsHD 2027 bracket, Lake Charles)"),
         "w": dict(n=8, rounds=[R(5, 8), R(3, 4), R(1, 2)], site="neutral", sure=True, src="top 8 of 12; ladder (2026 format)" " - women's same as the men's (confirmed)")},
-    "meac": {"m": dict(n=None, rounds=[R(1, 8)], site="neutral", sure=True, src="all 8 (2026 format)" " (hoopsHD 2027 bracket, Norfolk)"),
-        "w": dict(n=None, rounds=[R(1, 8)], site="neutral", sure=True, src="all 8 (2026 format)" " - women's same as the men's (confirmed)")},
+    "meac": {"m": dict(n=None, rounds=[R(1, 8)], site="neutral", sure=True, src="all 8 at Norfolk Scope; quarters Mar 10 (1v8, 2v7) and Mar 11 (3v6, 4v5), semis Mar 12, final Mar 13 (official MEAC 2027 tournament manual, 11/13/2026)"),
+        "w": dict(n=None, rounds=[R(1, 8)], site="neutral", sure=True, src="all 8 at Norfolk Scope; quarters Mar 10 (1v8, 2v7) and Mar 11 (3v6, 4v5), semis Mar 12, final Mar 13 (official MEAC 2027 tournament manual, 11/13/2026)")},
     "midam": {"m": dict(n=8, rounds=[R(5, 8), R(3, 4), R(1, 2)], site="neutral", sure=True,
                         src="top 8 in Cleveland, March 10-13; ladder: 5v8 and 6v7, then 4 and 3, then 1 and 2 in the semis "
                             "(hoopsHD + playoffstatus 2027 brackets; CHANGED from 2026's straight 8-team bracket)"),
