@@ -165,7 +165,7 @@ TIEBREAK = {
     "usa":    ["h2h", "topdown", "net", "coin"],              # C-USA (conferencecentralsports.cloud 2026-27 + 2026 seeds; unofficial)
     "bigw":   ["h2h", "topdown", "net"],                      # Big West MBB handbook 6.21 (rev. 8/23/23); its road-record step
                                                               # applies only to the last tournament spot and is not modeled
-    "meac":   ["h2hw", "topdown", "margin", "nonconf", "coin"],  # MEAC 2026 basketball tournament manual
+    "meac":   ["h2hw", "topdown", "margin", "nonconf", "coin"],  # MEAC 2027 basketball tournament manual (11/13/2026, unchanged)
     "neast":  ["h2h", "topdown", "net"],                      # NEC basketball tiebreaker procedure (2025-26 page)
 }
 # generic (no document found): UAC (seeded by metrics anyway)
@@ -263,7 +263,7 @@ TIEBREAK_SOURCE = {
     "pac12": ("Pac-12 2026-27 rules", "summary"),
     "usa": ("C-USA write-ups (unofficial: 2026-27 preview, Towel Rack Feb 2025); restart detail matches 2026 seeds", "summary"),
     "bigw": ("Big West men's basketball handbook 6.21, rev. 8/23/23", "official"),
-    "meac": ("MEAC basketball tournament manual, Jan 2026", "official"),
+    "meac": ("MEAC basketball tournament manual, Nov 2026", "official"),
     "neast": ("NEC basketball tiebreaker procedure (2025-26 page)", "official"),
     "UAC": ("Wikipedia, 2026 UAC page (WAC Resume Seeding System)", "summary"),
 }
