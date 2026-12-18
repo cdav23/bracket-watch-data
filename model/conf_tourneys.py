@@ -122,7 +122,7 @@ FORMATS = {
     "hor": {"m": dict(n=None, reseed=[10, 5, 4, 2, 1], site=2, exclude={"2174"}, sure=True,
                       src="11 (Detroit Mercy banned - APR); 10v11 Mar 1 and 1st round (1 v 10/11, 2v9, 3v8, 4v7, 5v6) "
                           "on campus; then re-seeded: two lowest left play, then 1 v lowest, 2 v 3, in Noblesville "
-                          "(hoopsHD 2027 bracket)"),
+                          "(official Horizon 2027 bracket announcement, 9/17/2026)"),
             "w": dict(n=None, reseed=[6], site=1, sure=True,
                       then=[[(4, 5), (3, 6)], [(1, "W0"), (2, "W1")], [("W2", "W3")]],
                       src="all 12; 1st round on campus at the better seed (1v12 ... 6v7), then RE-SEEDED once: "
