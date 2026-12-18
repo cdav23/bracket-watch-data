@@ -98,7 +98,7 @@ FORMATS = {
         "w": dict(n=None, rounds=[R(8, 9), R(5, 7), R(3, 4), R(1, 2)], site="neutral", sure=True,
                          src="all 9 at MGM Grand Garden Arena, Mar 9-13; 8 v 9 play-in, 1-2 to semis, 3-4 to quarters (official Pac-12 tournament release 12/7/2026)")},
     "wcc": {BOTH: dict(n=None, rounds=[R(7, 10), R(1, 6)], site="neutral", sure=True,
-                       src="all 10; 7v10, 8v9, top 6 to quarterfinals (WCC release 1/6/2026)")},
+                       src="all 10 at Orleans Arena, Las Vegas, Mar 5-9; 8v9 and 7v10 first, 1 v 8/9, 4v5, 2 v 7/10, 3v6 in the quarters (official WCC 2027 championship page)")},
     "swac": {BOTH: dict(n=10, rounds=[R(7, 10), R(5, 6), R(3, 4), R(1, 2)], site="neutral", sure=True,
                         src="top 10; ladder: 1-2 to semis, 3-4 to quarters, 5-6 to 2nd round (SWAC 6/11/2026)")},
     "bigw": {BOTH: dict(n=8, rounds=[R(5, 8), R(3, 4), R(1, 2)], site="neutral", sure=True,
