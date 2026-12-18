@@ -134,7 +134,7 @@ def team_games_played(games):
 TIEBREAK = {
     "acc":    ["h2h", "topdown", "coin"],                     # ACC tournament tiebreaker & seedings procedure (current, theacc.com)
     "big12":  ["h2h", "topdown", "road", "roadtopdown", "coin"],  # Phillips 66 Big 12 seeding & tiebreaker procedures (2023-24)
-    "sec":    ["h2h", "topdown", "coin"],                     # SEC tournament tie-breaker procedures (2024)
+    "sec":    ["h2h", "topdown", "h2hpts", "net"],            # SEC Commissioner's Regulations 2026-27 (eff. 9/1/2026), men + women
     "big10":  ["h2h", "topdown", "overall", "net"],           # Big Ten MBB/WBB tournament seeding procedures (2025 PDF; NET of the last regular-season Friday)
     "bige":   ["h2h", "topdown", "confwins", "topdownwins", "net", "coin"],  # Big East men's tiebreakers & seeding (Feb 2025 PDF)
     "atl10":  ["h2h", "topdownw", "coin"],                    # A-10 MBB tiebreaker procedures (atlantic10.com, men + women; no metric step)
@@ -236,7 +236,7 @@ TIEBREAK_STEP_TEXT = {
 TIEBREAK_SOURCE = {
     "acc": ("ACC tournament tiebreaker & seedings procedure", "official"),
     "big12": ("Phillips 66 Big 12 seeding & tiebreaker procedures, 2023-24", "official"),
-    "sec": ("SEC tournament tie-breaker procedures, 2024", "official"),
+    "sec": ("SEC Commissioner's Regulations 2026-27 (effective 9/1/2026)", "official"),
     "big10": ("Big Ten MBB/WBB tournament seeding procedures, 2025", "official"),
     "bige": ("Big East tiebreakers & seeding, Feb 2025", "official"),
     "atl10": ("A-10 tiebreaker procedures; unequal games follow the 2026 seeds (0-2 over 0-4), not the page's wording", "official"),
