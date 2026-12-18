@@ -235,7 +235,7 @@ TIEBREAK_STEP_TEXT = {
 # were broken.
 TIEBREAK_SOURCE = {
     "acc": ("ACC tournament tiebreaker & seedings procedure", "official"),
-    "big12": ("Phillips 66 Big 12 seeding & tiebreaker procedures, 2023-24", "official"),
+    "big12": ("Phillips 66 Big 12 seeding & tiebreaker procedures (as of 2023-24; still linked from the 2027 tournament page)", "official"),
     "sec": ("SEC Commissioner's Regulations 2026-27 (effective 9/1/2026)", "official"),
     "big10": ("Big Ten MBB/WBB tournament seeding procedures, 2025", "official"),
     "bige": ("Big East tiebreakers & seeding, Feb 2025", "official"),
