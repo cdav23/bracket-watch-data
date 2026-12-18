@@ -158,7 +158,7 @@ TIEBREAK = {
     "bsky":   ["h2h", "topdown", "net", "coin"],              # Big Sky 2014-15 championship policies (RPI -> NET; tied group as group)
     "bsou":   ["h2h", "topdown", "net"],                      # Big South basketball tiebreaker policy (2015; RPI -> NET; tied group as group)
     "wcc":    ["h2h", "topdown", "net", "coin"],              # WCC (head-to-head, descending standings, NET)
-    "pat":    ["h2h", "topdown", "net", "coin"],              # Patriot (head-to-head, highest seed outside tie, NET)
+    "pat":    ["h2h", "topdown", "net", "coin"],              # Patriot League tiebreaking procedures (2026-27 standings page): h2h, top-down, NET; common-opponent step never reached
     "summ":   ["h2h", "topdown", "net", "coin"],              # Summit (head-to-head, vs top seed outside tie, NET)
     "American": ["h2h", "topdownu", "topdown", "coin"],       # American 2.8 seeding/tie-breaking (2024 PDF; 2026 seeds check)
     "pac12":  ["h2h", "topdown", "overall", "coin"],          # Pac-12 2026-27 (h2h, vs 1st place down, D-I win %, coin)
@@ -260,8 +260,8 @@ TIEBREAK_SOURCE = {
     "bsky": ("Big Sky championship policies, 2014-15 (latest posted)", "old"),
     "bsou": ("Big South tiebreaker policy, 2015 (latest posted)", "old"),
     "wcc": ("Wikipedia, 2027 WCC tournament page", "summary"),
-    "pat": ("Patriot write-up; 2026 seeds matched", "summary"),
-    "summ": ("Summit write-up; 2026 seeds matched", "summary"),
+    "pat": ("Patriot League tiebreaking procedures, 2026-27 (multi-team revised Feb 2024)", "official"),
+    "summ": ("Summit League championship tiebreakers, 2017 page (RPI -> NET); 2026 seeds matched", "old"),
     "American": ("American 2.8 seeding & tie-breaking, 2024", "official"),
     "pac12": ("Pac-12 2026-27 rules", "summary"),
     "usa": ("C-USA write-ups (unofficial: 2026-27 preview, Towel Rack Feb 2025); restart detail matches 2026 seeds", "summary"),
