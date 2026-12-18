@@ -169,8 +169,8 @@ FORMATS = {
             "w": dict(n=10, rounds=[R(3, 10), [], R(1, 2)], site="neutral", sure=True,
                       src="top 10 of 11 (last place out), Enterprise Center, St. Louis, March 3-7; same as the men's: 4v9, 5v8, "
                           "3v10, 6v7 first, 1 and 2 double byes to the semis (confirmed)")},
-    "pat": {"m": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10, higher seed hosts (2026 format)" " (hoopsHD 2027 bracket, campus sites)"),
-        "w": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10, higher seed hosts (2026 format)" " - women's same as the men's (confirmed)")},
+    "pat": {"m": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10 on campus, higher seed hosts every round; 7 hosts 10 and 8 hosts 9 Mar 2, quarters Mar 4, semis Mar 7, final Mar 10 (official Patriot League 2026-27 championship schedule)"),
+        "w": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10 on campus, higher seed hosts every round; 7 hosts 10 and 8 hosts 9 Mar 1, quarters Mar 3, semis Mar 6, final Mar 9 (official Patriot League 2026-27 championship schedule)")},
     # ---- membership changed, format not yet announced: last season's shape stretched to fit ----
     # ---- membership changed; 2027 brackets checked 11/2 (CUSA + SoCon bracket PDFs, OVC schedule, Summit) ----
     "usa": {"m": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="neutral", sure=True,
