@@ -135,7 +135,7 @@ TIEBREAK = {
     "acc":    ["h2h", "topdown", "coin"],                     # ACC tournament tiebreaker & seedings procedure (current, theacc.com)
     "big12":  ["h2h", "topdown", "road", "roadtopdown", "coin"],  # Phillips 66 Big 12 seeding & tiebreaker procedures (2023-24)
     "sec":    ["h2h", "topdown", "h2hpts", "net"],            # SEC Commissioner's Regulations 2026-27 (eff. 9/1/2026), men + women
-    "big10":  ["h2h", "topdown", "overall", "net"],           # Big Ten MBB/WBB tournament seeding procedures (2025 PDF; NET of the last regular-season Friday)
+    "big10":  ["h2h", "topdown", "overall", "net"],           # Big Ten MBB/WBB tournament seeding procedures (2025-26 PDF; NET of the previous week)
     "bige":   ["h2h", "topdown", "confwins", "topdownwins", "net", "coin"],  # Big East men's tiebreakers & seeding (Feb 2025 PDF)
     "atl10":  ["h2h", "topdownw", "coin"],                    # A-10 MBB tiebreaker procedures (atlantic10.com, men + women; no metric step)
                                                               # topdownw despite the page's "0-2 is the same as 0-4": the 2026 WBB
@@ -190,8 +190,11 @@ GROUP_ABOVE = {"big12": True, "acc": False, "atl10": False, "big10": False, "ASU
 # A-10: in a 3+ team tie every step orders all the tied teams at once; only
 # teams still level start over (2024 MBB seeds: SBU 1-1, GMU 1-3, SJU 0-3 vs. Richmond/Loyola).
 RANK_ALL_STEPS = {"atl10"}
+# Big Ten B.1.b: teams still level after the mini round-robin skip head-to-head
+# among themselves and go straight to the next step (2025-26 procedures)
+H2H_NO_REPEAT = {"big10"}
 MINI_CONFERENCE = {"bige", "American", "ASUN", "midam", "ovc", "sec",
-                   "big10",   # Big Ten B.1: seeds go to teams that emerge from the top, middle or bottom; the rest restart
+                   "big10",   # Big Ten B.1: seeds go to teams that emerge from the top, middle or bottom
                    "meac"}    # MEAC: after the top team, the rest go by their record among the original tied teams
 # 2026 seeds: American (Tulane 2-2 over Temple 1-2), ASUN men (JU 2-2 over Stetson 1-3),
 # MAC men (NIU 1-1 over EMU 1-2), OVC women (SEMO 2-1 over Tennessee Tech 0-3)
@@ -237,7 +240,7 @@ TIEBREAK_SOURCE = {
     "acc": ("ACC tournament tiebreaker & seedings procedure", "official"),
     "big12": ("Phillips 66 Big 12 seeding & tiebreaker procedures (as of 2023-24; still linked from the 2027 tournament page)", "official"),
     "sec": ("SEC Commissioner's Regulations 2026-27 (effective 9/1/2026)", "official"),
-    "big10": ("Big Ten MBB/WBB tournament seeding procedures, 2025", "official"),
+    "big10": ("Big Ten MBB tournament seeding procedures, 2025-26", "official"),
     "bige": ("Big East tiebreakers & seeding, Feb 2025", "official"),
     "atl10": ("A-10 tiebreaker procedures; unequal games follow the 2026 seeds (0-2 over 0-4), not the page's wording", "official"),
     "belt": ("Sun Belt basketball tiebreaking procedures", "official"),
@@ -467,9 +470,13 @@ def rank_conference(members, cw, cl, h2h, rnd, conf_abbr=None, road=None, overal
                     break
             if len(T) >= 3 and ((name in ("h2h", "h2hw") and conf_abbr in MINI_CONFERENCE)
                                 or conf_abbr in RANK_ALL_STEPS):
+                nxt = None
+                if conf_abbr in H2H_NO_REPEAT and name in ("h2h", "h2hw") and len(set(sc.values())) > 1:
+                    i = recipe.index(name) + 1
+                    nxt = recipe[i] if i < len(recipe) else "coin"
                 for v in sorted(set(sc.values()), reverse=True):
                     grp = [t for t in T if sc[t] == v]
-                    out += grp if len(grp) == 1 else order_tied(grp)
+                    out += grp if len(grp) == 1 else order_tied(grp, start=nxt)
                 return out
             best = max(sc.values())
             top = [t for t in T if sc[t] == best]
