@@ -67,7 +67,7 @@ BOTH = "mw"
 FORMATS = {
     # ---- big conferences, membership unchanged: same format as 2026 ----
     "acc": {"m": dict(n=15, rounds=[R(10, 15), R(5, 9), R(1, 4)], site="neutral", sure=True,
-                       src="15 of 18; 1-4 double byes, 5-9 byes (same as 2026)" " (hoopsHD 2027 bracket, Greensboro)"),
+                       src="15 of 18 in Greensboro, Mar 9-13; 12v13, 10v15, 11v14 first; 5-9 byes, 1-4 double byes (official ACC 2027 men's bracket)"),
         "w": dict(n=15, rounds=[R(10, 15), R(5, 9), R(1, 4)], site="neutral", sure=True,
                        src="15 of 18; 1-4 double byes, 5-9 byes (same as 2026)" " - women's same as the men's (confirmed)")},
     "big10": {"m": dict(n=None, rounds=[R(15, 18), R(9, 14), R(5, 8), R(1, 4)], site="neutral", sure=True,
