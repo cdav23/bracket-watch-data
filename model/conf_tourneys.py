@@ -162,11 +162,9 @@ FORMATS = {
                         src="top 8 at Rocket Arena, Cleveland, March 10-13; ladder: 5v8, 6v7, then 4 and 3, then 1 and 2 "
                             "in the semis (official MAC 2027 women's bracket)")},
     "mvc": {"m": dict(n=10, rounds=[R(3, 10), [], R(1, 2)], site="neutral", sure=True,
-                      src="top 10 of 11 (last place out), Arch Madness at Enterprise Center, St. Louis, March 3-7, men + women "
-                          "the same week; 4v9, 5v8, 3v10, 6v7 first, 1 and 2 double byes to the semis (confirmed; CHANGED from 2026)"),
+                      src="top 10 of 11, Arch Madness at Enterprise Center, St. Louis, March 3-7, men + women the same week; 3-10 play first, 1 and 2 straight to the semis, 10 teams over 4 days (official MVC Board statement 6/22/2026)"),
             "w": dict(n=10, rounds=[R(3, 10), [], R(1, 2)], site="neutral", sure=True,
-                      src="top 10 of 11 (last place out), Enterprise Center, St. Louis, March 3-7; same as the men's: 4v9, 5v8, "
-                          "3v10, 6v7 first, 1 and 2 double byes to the semis (confirmed)")},
+                      src="top 10 of 11 at Enterprise Center, St. Louis, March 3-7 (moved from Coralville); same as the men's: 3-10 play first, 1 and 2 straight to the semis (official MVC Board statement 6/22/2026)")},
     "pat": {"m": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10 on campus, higher seed hosts every round; 7 hosts 10 and 8 hosts 9 Mar 2, quarters Mar 4, semis Mar 7, final Mar 10 (official Patriot League 2026-27 championship schedule)"),
         "w": dict(n=None, rounds=[R(7, 10), R(1, 6)], site="home", sure=True, src="all 10 on campus, higher seed hosts every round; 7 hosts 10 and 8 hosts 9 Mar 1, quarters Mar 3, semis Mar 6, final Mar 9 (official Patriot League 2026-27 championship schedule)")},
     # ---- membership changed, format not yet announced: last season's shape stretched to fit ----
