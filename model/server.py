@@ -673,7 +673,25 @@ class Remote:
             for g, info in (status.get("views") or {}).items():
                 if (self.views.get(g) or (None, None))[1] != info["built"]:
                     self.views[g] = (VC.loads(VC.at(h["feed"], f"view_{g}.json.gz")), info["built"])
+            for g in status.get("picks") or []:
+                self.take_picks(g, json.loads(VC.at(h["feed"], f"picks_{g}.json")))
             self.shas["feed"] = h["feed"]
+
+    @staticmethod
+    def take_picks(g, theirs):
+        """GitHub keeps the Track Record log; games only this PC logged (while
+        covering for GitHub) are kept too."""
+        path = ROOT / "data" / f"picks_{g}.json"
+        mine = load_json(path, {})
+        merged = dict(theirs)
+        for k, e in mine.items():
+            if k not in merged:
+                merged[k] = e
+            elif "hs" in e and "hs" not in merged[k]:
+                merged[k] = dict(merged[k], hs=e["hs"], **{"as": e["as"]})
+        if merged != mine:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(merged), encoding="utf-8")
 
     def alive(self):
         if self.alive_at is None:
@@ -752,7 +770,9 @@ def poll_loop():
                     v = dict(v, today=list(fresh.values()), swings=swings)
                     with state.lock:
                         state.view[g] = v
-                log_picks(pick_rows(v, games[g]), ROOT / "data" / f"picks_{g}.json")
+                if rv is None:
+                    # GitHub logs the picks while it is running the sims
+                    log_picks(pick_rows(v, games[g]), ROOT / "data" / f"picks_{g}.json")
             except Exception as e:
                 traceback.print_exc()
                 err = f"{D.GENDER_NAME[g]}: {e}"

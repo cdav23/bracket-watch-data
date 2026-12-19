@@ -209,11 +209,9 @@ def main(genders):
     FEED.mkdir(exist_ok=True)
     logos = json.loads(LOGOS.read_text(encoding="utf-8")) if LOGOS.exists() else {}
     season = D.season_of(date.today())
-    try:
-        feed_sha = VC.heads().get("feed")
-    except Exception as e:
-        feed_sha = None
-        print("previous views not found:", e, flush=True)
+    # the Track Record log lives on the feed branch, so it can't be published without the last copy:
+    # a network error here soft-fails the run (nothing published, last feed kept)
+    feed_sha = VC.heads().get("feed")
     # the full views (everything the Hoops '27 web pages show), which the web app reads instead of simulating
     status = {"v": 1, "built": None, "model": SV.MODEL_VERSION, "views": {}}
     for g in genders:
@@ -228,6 +226,9 @@ def main(genders):
         v = SV.build_view(g, season, games, previous=prev)
         js = json.dumps(feed_for(v, logos), separators=(",", ":"))
         (FEED / f"feed_{g}.json").write_text(js, encoding="utf-8")
+        picks = FEED / f"picks_{g}.json"
+        picks.write_bytes(prior_picks(g, feed_sha))
+        SV.log_picks(SV.pick_rows(v, games), picks)
         blob = VC.dumps(v)
         (FEED / f"view_{g}.json.gz").write_bytes(blob)
         built = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -235,8 +236,23 @@ def main(genders):
         status["built"] = built
         print(f"{g}: {len(games)} games, {v['n']} sims, feed {len(js) // 1024} KB, view {len(blob) // 1024} KB, "
               f"{time.time() - t0:.0f}s", flush=True)
+    status["picks"] = sorted(status["views"])
     (FEED / "status.json").write_text(json.dumps(status), encoding="utf-8")
     print("BUILD=1", flush=True)
+
+
+def prior_picks(g, feed_sha):
+    """The Track Record log as last published; the first time, the web app's log
+    (model/data/picks_seed_<g>.json). Any other failure stops the run."""
+    import urllib.error
+    if feed_sha:
+        try:
+            return VC.at(feed_sha, f"picks_{g}.json")
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+    seed = D.DATA / f"picks_seed_{g}.json"
+    return seed.read_bytes() if seed.exists() else b"{}"
 
 
 
