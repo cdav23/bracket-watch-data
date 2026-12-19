@@ -808,11 +808,12 @@ def logo(t, size=20):
     return f'<img class="logo" src="{LOGO.format(id=esc(t))}" width="{size}" height="{size}" alt="" loading="lazy">'
 
 
-def pct(x, digits=0):
-    """x in percent."""
+def pct(x, digits=0, sure=False):
+    """x in percent. 100% only when `sure` (actually clinched): a team that made
+    it in every simulated season still shows >99%, since it can still miss."""
     if x is None:
         return "&ndash;"
-    if 99.5 <= x < 100:
+    if 99.5 <= x < 100 or (x >= 100 and not sure):
         return "&gt;99%"
     if 0 < x < 0.5:
         return "&lt;1%"
@@ -821,6 +822,11 @@ def pct(x, digits=0):
     # halves round up, as the GDN apps do (Python's format rounds them to even)
     q = 10 ** digits
     return f"{math.floor(round(x * q, 6) + 0.5) / q:.{digits}f}%"
+
+
+def clinched(s):
+    """A team whose automatic bid is won (its conference tournament is over)."""
+    return s.get("auto", 0.0) >= 1.0
 
 
 def heat(x):
@@ -972,7 +978,7 @@ def render_odds(v, show="field"):
 <td class="team">{logo(t)}{poll_rank(v, t)}<span class="nm">{esc(info.get('short', ''))}</span></td>
 <td class="l cf">{esc(info.get('conf_abbr', ''))}</td><td>{s['now_w']}-{s['now_l']}</td><td class="num">{v['ratings'].get(t, 0):+.1f}</td><td class="netc">{net.get(t, '&ndash;')}</td>
 <td>{s['w']:.1f}-{s['l']:.1f}</td><td>{s['cw']:.1f}-{s['cl']:.1f}</td>
-<td {heat(s['make'] * 100)}><b>{pct(s['make'] * 100)}</b></td><td class="chg">{make_move(v, t, "prev_make")}</td><td class="chg">{make_move(v, t, "season_make")}</td><td>{pct(s['auto'] * 100)}</td><td>{pct(s['opening'] * 100)}</td>
+<td {heat(s['make'] * 100)}><b>{pct(s['make'] * 100, sure=clinched(s))}</b></td><td class="chg">{make_move(v, t, "prev_make")}</td><td class="chg">{make_move(v, t, "season_make")}</td><td>{pct(s['auto'] * 100, sure=clinched(s))}</td><td>{pct(s['opening'] * 100)}</td>
 <td>{'&ndash;' if s['avg_seed'] is None else f"{s['avg_seed']:.1f}"}</td>
 <td {heat(s['top4'] * 100)}>{pct(s['top4'] * 100)}</td><td {heat(s['one'] * 100)}>{pct(s['one'] * 100)}</td>
 <td class="cf">{v['model_rank'].get(t, '')}</td></tr>""")
@@ -1371,9 +1377,9 @@ def render_myteam(v, team=None):
     make, top4 = v["make"].get(team, 0.0), v.get("top4", {}).get(team, 0.0)
     line = v["bracket"]["line_of"].get(team)
     net = v.get("net", {}).get(team)
-    tiles = [("Make the field", pct(make)), ("Top-4 seed", pct(top4)),
+    tiles = [("Make the field", pct(make, sure=clinched(s))), ("Top-4 seed", pct(top4)),
              ("Projected seed", str(line) if line else "out"),
-             ("Auto bid", pct(100.0 * s.get("auto", 0.0))),
+             ("Auto bid", pct(100.0 * s.get("auto", 0.0), sure=clinched(s))),
              ("NET" if v.get("net_through") else "NET (our stand-in)", str(net) if net else "&ndash;"),
              ("Model #", str(v["model_rank"].get(team, "&ndash;")))]
     tiles_html = "".join(f'<div class="mttile"><div class="mtv">{val}</div><div class="mtl">{lab}</div></div>' for lab, val in tiles)
@@ -1672,7 +1678,7 @@ def render_conferences(v):
 <td><b>{s['w']:.1f}-{s['l']:.1f}</b></td><td><b>{s['cw']:.1f}-{s['cl']:.1f}</b></td>
 <td {heat(s['title'] * 100)}>{pct(s['title'] * 100)}</td><td>{pct(s['outright'] * 100)}</td>
 <td {heat(s['seed'][0] * 100)}>{pct(s['seed'][0] * 100)}</td><td {heat(top4) if n > 4 else ''}>{pct(top4) if n > 4 else '&ndash;'}</td>
-<td {heat(s['ct'] * 100)}>{pct(s['ct'] * 100)}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100)}</td></tr>""")
+<td {heat(s['ct'] * 100)}>{pct(s['ct'] * 100, sure=clinched(s))}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100, sure=clinched(s))}</td></tr>""")
         clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
         f = C.fmt(teams[members[0]].get("conf_abbr", ""), v["g"]) or C.default_format(n)
         abbr = teams[members[0]].get("conf_abbr", "")
@@ -1820,7 +1826,7 @@ def render_ct_bracket(v, f, mem, n_in, wd=None):
         out.append(team(t, extra, style, " champ" if is_root else ""))
         if is_root:
             out.append(f'<span class="ctlab" style="left:{x_of(c)}px;top:{y - BOX // 2 - 17}px">Champion</span>')
-            out.append(f'<span class="ctlab" style="left:{x_of(c)}px;top:{y + BOX // 2 + 3}px">{pct(sim[t]["ct"] * 100)} to win it all</span>')
+            out.append(f'<span class="ctlab" style="left:{x_of(c)}px;top:{y + BOX // 2 + 3}px">{pct(sim[t]["ct"] * 100, sure=clinched(sim[t]))} to win it all</span>')
     svg = (f'<svg class="ctlines" width="{width}" height="{height}" aria-hidden="true">'
            f'<path d="{"".join(segs)}"/></svg>')
     return (f'<div class="ctbr{" deep" if rounds >= 6 else ""}">{rhead}<div class="ctg" style="width:{width}px;height:{height}px">'
@@ -1862,7 +1868,7 @@ def render_tourneys(v):
         wd = CD.when(info0.get("conf_abbr", ""), g)
         clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
         summary.append(f"""<tr><td class="l"><a href="#ct-{esc(c)}" class="clink">{clogo} {esc(info0.get('conf_name', ''))}</a>{vb}</td>
-<td class="team">{logo(fav[0], 18)}{poll_rank(v, fav[0])}<span class="nm">{esc(team_name(v, fav[0]))}</span></td><td {heat(sim[fav[0]]['ct'] * 100)}>{pct(sim[fav[0]]['ct'] * 100)}</td>
+<td class="team">{logo(fav[0], 18)}{poll_rank(v, fav[0])}<span class="nm">{esc(team_name(v, fav[0]))}</span></td><td {heat(sim[fav[0]]['ct'] * 100)}>{pct(sim[fav[0]]['ct'] * 100, sure=clinched(sim[fav[0]]))}</td>
 <td class="team">{logo(fav[1], 18)}{poll_rank(v, fav[1])}<span class="nm">{esc(team_name(v, fav[1]))}</span></td><td>{pct(sim[fav[1]]['ct'] * 100)}</td>
 <td>{n_in} of {len(mem)}</td></tr>""")
         rows = []
@@ -1880,7 +1886,7 @@ def render_tourneys(v):
                 note = ' <span class="inel" title="Not eligible for the NCAA tournament: if they win, the automatic bid goes to the highest-seeded eligible team">no NCAA bid</span>'
             rows.append(f"""<tr><td class="team">{logo(t)}{poll_rank(v, t)}<span class="nm">{esc(team_name(v, t))}</span>{note}</td>
 <td>{st['now_cw']}-{st['now_cl']}</td><td>{'&ndash;' if avg_sd is None else f'{avg_sd:.1f}'}</td><td {heat(q * 100)}>{pct(q * 100)}</td>{cells}
-<td {heat(st['ct'] * 100)}><b>{pct(st['ct'] * 100)}</b></td>{f"<td>{pct(st['auto'] * 100)}</td>" if show_auto else ""}</tr>""")
+<td {heat(st['ct'] * 100)}><b>{pct(st['ct'] * 100, sure=clinched(st))}</b></td>{f"<td>{pct(st['auto'] * 100, sure=clinched(st))}</td>" if show_auto else ""}</tr>""")
         out_n = len(mem) - len(rows)
         more = f'<div class="quiet">{out_n} more team{"s" if out_n != 1 else ""} with under 1% to make the tournament.</div>' if out_n else ""
         heads = "".join(f"<th>{lab}</th>" for lab in labels)
@@ -2024,7 +2030,7 @@ def render_power(v):
 <td class="l cf">{esc(info['conf_abbr'])}</td><td>{s['now_w']}-{s['now_l']}</td>
 <td class="num"><b>{v['ratings'].get(t, 0):+.1f}</b></td><td class="num">{'&ndash;' if sos is None else f'{sos:+.1f}'}</td>
 <td class="num">{wab_cell(v, t)}</td><td class="num">{sor_cell(v, t)}</td>
-<td>{s['w']:.1f}-{s['l']:.1f}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100)}</td><td>{v['gp'].get(t, 0)}</td>{roster_cell(v, t)}</tr>""")
+<td>{s['w']:.1f}-{s['l']:.1f}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100, sure=clinched(s))}</td><td>{v['gp'].get(t, 0)}</td>{roster_cell(v, t)}</tr>""")
     p = PARAMS[v["g"]]
     return f"""<div class="title-row"><h2>Power ratings</h2></div>
 <p class="note">Points per game better (+) or worse than an average Division I team on a neutral floor. A blend: 65% efficiency rating (points per 100 possessions on offense and defense from ESPN box scores, at the average pace) and 35% scoring-margin rating (margins capped at {p.cap:g} points). Both start from last season's final ratings, which count as only a couple of games, so this season takes over quickly. Home edge: {v['hca']:+.1f} points. SOS = average rating of opponents played so far (all non-D1 teams share one rating, {v['ratings'].get(M.NON_D1, 0):+.1f}). Numbers before names are the AP poll. Roster = what the starting rating knew about this season's team: share of last season's production back (graduates, transfers out and pros count as lost) &middot; production the incoming transfers had last season, as a share of the team's own &middot; freshman recruiting value ({"ESPN 100" if v["g"] == "m" else "ESPN SCNext 100"}; No. 1 recruit = 1.0, No. 100 = 0.01). Hover a Roster cell for details.{resume_note(v)}</p>
