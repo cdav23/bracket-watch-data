@@ -591,6 +591,7 @@ REST_PENALTY = {"m": 2.0, "w": 0.0}
 # quadrant line, played games included.
 REGRADE = {"m": True, "w": True}
 SIM_WORKERS = 2        # processes per build (this PC: 2 cores); 1 = all in this process
+SIM_PARTS = 4          # seasons split into this many fixed-seed parts, whatever the process count
 _POOL = None
 
 # Games in progress. LIVE_SIMS: the sims start a live game from its score and
@@ -638,9 +639,9 @@ def _pool():
 def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=None, watch=(), g="m", field=FIELD,
              net_rank=None, field_weights=None, workers=None, committee_sd=None, drift_sd=None, regrade=None,
              live=None):
-    """The seasons are split into `workers` parts with their own fixed seeds,
-    run side by side (one here, the rest in a helper process) and added up.
-    Same data and seed -> same numbers, whether the helper ran or not."""
+    """The seasons are split into SIM_PARTS parts with their own fixed seeds,
+    run side by side on `workers` processes (this one plus helpers) and added up.
+    Same data and seed -> same numbers, whatever the process count."""
     global _POOL
     workers = SIM_WORKERS if workers is None else workers
     games = sorted(games, key=D.game_order)    # list order must not change any draw
@@ -650,15 +651,19 @@ def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=No
               drift_sd=DRIFT_SD.get(g, 0.0) if drift_sd is None else drift_sd,
               regrade=REGRADE.get(g, False) if regrade is None else regrade,
               live=LIVE_SIMS.get(g, False) if live is None else live)
-    if workers <= 1 or sims < 200:
+    if sims < 200:
         return _finish(_simulate_part(*args, sims=sims, seed=seed, **kw), field)
-    n = [sims // workers + (1 if i < sims % workers else 0) for i in range(workers)]
-    seeds = [None if seed is None else seed * 7919 + i for i in range(workers)]
+    k = SIM_PARTS
+    n = [sims // k + (1 if i < sims % k else 0) for i in range(k)]
+    seeds = [None if seed is None else seed * 7919 + i for i in range(k)]
     parts = None
     try:
-        futs = [_pool().submit(_simulate_part, *args, sims=n[i], seed=seeds[i], **kw) for i in range(1, workers)]
-        first = _simulate_part(*args, sims=n[0], seed=seeds[0], **kw)
-        parts = [first] + [f.result() for f in futs]
+        if workers <= 1:
+            raise RuntimeError("one process")
+        # parts i % workers == 0 run here, the rest in the helpers
+        futs = {i: _pool().submit(_simulate_part, *args, sims=n[i], seed=seeds[i], **kw) for i in range(k) if i % workers}
+        mine = {i: _simulate_part(*args, sims=n[i], seed=seeds[i], **kw) for i in range(k) if not i % workers}
+        parts = [mine[i] if i in mine else futs[i].result() for i in range(k)]
     except Exception:
         # no helper process (e.g. already inside a worker pool): same parts, one after another
         try:
@@ -667,7 +672,7 @@ def simulate(games, teams, ratings, hca, sigma, sims=2000, prior_sd=5.0, seed=No
         except Exception:
             pass
         _POOL = None
-        parts = [_simulate_part(*args, sims=n[i], seed=seeds[i], **kw) for i in range(workers)]
+        parts = [_simulate_part(*args, sims=n[i], seed=seeds[i], **kw) for i in range(k)]
     return _finish(_merge(parts), field)
 
 

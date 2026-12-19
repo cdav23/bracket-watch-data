@@ -17,7 +17,7 @@ import threading
 import time
 import traceback
 import webbrowser
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -25,6 +25,8 @@ from urllib.parse import parse_qs, urlparse
 
 import bracket as B
 import conf_tourneys as C
+import conf_dates as CD
+import viewcodec as VC
 import hoops_data as D
 import hoops_eff as E
 import hoops_model as M
@@ -38,7 +40,7 @@ PORT = 8944
 LIVE_POLL = 60             # today's scores
 FULL_POLL = 30 * 60        # the whole schedule
 POLL_POLL = 30 * 60        # AP poll
-SIMS = 5000       # split over 2 cores (hoops_sim.SIM_WORKERS)
+SIMS = 10000      # split over the cores (hoops_sim.SIM_WORKERS)
 SIM_SEED = 2027       # same data -> same numbers on every rebuild (no random wobble)
 FIELD_WEIGHTS_FILE = Path(__file__).resolve().parent / "data" / "field_weights.json"
 
@@ -57,8 +59,13 @@ def sim_net(g, season, teams, games, eff):
     off = N.official(g, season, teams, games)
     return off[0] if off else N.stand_in(teams, eff, {})
 MIN_REBUILD = 10 * 60      # re-rate + re-simulate at most this often per gender (game nights bring finals nonstop)
-LIVE_REBUILD = 15 * 60     # games in progress (score/clock only): re-simulate at most this often per gender
+LIVE_REBUILD = 10 * 60     # games in progress (score/clock only): re-simulate at most this often per gender
 SAFE_REBUILD = 60 * 60     # rebuild at least this often, whatever changed (keeps the view in step with the feed)
+# The simulations run on GitHub (bracket-watch-data, every 10 minutes) and this
+# app shows them. If GitHub hasn't checked in for REMOTE_STALE, this PC
+# simulates on its own until it does.
+REMOTE = True
+REMOTE_STALE = 30 * 60
 S.LIVE_SIMS.update(m=True, w=True)   # the sims start games in progress from their score and time left
 PAGE_REFRESH = 60
 RARE_UPSET = 0.05          # below this upset chance the "if the underdog wins" seasons are too few
@@ -165,11 +172,13 @@ class State:
         self.updated = {}
         self.checked = None
         self.error = None
+        self.source = {}
 
-    def store(self, g, view):
+    def store(self, g, view, when=None, source="this PC"):
         with self.lock:
             self.view[g] = view
-            self.updated[g] = datetime.now()
+            self.updated[g] = when or datetime.now()
+            self.source[g] = source
 
     def mark(self, error=None):
         with self.lock:
@@ -646,11 +655,46 @@ def live_fingerprint(games):
     return tuple((x["id"], x.get("hs"), x.get("as"), x.get("period"), x.get("clock")) for x in games if x["st"] == "in")
 
 
+class Remote:
+    """The latest views GitHub published, and whether GitHub is keeping up."""
+    def __init__(self):
+        self.shas, self.views, self.alive_at, self.asked = {}, {}, None, 0.0
+
+    def refresh(self):
+        if time.time() - self.asked > 5 * 60:
+            # the last run that finished cleanly, built or skipped (GitHub's API allows 60 calls an hour)
+            self.asked = time.time()
+            ran = VC.last_good_run()
+            if ran:
+                self.alive_at = ran
+        h = VC.heads()
+        if h.get("feed") and h["feed"] != self.shas.get("feed"):
+            status = json.loads(VC.at(h["feed"], "status.json"))
+            for g, info in (status.get("views") or {}).items():
+                if (self.views.get(g) or (None, None))[1] != info["built"]:
+                    self.views[g] = (VC.loads(VC.at(h["feed"], f"view_{g}.json.gz")), info["built"])
+            self.shas["feed"] = h["feed"]
+
+    def alive(self):
+        if self.alive_at is None:
+            return False
+        return (datetime.now(timezone.utc) - self.alive_at).total_seconds() < REMOTE_STALE
+
+
+remote = Remote()
+
+
 def poll_loop():
     last_full, games, prints, built, lprints, built_day, built_net, sprints = {}, {}, {}, {}, {}, {}, {}, {}
+    shown = {}
     while True:
         season = D.season_of(date.today())
         err = None
+        if REMOTE:
+            try:
+                remote.refresh()
+            except Exception as e:
+                print("github check failed:", e, flush=True)
         for g in ("m", "w"):
             try:
                 if g not in games or time.time() - last_full.get(g, 0) > FULL_POLL:
@@ -679,13 +723,27 @@ def poll_loop():
                 # a new NET (posted each morning) changes quadrants even with no new finals
                 net_th = N.through(g, season)
                 new_net = g in built_net and net_th != built_net[g]
-                if v is None or new_day or new_net or ((fp != prints.get(g) or sfp != sprints.get(g) or started) and since > MIN_REBUILD) or live_due or since > SAFE_REBUILD:
+                rv = remote.views.get(g) if REMOTE and remote.alive() else None
+                if rv is not None:
+                    # GitHub's simulations: show each new build; between builds, live scores only
+                    if shown.get(g) != rv[1]:
+                        shown[g] = rv[1]
+                        v = rv[0]
+                        when = datetime.fromisoformat(rv[1]).astimezone().replace(tzinfo=None)
+                        state.store(g, v, when=when, source="GitHub")
+                    built[g] = time.time()
+                    built_day[g], built_net[g] = game_day(), net_th
+                    prints[g], lprints[g], sprints[g] = fp, lfp, sfp
+                # GitHub just went quiet: re-simulate here now rather than keep its old numbers
+                fallback = REMOTE and rv is None and g in shown
+                if rv is None and (fallback or v is None or new_day or new_net or ((fp != prints.get(g) or sfp != sprints.get(g) or started) and since > MIN_REBUILD) or live_due or since > SAFE_REBUILD):
                     built[g] = time.time()
                     built_day[g] = game_day()
                     built_net[g] = net_th
                     v = build_view(g, season, games[g], previous=v)
                     prints[g], lprints[g], sprints[g] = fp, lfp, sfp
-                    state.store(g, v)
+                    shown.pop(g, None)
+                    state.store(g, v, source="this PC (GitHub delayed)" if REMOTE else "this PC")
                 else:
                     # live scores only: keep the model, swap in today's games
                     today = game_day()
@@ -1162,7 +1220,7 @@ def render_today(v, sort="importance"):
         score = f'{x["as"]}&ndash;{x["hs"]}' if x["st"] == "in" else ""
         badge = importance_badge(s["leverage"], rank[x["id"]]) if x["id"] in rank else ""
         cards.append(f"""<div class="gcard{' live-card' if x['st'] == 'in' else ''}" data-teams="{search_keys(v, hid, aid)}">
-  <div class="gtop">{badge}{status_html(v, x)}{tags_html(x)}<span class="spread">{line_text(v, x)}</span></div>
+  <div class="gtop">{badge}{status_html(v, x)}{tags_html(x)}<span class="tv">{esc(x.get("tv") or "")}</span><span class="spread">{line_text(v, x)}</span></div>
   <div class="gteams"><span>{team_cell(v, aid, x['an'], tag=True)}</span>{mid_cell(v, x, score)}<span class="home">{team_cell(v, hid, x['hn'], False, tag=True)}</span></div>
   <div class="wpbar"><div style="flex:{100 - ph:.1f};background:{ac}"></div><div style="flex:{ph:.1f};background:{hc}"></div></div>
   <div class="wplab"><span>{100 - ph:.0f}%</span><span>{f'live win chance <span class="kick">(tip-off {100 - ph0:.0f}&ndash;{ph0:.0f})</span>' if live else 'win chance'}</span><span>{ph:.0f}%</span></div>
@@ -1204,7 +1262,8 @@ def next_game_text(v, t):
     p = ph if home else 1.0 - ph
     d = datetime.fromisoformat(x["date"].replace("Z", "+00:00")).astimezone()
     return (f'{d.strftime("%a")} {d.month}/{d.day}, {fmt_time(x)} {where} '
-            f'{team_name(v, opp, x["an"] if home else x["hn"])} ({100 * p:.0f}% to win)')
+            f'{team_name(v, opp, x["an"] if home else x["hn"])} ({100 * p:.0f}% to win)'
+            + (f' on {x["tv"]}' if x.get("tv") else ""))
 
 
 def search_script(v):
@@ -1316,8 +1375,9 @@ def render_myteam(v, team=None):
             opp = aid if team == hid else hid
             where = "vs" if team == hid or x["neutral"] else "at"
             chance = "" if x["st"] == "post" else f' &middot; <b>{p:.0f}%</b> to win'
+            tv = f' &middot; {esc(x["tv"])}' if x.get("tv") else ""
             parts.append(f'<div class="mtgame">Today: {status_html(v, x)}{score} &middot; {where} {logo(opp, 18)}'
-                         f'{esc(team_name(v, opp, x["an"] if team == hid else x["hn"]))}{chance}</div>')
+                         f'{esc(team_name(v, opp, x["an"] if team == hid else x["hn"]))}{chance}{tv}</div>')
         game_html = "".join(parts)
     else:
         game_html = f'<div class="mtgame">No game today. Next: {esc(next_game_text(v, team))}</div>'
@@ -1503,7 +1563,7 @@ def render_finals(v):
         if not rows:
             continue
         cards.append(f"""<div class="gcard" data-teams="{search_keys(v, hid, aid)}">
-  <div class="gtop"><span>{status_html(v, x)}</span></div>
+  <div class="gtop"><span>{status_html(v, x)}</span><span class="tv">{esc(x.get("tv") or "")}</span></div>
   <div class="gteams"><span>{team_cell(v, aid, x['an'], tag=True)}</span>{mid_cell(v, x, f"{x['as']}&ndash;{x['hs']}")}<span class="home">{team_cell(v, hid, x['hn'], False, tag=True)}</span></div>
   <div class="deltas">{rows}</div>
 </div>""")
@@ -1535,6 +1595,32 @@ TB_STATUS = {"official": ("official", "The conference's own tiebreaker document"
              "summary": ("summary", "Someone else's write-up of the rules, not the conference's own document"),
              "old": ("old document", "An old conference document; last season's real seeds still matched it"),
              "none": ("no document", "No document found: rules taken from how last season's real ties were broken")}
+
+
+# Tournament formats taken straight from the league (its manual, bracket, schedule or release)
+LEAGUE_DOC = ("official", "NEC 7/24/2026", "Big West 7/29/2026", "SWAC 6/11/2026", "WCC release", "OVC 2027 schedule",
+              "SoCon 2027 bracket", "CUSA 2027 bracket", "MW announcement")
+
+
+def fmt_official(f):
+    src = f.get("src", "")
+    return f.get("sure") and any(k.lower() in src.lower() for k in LEAGUE_DOC)
+
+
+def fmt_badge(f):
+    if not f.get("sure"):
+        return ' <span class="assumed" title="Not yet announced for 2027: last season&rsquo;s format fitted to the current membership">assumed</span>'
+    if fmt_official(f):
+        return ' <span class="tbs tbs-official" title="From the league&rsquo;s own 2027 manual, bracket or announcement">official</span>'
+    return ' <span class="tbs tbs-summary" title="From someone else&rsquo;s 2027 bracket, not the league&rsquo;s own document">unofficial</span>'
+
+
+def verified_badge(conf_abbr, f):
+    """Both the tournament format and the tiebreakers come from the league's own documents."""
+    if fmt_official(f) and S.tiebreak_info(conf_abbr)[3] == "official":
+        return ('<span class="verified" title="Tournament format and tiebreakers both come from the league&rsquo;s own documents">'
+                '&#10003; Official</span>')
+    return ""
 
 
 def tb_line(conf_abbr):
@@ -1569,15 +1655,16 @@ def render_conferences(v):
 <td {heat(s['ct'] * 100)}>{pct(s['ct'] * 100)}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100)}</td></tr>""")
         clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
         f = C.fmt(teams[members[0]].get("conf_abbr", ""), v["g"]) or C.default_format(n)
-        badge = '' if f.get("sure") else ' <span class="assumed" title="Not yet announced for 2027: last season&rsquo;s format fitted to the current membership">assumed</span>'
-        blocks.append(f"""<div class="ccard"><div class="chead"><b>{clogo} {esc(cname)}</b><span>{n} teams</span></div>
+        abbr = teams[members[0]].get("conf_abbr", "")
+        badge = fmt_badge(f)
+        blocks.append(f"""<div class="ccard"><div class="chead"><b>{clogo} {esc(cname)}{verified_badge(abbr, f)}</b><span>{n} teams</span></div>
 <div class="cfmt">Tournament: {esc(f.get('src', ''))}{badge}</div>
 {tb_line(teams[members[0]].get("conf_abbr", ""))}
 <table class="ctab"><thead><tr><th class="l">Team</th><th>Now</th><th>Conf</th><th>Rating</th><th>Proj</th><th>Proj conf</th>
 <th title="Wins or shares the regular-season title">Title</th><th>Outright</th><th title="Finishes 1st after tiebreakers">1 seed</th><th>Top 4</th><th title="Wins the conference tournament">Tourney</th><th>NCAA</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>""")
     return f"""<div class="title-row"><h2>Conference races</h2></div>
-<p class="note">From {v['n']:,} simulated seasons. "Title" = wins or shares the regular-season crown. Seeds use conference win %, then each conference's own tiebreakers, in order, shown on its card with where the rules came from: <span class="tbs tbs-official">official</span> the conference's own document, <span class="tbs tbs-summary">summary</span> someone else's write-up, <span class="tbs tbs-old">old document</span> an old document that last season's real seeds still matched, <span class="tbs tbs-none">no document</span> rules taken from how last season's real ties were broken. Metrics we can't get are stood in for by our own numbers (NET = our stand-in until the NCAA's is out). "Tourney" = wins the conference tournament, played in each conference's 2027 format (shown on each card; "assumed" = not announced yet, so last season's format fitted to the current membership). NCAA = chance of making the tournament. Strongest conferences first.</p>
+<p class="note">From {v['n']:,} simulated seasons. "Title" = wins or shares the regular-season crown. Seeds use conference win %, then each conference's own tiebreakers, in order, shown on its card with where the rules came from: <span class="tbs tbs-official">official</span> the conference's own document, <span class="tbs tbs-summary">summary</span> someone else's write-up, <span class="tbs tbs-old">old document</span> an old document that last season's real seeds still matched, <span class="tbs tbs-none">no document</span> rules taken from how last season's real ties were broken. Metrics we can't get are stood in for by our own numbers (NET = our stand-in until the NCAA's is out). "Tourney" = wins the conference tournament, played in each conference's 2027 format (shown on each card; "assumed" = not announced yet, so last season's format fitted to the current membership; <span class="tbs tbs-official">official</span> = from the league's own 2027 manual, bracket or announcement; <span class="tbs tbs-summary">unofficial</span> = from someone else's 2027 bracket). <span class="verified">&#10003; Official</span> = the tournament format and the tiebreakers both come straight from the league. NCAA = chance of making the tournament. Strongest conferences first.</p>
 <div class="cgrid">{''.join(blocks)}</div>"""
 
 
@@ -1603,7 +1690,7 @@ def projected_seeds(members, sim, n_in):
     return {k + 1: (t, sim[t]["tseed"][k + 1] if k + 1 < len(sim[t]["tseed"]) else 0.0) for k, t in enumerate(order)}
 
 
-def render_ct_bracket(v, f, mem, n_in):
+def render_ct_bracket(v, f, mem, n_in, wd=None):
     """The mock conference tournament as a left-to-right bracket tree (like
     the printed conference brackets), drawn from the simulations: teams seeded
     by average simulated seed, byes join where they enter, and at each junction
@@ -1647,26 +1734,85 @@ def render_ct_bracket(v, f, mem, n_in):
         kids = nodes[slot[1]][0]
         return min(best(kids[0]), best(kids[1]))
 
-    def team(t, extra=""):
-        return (f'<span class="ctt"><span class="sd">{seed_of.get(t, "")}</span>{logo(t, 16)}'
-                f'<span class="nm">{esc(team_name(v, t))}</span>{extra}</span>')
+    rounds = log.get("rounds", 0)
+    GAP = 16 if rounds >= 6 else 24     # space for the connector between columns
+    ROW, BOX, PAD = 30, 24, 22          # leaf row height, box height, room above/below for the champion labels
 
-    def render(slot, root=False):
-        if slot[0] == "t":
-            return f'<div class="ctleaf">{team(slot[1])}</div>'
-        kids, p, w = nodes[slot[1]]
+    def ordered(slot):
+        kids = nodes[slot[1]][0]
         kids = sorted(kids, key=lambda k: (k[0] != "g", best(k)))
         if all(k[0] == "g" for k in kids) or all(k[0] == "t" for k in kids):
             kids = sorted(kids, key=best)
-        inner = "".join(f'<div class="ctc">{render(k)}</div>' for k in kids)
-        if root:
-            return (f'<div class="ctn"><div class="ctk">{inner}</div><div class="ctj champ">'
-                    f'<span class="ctlab">Champion</span>{team(w, f"<span class=cp>{p * 100:.0f}%</span>")}'
-                    f'<span class="ctlab">{pct(sim[w]["ct"] * 100)} to win it all</span></div></div>')
-        return (f'<div class="ctn"><div class="ctk">{inner}</div>'
-                f'<div class="ctj">{team(w, f"<span class=cp>{p * 100:.0f}%</span>")}</div></div>')
-    deep = " deep" if log.get("rounds", 0) >= 6 else ""
-    return f'<div class="ctbr{deep}">{render(("g", len(games) - 1), root=True)}</div>'
+        return kids
+
+    def depth(slot):
+        return 0 if slot[0] == "t" else 1 + max(depth(k) for k in nodes[slot[1]][0])
+
+    root = ("g", len(games) - 1)
+    cols = depth(root)                   # columns 0..cols, the champion in the last
+    W = max(140, min(200, (1300 - cols * GAP) // (cols + 1)))   # boxes fill the card's width
+    boxes, segs, row = [], [], [0]
+
+    def x_of(c):
+        return c * (W + GAP)
+
+    def place(slot, c):
+        # every box in column c lines up; a team joins in the column just before its first game
+        if slot[0] == "t" or c == 0:
+            t = slot[1] if slot[0] == "t" else nodes[slot[1]][2]
+            y = PAD + row[0] * ROW + ROW // 2
+            row[0] += 1
+            boxes.append((c, y, t, None, False))
+            return y
+        kids, p, w = nodes[slot[1]]
+        ys = [place(k, c - 1) for k in ordered(slot)]
+        y = (ys[0] + ys[1]) // 2
+        xr = x_of(c - 1) + W
+        xm = xr + GAP // 2
+        for yk in ys:
+            segs.append(f"M{xr} {yk + 0.5}H{xm + 0.5}")
+        segs.append(f"M{xm + 0.5} {ys[0]}V{ys[1] + 1}M{xm} {y + 0.5}H{x_of(c)}")
+        boxes.append((c, y, w, p, slot == root))
+        return y
+
+    place(root, cols)
+    width = x_of(cols) + W + 4
+    height = PAD * 2 + row[0] * ROW
+    # round name, day and (campus rounds) who hosts, over each column but the champion's
+    wd = wd or {}
+    days = wd.get("days") if len(wd.get("days") or []) == cols else None
+    hosts = wd.get("hosts") if len(wd.get("hosts") or []) == cols else [wd.get("hosts_all")] * cols
+    heads = []
+    for c, name in enumerate(CD.round_names(cols)):
+        sub = " &middot; ".join(x for x in ((days[c] if days else ""), esc(hosts[c] or "")) if x)
+        heads.append(f'<div class="rh" style="left:{x_of(c)}px;width:{W}px"><b>{name}</b>'
+                     f'{f"<span>{sub}</span>" if sub else ""}</div>')
+    rhead = f'<div class="rhead{"" if any("<span>" in h for h in heads) else " slim"}" style="width:{width}px">{"".join(heads)}</div>'
+
+    def team(t, extra, style, cls=""):
+        return (f'<span class="ctt{cls}" style="{style}" title="{esc(team_name(v, t))}"><span class="sd">{seed_of.get(t, "")}</span>{logo(t, 16)}'
+                f'<span class="nm">{esc(team_name(v, t))}</span>{extra}</span>')
+
+    out = []
+    for c, y, t, p, is_root in boxes:
+        style = f"left:{x_of(c)}px;top:{y - BOX // 2}px;width:{W}px"
+        extra = "" if p is None else f"<span class=cp>{p * 100:.0f}%</span>"
+        out.append(team(t, extra, style, " champ" if is_root else ""))
+        if is_root:
+            out.append(f'<span class="ctlab" style="left:{x_of(c)}px;top:{y - BOX // 2 - 17}px">Champion</span>')
+            out.append(f'<span class="ctlab" style="left:{x_of(c)}px;top:{y + BOX // 2 + 3}px">{pct(sim[t]["ct"] * 100)} to win it all</span>')
+    svg = (f'<svg class="ctlines" width="{width}" height="{height}" aria-hidden="true">'
+           f'<path d="{"".join(segs)}"/></svg>')
+    return (f'<div class="ctbr{" deep" if rounds >= 6 else ""}">{rhead}<div class="ctg" style="width:{width}px;height:{height}px">'
+            f'{svg}{"".join(out)}</div></div>')
+
+
+def place_line(wd):
+    """Venue and dates under a tournament's title."""
+    if not wd:
+        return ""
+    bits = [esc(wd.get("site") or "Site TBA"), esc(wd.get("span") or "dates TBA")]
+    return f'<div class="csite">&#128205; {" &middot; ".join(bits)}</div>'
 
 
 def render_tourneys(v):
@@ -1691,9 +1837,11 @@ def render_tourneys(v):
         # Auto bid differs from Champion only where an NCAA-ineligible school can win;
         # the column shows only where that moves a number by half a point or more
         show_auto = any(abs(sim[t]["ct"] - sim[t]["auto"]) >= 0.005 for t in mem)
-        badge ='' if f.get("sure") else ' <span class="assumed" title="Not confirmed for 2027">assumed</span>'
+        badge = fmt_badge(f)
+        vb = verified_badge(info0.get("conf_abbr", ""), f)
+        wd = CD.when(info0.get("conf_abbr", ""), g)
         clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
-        summary.append(f"""<tr><td class="l"><a href="#ct-{esc(c)}" class="clink">{clogo} {esc(info0.get('conf_name', ''))}</a></td>
+        summary.append(f"""<tr><td class="l"><a href="#ct-{esc(c)}" class="clink">{clogo} {esc(info0.get('conf_name', ''))}</a>{vb}</td>
 <td class="team">{logo(fav[0], 18)}{poll_rank(v, fav[0])}<span class="nm">{esc(team_name(v, fav[0]))}</span></td><td {heat(sim[fav[0]]['ct'] * 100)}>{pct(sim[fav[0]]['ct'] * 100)}</td>
 <td class="team">{logo(fav[1], 18)}{poll_rank(v, fav[1])}<span class="nm">{esc(team_name(v, fav[1]))}</span></td><td>{pct(sim[fav[1]]['ct'] * 100)}</td>
 <td>{n_in} of {len(mem)}</td></tr>""")
@@ -1716,9 +1864,9 @@ def render_tourneys(v):
         out_n = len(mem) - len(rows)
         more = f'<div class="quiet">{out_n} more team{"s" if out_n != 1 else ""} with under 1% to make the tournament.</div>' if out_n else ""
         heads = "".join(f"<th>{lab}</th>" for lab in labels)
-        blocks.append(f"""<div class="ccard" id="ct-{esc(c)}"><div class="chead"><b>{clogo} {esc(info0.get('conf_name', ''))} Tournament</b><span>{n_in} of {len(mem)} teams</span></div>
-<div class="cfmt">{esc(f.get('src', ''))}{badge}</div>
-{render_ct_bracket(v, f, mem, n_in)}
+        blocks.append(f"""<div class="ccard" id="ct-{esc(c)}"><div class="chead"><b>{clogo} {esc(info0.get('conf_name', ''))} Tournament{vb}</b><span>{n_in} of {len(mem)} teams</span></div>
+{place_line(wd)}<div class="cfmt">{esc(wd["fmt"] + " (" + wd["src"] + ")") if wd else esc(f.get('src', ''))}{badge}</div>
+{render_ct_bracket(v, f, mem, n_in, wd)}
 <details class="ctodds"><summary>Round-by-round odds</summary>
 <table class="ctab"><thead><tr><th class="l">Team</th><th>Conf now</th><th title="Average tournament seed when in">Avg seed</th><th title="Qualifies for the tournament">In</th>{heads}<th title="Wins the tournament">Champion</th>{'<th title="Gets the automatic NCAA bid (the highest-seeded eligible team gets it if a school with no NCAA bid wins)">Auto bid</th>' if show_auto else ''}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table>{more}</details></div>""")
@@ -1997,6 +2145,7 @@ table.ctab td { padding:4px 4px; }
 .tbnote { margin-top:-4px; font-style:italic; }
 .tbs { font-size:10.5px; border:1px solid var(--muted); color:var(--muted); border-radius:4px; padding:0 4px; margin-left:2px; white-space:nowrap; font-style:normal; }
 .tbs-official { border-color:#15803d; color:#15803d; }
+.verified { font-size:11px; font-weight:700; background:#16a34a; color:#fff; border-radius:4px; padding:1px 6px; margin-left:8px; vertical-align:2px; white-space:nowrap; }
 :root[data-theme="dark"] .tbs-official { border-color:#4ade80; color:#4ade80; }
 .tbs-old, .tbs-none { border-color:var(--accent); color:var(--accent); }
 .bracket { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } @media (max-width:1300px) { .bracket { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (max-width:750px) { .bracket { grid-template-columns:1fr; } }
@@ -2037,23 +2186,19 @@ table.ctab td { padding:4px 4px; }
 table.ctsum { max-width:900px; } table.ctsum td.team { font-weight:600; } .clink { color:var(--text); text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:600; }
 .ccard { scroll-margin-top:calc(var(--tb, 0px) + 10px); }
 .ctbr { overflow-x:auto; padding:8px 0 4px; }
-.ctn { display:flex; align-items:center; }
-.ctk { display:flex; flex-direction:column; }
-.ctc { position:relative; display:flex; align-items:center; justify-content:flex-end; padding:3px 14px 3px 0; }
-.ctc::before { content:''; position:absolute; right:0; top:50%; width:14px; border-top:1px solid var(--muted); }
-.ctc:first-child::after { content:''; position:absolute; right:0; top:50%; bottom:0; border-right:1px solid var(--muted); }
-.ctc:last-child::after { content:''; position:absolute; right:0; top:0; bottom:50%; border-right:1px solid var(--muted); }
-.ctj { position:relative; padding-left:14px; }
-.ctj::before { content:''; position:absolute; left:0; top:50%; width:14px; border-top:1px solid var(--muted); }
-.ctt { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:5px; background:var(--bg); padding:2px 6px; font-size:12.5px; white-space:nowrap; min-width:132px; }
+.ctg { position:relative; }
+.rhead { position:relative; height:34px; margin:2px 0 2px; } .rhead.slim { height:20px; }
+.rh { position:absolute; top:0; text-align:center; border-bottom:1px solid var(--border); padding-bottom:3px; }
+.rh b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text); white-space:nowrap; }
+.rh span { display:block; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.csite { font-size:12.5px; font-weight:600; margin:2px 0; }
+.ctlines { position:absolute; left:0; top:0; fill:none; stroke:var(--muted); stroke-width:1; }
+.ctt { position:absolute; box-sizing:border-box; height:24px; display:flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:5px; background:var(--bg); padding:0 6px; font-size:12.5px; white-space:nowrap; overflow:hidden; }
+.ctt .nm { overflow:hidden; text-overflow:ellipsis; min-width:0; } .ctbr.deep .ctt { font-size:12px; gap:3px; padding:0 5px; }
 .ctt .sd { font-size:11px; color:var(--muted); min-width:14px; text-align:right; } .ctt .nm { font-weight:600; }
 .ctt .cp { margin-left:auto; padding-left:6px; font-size:11px; color:var(--muted); font-weight:600; }
-.ctj.champ { display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
-.ctj.champ .ctt { border-color:#ca8a04; border-width:2px; } .ctlab { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.ctt.champ { border-color:#ca8a04; border-width:2px; } .ctlab { position:absolute; white-space:nowrap; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
 .cgrid.ct1 { grid-template-columns:1fr; }
-.ctbr.deep .ctt { min-width:0; padding:2px 5px; font-size:12px; gap:3px; }
-.ctbr.deep .ctc { padding-right:10px; } .ctbr.deep .ctc::before { width:10px; }
-.ctbr.deep .ctj { padding-left:10px; } .ctbr.deep .ctj::before { width:10px; }
 .ctodds { margin-top:6px; } .ctodds summary { cursor:pointer; color:var(--muted); font-size:12.5px; padding:4px 0; }
 .tsearch { display:flex; align-items:center; gap:8px; flex:1; justify-content:flex-end; }
 .tsearch input, .mtsel { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:13.5px; width:240px; max-width:100%; }
@@ -2103,8 +2248,13 @@ document.getElementById('theme-toggle').addEventListener('click', function() {{
   applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark'); }});
 var saved = null; try {{ saved = localStorage.getItem('hoopsPredTheme'); }} catch (e) {{}}
 applyTheme(saved || 'dark');
-(function() {{ var r = {refresh}; var el = document.getElementById('countdown');
-  setInterval(function() {{ r = Math.max(0, r - 1); el.textContent = r + 's'; if (r === 0) location.reload(); }}, 1000); }})();
+(function() {{ var R = {refresh}; var el = document.getElementById('countdown'); var K = 'refreshAt';
+  // one refresh time per app, kept in the browser, so changing tabs doesn't restart the count
+  var at = 0; try {{ at = +localStorage.getItem(K) || 0; }} catch (e) {{}}
+  var now = Date.now(); if (at <= now || at > now + R * 1000) {{ at = now + R * 1000; try {{ localStorage.setItem(K, at); }} catch (e) {{}} }}
+  function tick() {{ var s = Math.max(0, Math.ceil((at - Date.now()) / 1000)); if (el) el.textContent = s + 's';
+    if (s === 0) {{ try {{ localStorage.setItem(K, Date.now() + R * 1000); }} catch (e) {{}} location.reload(); }} }}
+  tick(); setInterval(tick, 1000); }})();
 </script></body></html>"""
 
 
@@ -2260,6 +2410,7 @@ TODAY_JS = r"""<style>
 
 def render_page(active, fn, path, g, **kw):
     v, updated, error, checked = state.snapshot(g)
+    src = state.source.get(g)
     err = f'&middot; <span style="color:#dc2626">last update error: {esc(error)}</span>' if error else ""
     if v is None:
         body = '<p class="note">Loading the season and running the first simulations&hellip; (about two minutes; the very first start also downloads last season)</p>'
@@ -2269,7 +2420,8 @@ def render_page(active, fn, path, g, **kw):
         ap = f" &middot; AP: {esc(v['ap_label'])}" if v.get("ap_label") else ""
         meta = f"{v['season'] - 1}&ndash;{str(v['season'])[2:]} season &middot; {v['n_final']:,} games played &middot; {v['n']:,} simulations{ap}"
     t = lambda d: d.strftime("%I:%M:%S %p").lstrip("0") if d else "&ndash;"
-    html = PAGE.format(css=CSS, body=body, meta=meta, error=err, refresh=PAGE_REFRESH, updated=t(updated), checked=t(checked),
+    html = PAGE.format(css=CSS, body=body, meta=meta, error=err, refresh=PAGE_REFRESH,
+                       updated=t(updated) + (f" on {esc(src)}" if src else ""), checked=t(checked),
                        gname=D.GENDER_NAME[g], g=g, path=path, on_m="on" if g == "m" else "", on_w="on" if g == "w" else "",
                        **{f"a_{k}": ("active" if active == k else "") for k in ("odds", "bracket", "today", "myteam", "conf", "tourneys", "power", "sheets", "track")})
     if active in ("odds", "bracket") and v is not None:

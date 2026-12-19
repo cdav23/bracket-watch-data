@@ -10,6 +10,7 @@ the last run, the NCAA posted a new NET, or the day's first build after 6 AM
 Eastern hasn't happened yet. --force always builds.
 """
 import json
+import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -21,6 +22,7 @@ import hoops_eff as E
 import hoops_model as M
 import net as N
 import server as SV
+import viewcodec as VC
 
 E.BOX_MIRROR = None   # this repo's box scores are the source the live app copies
 
@@ -33,6 +35,7 @@ MORNING_HOUR = 6
 
 # games in progress start from their score and time left (see hoops_sim.LIVE_SIMS)
 SV.S.LIVE_SIMS.update(m=True, w=True)
+SV.S.SIM_WORKERS = max(2, os.cpu_count() or 2)   # GitHub's runners have 4 cores
 
 # names too long for a tile: tried after the full name, before the abbreviation
 SHORT = {"North Carolina": "N Carolina", "South Carolina": "S Carolina", "East Carolina": "E Carolina",
@@ -206,13 +209,33 @@ def main(genders):
     FEED.mkdir(exist_ok=True)
     logos = json.loads(LOGOS.read_text(encoding="utf-8")) if LOGOS.exists() else {}
     season = D.season_of(date.today())
+    try:
+        feed_sha = VC.heads().get("feed")
+    except Exception as e:
+        feed_sha = None
+        print("previous views not found:", e, flush=True)
+    # the full views (everything the Hoops '27 web pages show), which the web app reads instead of simulating
+    status = {"v": 1, "built": None, "model": SV.MODEL_VERSION, "views": {}}
     for g in genders:
         t0 = time.time()
         games = D.season_games(g, season, pause=0.2)
-        v = SV.build_view(g, season, games)
+        try:
+            # the last published view: its pregame odds become each new game's tip-off snapshot
+            prev = VC.latest_view(g, feed_sha)[0] if feed_sha else None
+        except Exception as e:
+            prev = None
+            print(f"{g}: previous view unavailable: {e}", flush=True)
+        v = SV.build_view(g, season, games, previous=prev)
         js = json.dumps(feed_for(v, logos), separators=(",", ":"))
         (FEED / f"feed_{g}.json").write_text(js, encoding="utf-8")
-        print(f"{g}: {len(games)} games, {v['n']} sims, feed {len(js) // 1024} KB, {time.time() - t0:.0f}s", flush=True)
+        blob = VC.dumps(v)
+        (FEED / f"view_{g}.json.gz").write_bytes(blob)
+        built = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        status["views"][g] = {"built": built, "sims": v["n"], "secs": round(time.time() - t0)}
+        status["built"] = built
+        print(f"{g}: {len(games)} games, {v['n']} sims, feed {len(js) // 1024} KB, view {len(blob) // 1024} KB, "
+              f"{time.time() - t0:.0f}s", flush=True)
+    (FEED / "status.json").write_text(json.dumps(status), encoding="utf-8")
     print("BUILD=1", flush=True)
 
 

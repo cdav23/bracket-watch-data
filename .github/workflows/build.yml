@@ -40,7 +40,7 @@ jobs:
       - name: Publish the feed (feed branch, latest only)
         if: steps.build.outputs.built == 'true'
         run: |
-          mkdir -p /tmp/feed && cp feed/*.json /tmp/feed/
+          mkdir -p /tmp/feed && cp feed/*.json feed/*.json.gz /tmp/feed/
           cd /tmp/feed
           git init -q -b feed
           git config user.name "bracket-watch-bot"
