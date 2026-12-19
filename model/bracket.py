@@ -108,7 +108,7 @@ def meetings(games):
 FIRST_ROUND_WEIGHT = 10
 
 
-def place(lines, teams, g, meets, pos, geo=None):
+def _place(lines, teams, g, meets, pos, geo=None, rematch_first=True):
     """Bracket the 16 seed lines (4 units each, S-curve order) into the four
     regions following the committee's principles:
       * men: conference mates never meet in the first round; with 2 meetings
@@ -124,7 +124,8 @@ def place(lines, teams, g, meets, pos, geo=None):
         first; the 2-4 seeds go to the closest regional the rules allow, the
         regions' top-16 true-seed totals kept within BALANCE
       * otherwise stay as close to the S-curve snake as possible; avoid
-        first-round rematches of non-conference games where it costs nothing
+        rematches of this season's games where it costs nothing: first round
+        (men), first and second rounds (women, 2027 P&P)
     Returns (regions {region: {seed: unit}}, notes)."""
     conf = {t: teams[t]["conf"] for t in teams}
     in_field = {}
@@ -178,10 +179,10 @@ def place(lines, teams, g, meets, pos, geo=None):
         return bad
 
     def soft(u, seed, placed):
-        opp = placed.get(17 - seed)
-        if not opp:
-            return 0
-        return sum(1 for a in u for b in opp if conf[a] != conf[b] and meets.get((a, b), 0))
+        # conference mates are the hard rules' job; this is everyone else
+        last = 2 if g == "w" else 1
+        return sum(1 for s2, u2 in placed.items() if meet_round(seed, s2) <= last
+                   for a in u for b in u2 if conf[a] != conf[b] and meets.get((a, b), 0))
 
     regions = {r: {} for r in REGIONS}
     rank = {t: pos[t] + 1 for row in lines for u in row for t in u}
@@ -224,7 +225,10 @@ def place(lines, teams, g, meets, pos, geo=None):
             else:
                 moved = sum(1 for j in range(4) if perm[j] != snake[j])
                 dist = sum(abs(perm[j] - snake[j]) for j in range(4))
-                sc = (h, moved * 10 + dist + 3 * sum(soft(row[j], seed, regions[rs[j]]) for j in range(4)))
+                # seeds 5-16 on a line count the same (P&P), so avoiding a rematch
+                # outranks staying on the snake; neither may break a hard rule
+                rm = sum(soft(row[j], seed, regions[rs[j]]) for j in range(4))
+                sc = (h, rm, moved * 10 + dist) if rematch_first else (h, 0, moved * 10 + dist + 3 * rm)
             if best is None or sc < best[0]:
                 best = (sc, list(perm))
         return best[1], best[0][0]
@@ -257,6 +261,32 @@ def place(lines, teams, g, meets, pos, geo=None):
     moved_line = {t: (true_line[t], s) for r in REGIONS for s, u in regions[r].items() for t in u if true_line[t] != s}
     sites = place_sites(regions, g, geo, rank, order)
     return regions, {"moved_line": moved_line, "unresolved": unresolved, "sites": sites, "order": order}
+
+
+def early_rematches(regions, teams, g, meets):
+    """Games this season's opponents would replay too early: first round
+    (men), first or second round (women); conference mates aside."""
+    last = 2 if g == "w" else 1
+    n = 0
+    for slots in regions.values():
+        for s1, u1 in slots.items():
+            for s2, u2 in slots.items():
+                if s1 < s2 and meet_round(s1, s2) <= last:
+                    n += sum(1 for a in u1 for b in u2 if teams[a]["conf"] != teams[b]["conf"] and meets.get((a, b), 0))
+    return n
+
+
+def place(lines, teams, g, meets, pos, geo=None):
+    """_place both ways: rematches avoided first, and the snake first. Avoiding
+    rematches is an "if possible" consideration, so its bracket is kept only
+    if it leaves no more rules unmet and moves no more teams off their lines."""
+    out = []
+    for rf in (True, False):
+        regions, notes = _place([list(r) for r in lines], teams, g, meets, pos, geo, rematch_first=rf)
+        key = (len(notes["unresolved"]), len(notes["moved_line"]), early_rematches(regions, teams, g, meets), not rf)
+        out.append((key, regions, notes))
+    best = min(out, key=lambda o: o[0])
+    return best[1], best[2]
 
 
 def place_sites(regions, g, geo, rank, order):
@@ -322,14 +352,21 @@ def opening_sites(opening, region_of, line_of, sites, g, geo):
     return out
 
 
-def pair_up(ts, teams, pos=None):
+# an Opening Round rematch of a game played this season costs as much as
+# moving an opponent five spots on the seed list ("if possible": avoided when cheap)
+REMATCH_COST = 25
+
+
+def pair_up(ts, teams, pos=None, meets=None):
     """Opening Round games from the teams at the bottom of the seed list (best
     first). Conference mates never meet. Of the pairings that allow, the one
     that moves teams least wins: smallest total of squared seed-list gaps inside
-    games (neighbours = 1 each), so a conflict is fixed by the nearest swap and
-    no team is dragged far from its spot. Ties go to the pairing that keeps the
-    better teams' games higher on the list."""
+    games (neighbours = 1 each), plus REMATCH_COST for a game the two already
+    played this season, so a conflict is fixed by the nearest swap and no team
+    is dragged far from its spot. Ties go to the pairing that keeps the better
+    teams' games higher on the list."""
     pos = pos or {t: i for i, t in enumerate(ts)}
+    meets = meets or {}
     conf = lambda t: teams[t]["conf"]
     best = [None, None]
 
@@ -344,7 +381,8 @@ def pair_up(ts, teams, pos=None):
         a, rest = left[0], left[1:]
         for i, b in enumerate(rest):
             if conf(a) != conf(b):
-                search(rest[:i] + rest[i + 1:], pairs + [(a, b)], cost + (pos[a] - pos[b]) ** 2)
+                step = (pos[a] - pos[b]) ** 2 + (REMATCH_COST if meets.get((a, b), 0) else 0)
+                search(rest[:i] + rest[i + 1:], pairs + [(a, b)], cost + step)
 
     ts = sorted(ts, key=lambda t: pos[t])
     if len(ts) % 2 == 0:
@@ -379,7 +417,7 @@ def project(teams, sim, field, g="m", meets=None):
         k = field - 64                       # 12 at-large teams + 12 automatic qualifiers = 12 games
         low_at = sorted(at_large, key=lambda t: pos[t])[-k:]
         low_auto = sorted(autos, key=lambda t: pos[t])[-k:]
-        opening = [p + ("at-large",) for p in pair_up(low_at, teams, pos)] + [p + ("auto",) for p in pair_up(low_auto, teams, pos)]
+        opening = [p + ("at-large",) for p in pair_up(low_at, teams, pos, meets)] + [p + ("auto",) for p in pair_up(low_auto, teams, pos, meets)]
     in_or = {t for a, b, _ in opening for t in (a, b)}
     units = [((t,), pos[t]) for t in curve if t not in in_or] + [((a, b), (pos[a] + pos[b]) / 2) for a, b, _ in opening]
     units.sort(key=lambda u: u[1])
