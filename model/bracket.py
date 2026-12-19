@@ -322,21 +322,36 @@ def opening_sites(opening, region_of, line_of, sites, g, geo):
     return out
 
 
-def pair_up(ts, teams):
-    """Neighbours on the seed list play each other; if two are conference
-    mates, swap the second with another pair's second where that fixes both."""
-    pairs = [[ts[i], ts[i + 1]] for i in range(0, len(ts) - 1, 2)]
+def pair_up(ts, teams, pos=None):
+    """Opening Round games from the teams at the bottom of the seed list (best
+    first). Conference mates never meet. Of the pairings that allow, the one
+    that moves teams least wins: smallest total of squared seed-list gaps inside
+    games (neighbours = 1 each), so a conflict is fixed by the nearest swap and
+    no team is dragged far from its spot. Ties go to the pairing that keeps the
+    better teams' games higher on the list."""
+    pos = pos or {t: i for i, t in enumerate(ts)}
+    conf = lambda t: teams[t]["conf"]
+    best = [None, None]
 
-    def same(p):
-        return teams[p[0]]["conf"] == teams[p[1]]["conf"]
-    for i, p in enumerate(pairs):
-        if same(p):
-            for q in pairs[i + 1:] + pairs[:i][::-1]:
-                p[1], q[1] = q[1], p[1]
-                if not same(p) and not same(q):
-                    break
-                p[1], q[1] = q[1], p[1]
-    return [tuple(p) for p in pairs]
+    def search(left, pairs, cost):
+        if best[0] is not None and cost > best[0][0]:
+            return
+        if not left:
+            key = (cost, sorted(pos[a] + pos[b] for a, b in pairs))
+            if best[0] is None or key < best[0]:
+                best[0], best[1] = key, list(pairs)
+            return
+        a, rest = left[0], left[1:]
+        for i, b in enumerate(rest):
+            if conf(a) != conf(b):
+                search(rest[:i] + rest[i + 1:], pairs + [(a, b)], cost + (pos[a] - pos[b]) ** 2)
+
+    ts = sorted(ts, key=lambda t: pos[t])
+    if len(ts) % 2 == 0:
+        search(ts, [], 0)
+    if best[1] is not None:
+        return sorted(best[1], key=lambda p: pos[p[0]] + pos[p[1]])
+    return [(ts[i], ts[i + 1]) for i in range(0, len(ts) - 1, 2)]   # no clash-free pairing: neighbours
 
 
 def project(teams, sim, field, g="m", meets=None):
@@ -364,7 +379,7 @@ def project(teams, sim, field, g="m", meets=None):
         k = field - 64                       # 12 at-large teams + 12 automatic qualifiers = 12 games
         low_at = sorted(at_large, key=lambda t: pos[t])[-k:]
         low_auto = sorted(autos, key=lambda t: pos[t])[-k:]
-        opening = [p + ("at-large",) for p in pair_up(low_at, teams)] + [p + ("auto",) for p in pair_up(low_auto, teams)]
+        opening = [p + ("at-large",) for p in pair_up(low_at, teams, pos)] + [p + ("auto",) for p in pair_up(low_auto, teams, pos)]
     in_or = {t for a, b, _ in opening for t in (a, b)}
     units = [((t,), pos[t]) for t in curve if t not in in_or] + [((a, b), (pos[a] + pos[b]) / 2) for a, b, _ in opening]
     units.sort(key=lambda u: u[1])
