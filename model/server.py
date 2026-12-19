@@ -1092,7 +1092,11 @@ def day_tag(v, t):
 
 def bteam(v, t, seed=None):
     aq = v["bracket"]["auto"].get(t)
-    tag = f'<span class="aq" title="Automatic bid ({esc(aq)})">{esc(aq)}</span>' if aq else ""
+    if aq:
+        tag = f'<span class="aq aq-auto" title="Automatic bid ({esc(aq)})">{esc(aq)}</span>'
+    else:
+        cf = tinfo(v, t).get("conf_abbr", "")
+        tag = f'<span class="aq aq-at" title="At-large ({esc(cf)})">{esc(cf)}</span>' if cf else ""
     sd = f'<span class="sd">{seed}</span>' if seed is not None else ""
     return (f'<div class="bt">{sd}{logo(t, 18)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}</span>'
             f'<span class="rec">{rec(v, t)}</span><span class="tg"><span class="tq">{tag}</span>{move_tag(v, t)}</span></div>')
@@ -1191,7 +1195,7 @@ def render_bracket(v):
 <div class="bracket">{''.join(regions)}</div>
 <div class="blists">{lst("Last Four Byes", byes)}{lst("Last Four In", last_in)}{lst("First Four Out", first_out)}{lst("Next Four Out", next_out)}{lst("Dropped out", dropped) if dropped else ""}</div>
 <h3 class="lop-h">Opening Round</h3><div class="orgrid">{ors}</div>
-<p class="note" style="margin-top:14px">Multi-bid conferences: {multi_s or "none"}.</p>
+<p class="note" style="margin-top:14px"><span class="aq aq-auto">conf</span> automatic bid (the conference&rsquo;s likeliest tournament champion) &middot; <span class="aq aq-at">conf</span> at-large. Multi-bid conferences: {multi_s or "none"}.</p>
 <p class="note">{rules_note(v)}</p>"""
 
 
@@ -2194,6 +2198,8 @@ table.ctab td { padding:4px 4px; }
 .bt .tg .szn { flex:none; width:32px; margin-left:0; overflow:hidden; }
 .sd { width:18px; text-align:right; font-weight:800; color:var(--muted); flex:none; }
 .aq { font-size:9.5px; font-weight:800; border-radius:3px; padding:0 3px; background:var(--border); color:var(--text); text-transform:uppercase; white-space:nowrap; }
+.aq.aq-auto { background:linear-gradient(135deg,#fbfcfd,#d3d9df 55%,#eef1f4); color:#1f2933; box-shadow:inset 0 0 0 1px #a9b3bd; }
+.aq.aq-at { background:linear-gradient(135deg,#d4895c,#a95a32); color:#fff; box-shadow:inset 0 0 0 1px #8c4a28; }
 .mv { font-size:10.5px; font-weight:800; white-space:nowrap; }
 .szn { font-size:10px; color:var(--muted); white-space:nowrap; margin-left:4px; font-weight:600; } .mv.new { background:#16a34a; color:#fff; border-radius:3px; padding:0 4px; }
 .orpair { padding:0 7px; } .orpair > .sd { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; }
