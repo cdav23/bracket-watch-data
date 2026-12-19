@@ -2199,7 +2199,7 @@ table.ctab td { padding:4px 4px; }
 .sd { width:18px; text-align:right; font-weight:800; color:var(--muted); flex:none; }
 .aq { font-size:9.5px; font-weight:800; border-radius:3px; padding:0 3px; background:var(--border); color:var(--text); text-transform:uppercase; white-space:nowrap; }
 .aq.aq-auto { background:linear-gradient(135deg,#fbfcfd,#d3d9df 55%,#eef1f4); color:#1f2933; box-shadow:inset 0 0 0 1px #a9b3bd; }
-.aq.aq-at { background:linear-gradient(135deg,#d4895c,#a95a32); color:#fff; box-shadow:inset 0 0 0 1px #8c4a28; }
+.aq.aq-at { background:linear-gradient(135deg,#eaa77c,#c97a4b); color:#111; box-shadow:inset 0 0 0 1px #9a5530; }
 .mv { font-size:10.5px; font-weight:800; white-space:nowrap; }
 .szn { font-size:10px; color:var(--muted); white-space:nowrap; margin-left:4px; font-weight:600; } .mv.new { background:#16a34a; color:#fff; border-radius:3px; padding:0 4px; }
 .orpair { padding:0 7px; } .orpair > .sd { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; }
