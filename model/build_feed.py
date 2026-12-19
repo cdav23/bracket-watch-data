@@ -2,18 +2,24 @@
 model, one compact JSON per gender in ../feed/ (every team's odds, bracket
 slot, sites, next game and today's stakes, plus its panel logos).
 
-    python build_feed.py [m|w ...]
+    python build_feed.py [m|w ...] [--force]
+
+Each run first checks ESPN's scoreboards (yesterday and today, both genders)
+and does the full build only when a game is live, a game changed state since
+the last run, the NCAA posted a new NET, or the day's first build after 6 AM
+Eastern hasn't happened yet. --force always builds.
 """
 import json
 import sys
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import bracket as B
 import hoops_data as D
 import hoops_eff as E
 import hoops_model as M
+import net as N
 import server as SV
 
 E.BOX_MIRROR = None   # this repo's box scores are the source the live app copies
@@ -22,6 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "feed"
 LOGOS = ROOT / "logos.json"      # {team id: {"lg": 12px, "lb": 20px}} made by tools/make_logos.py
 FEED_VERSION = 1
+GATE = D.DATA / "gate.json"
+MORNING_HOUR = 6
 
 # games in progress start from their score and time left (see hoops_sim.LIVE_SIMS)
 SV.S.LIVE_SIMS.update(m=True, w=True)
@@ -155,6 +163,45 @@ def movers(out):
     return (up[2] if up[0] > 0 else None), (down[2] if down[0] < 0 else None)
 
 
+def gate(genders, force):
+    """(build?, reason, gate state to save)."""
+    today = date.today()
+    season = D.season_of(today)
+    states, nets = {}, {}
+    for g in genders:
+        for d in (today - timedelta(days=1), today):
+            url = D.SCOREBOARD.format(sport=D.SPORT[g], ymd=d.strftime("%Y%m%d"))
+            for e in json.loads(D.get(url)).get("events", []):
+                states[f"{g}:{e['id']}"] = D._status(e)
+        nets[g] = N.through(g, season)
+    saved = D.read_json(GATE) or {}
+    new = {"states": states, "net": nets, "last_full": saved.get("last_full", "")}
+    if force:
+        return True, "forced", new
+    if any(s == "in" for s in states.values()):
+        return True, "game live", new
+    old = saved.get("states", {})
+    changed = [k for k, s in states.items() if old.get(k) not in (None, s)]
+    if changed:
+        return True, f"{len(changed)} game(s) changed state", new
+    if saved.get("last_full") != today.isoformat() and datetime.now().hour >= MORNING_HOUR:
+        return True, "morning build", new
+    if any(nets[g] and nets[g] != (saved.get("net") or {}).get(g) for g in genders):
+        return True, "new NET", new
+    return False, "nothing new", new
+
+
+def run(genders, force):
+    ok, why, g = gate(genders, force)
+    print("gate:", why, flush=True)
+    if ok:
+        main(genders)
+        g["last_full"] = date.today().isoformat()
+    else:
+        print("BUILD=0", flush=True)
+    D.write_json(GATE, g, fetched=False)
+
+
 def main(genders):
     FEED.mkdir(exist_ok=True)
     logos = json.loads(LOGOS.read_text(encoding="utf-8")) if LOGOS.exists() else {}
@@ -263,5 +310,5 @@ def opening_round(v):
 
 if __name__ == "__main__":
     import softfail
-    softfail.run(lambda: main([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"]),
+    softfail.run(lambda: run([a for a in sys.argv[1:] if a in ("m", "w")] or ["m", "w"], "--force" in sys.argv),
                  keep=[D.DATA], marker=D.DATA / "source_down.json")

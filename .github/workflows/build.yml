@@ -1,8 +1,13 @@
 name: Build feed
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Build even if no game is live or changed"
+        type: boolean
+        default: false
   schedule:
-    - cron: "15,45 * * * *"   # twice an hour; GitHub may start runs late or skip some
+    - cron: "15,45 * * * *"   # backup only; the main trigger is an outside call every 10 minutes
 permissions:
   contents: write
 concurrency:
@@ -21,12 +26,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Build men's and women's projections
+      - name: Build men's and women's projections (when a game is live or changed, a new NET, plus each morning)
         id: build
         working-directory: model
         run: |
           set -o pipefail
-          python build_feed.py | tee build.log
+          python build_feed.py ${{ inputs.force && '--force' || '' }} | tee build.log
           if grep -q '^BUILD=1' build.log; then echo "built=true" >> "$GITHUB_OUTPUT"; else echo "built=false" >> "$GITHUB_OUTPUT"; fi
           rm build.log
       - name: Daily snapshot (first build after 6 AM ET)
