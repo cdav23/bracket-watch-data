@@ -68,6 +68,8 @@ REMOTE = True
 REMOTE_STALE = 30 * 60
 S.LIVE_SIMS.update(m=True, w=True)   # the sims start games in progress from their score and time left
 PAGE_REFRESH = 60
+MIN_RESULT_SIMS = 100      # finals: fewer simulated wins than this can't measure what the result did
+UPSET_BREWING = 20.0       # live win chance (%) that moves a lopsided game's underdog up to a full card
 RARE_UPSET = 0.05          # below this upset chance the "if the underdog wins" seasons are too few
 MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
@@ -1199,19 +1201,30 @@ def render_bracket(v):
 <p class="note">{rules_note(v)}</p>"""
 
 
+def upset_brewing(v, s):
+    """The underdog's live chance (%) if a lopsided game is turning into an upset, else None."""
+    x = s["game"]
+    if not s["rare"] or x["st"] != "in":
+        return None
+    ph = live_home_prob(v, x, *M.side_ids(x))
+    dog = 100.0 - ph if s["p_home"] >= 50.0 else ph
+    return dog if dog >= UPSET_BREWING else None
+
+
 def render_today(v, sort="importance"):
     by_time = sort == "time"
     swings = v["swings"]
     ranked = sorted((s for s in swings if not s["rare"]), key=lambda s: -s["leverage"])
     rank = {s["game"]["id"]: i + 1 for i, s in enumerate(ranked)}
     order_key = (lambda s: (s["game"]["date"], -s["leverage"])) if by_time else \
-        (lambda s: (s["game"]["st"] != "in", -s["leverage"], s["game"]["date"]))
+        (lambda s: (upset_brewing(v, s) is None, s["game"]["st"] != "in", -s["leverage"], s["game"]["date"]))
     cards, lopsided = [], []
     for s in sorted(swings, key=order_key):
         x = s["game"]
         if x["st"] == "post":
             continue                 # shown below with tip-off -> now
-        if s["rare"] and not by_time:
+        brewing = upset_brewing(v, s)
+        if s["rare"] and not by_time and brewing is None:
             lopsided.append(s)
             continue
         hid, aid = M.side_ids(x)
@@ -1245,6 +1258,10 @@ def render_today(v, sort="importance"):
             top4s = ""
         if s["rare"]:
             deltas = '<div class="quiet">Too lopsided for the upset to be measured reliably.</div>'
+            if brewing is not None:
+                dog, fb = (aid, x["an"]) if s["p_home"] >= 50.0 else (hid, x["hn"])
+                deltas = (f'<div class="khead">Upset brewing: {esc(team_name(v, dog, fb))} had a {pct(min(ph0, 100 - ph0))} chance '
+                          f'at tip-off, {pct(brewing)} now</div>') + deltas
         elif kick is not None and deltas:
             deltas = '<div class="khead">field chance: tip-off &rarr; now</div>' + deltas
         score = f'{x["as"]}&ndash;{x["hs"]}' if x["st"] == "in" else ""
@@ -1258,6 +1275,9 @@ def render_today(v, sort="importance"):
 </div>""")
     toggle = '<div class="seg">' + "".join(
         f'<a href="/today?g={v["g"]}&sort={k}" class="{"on" if sort == k else ""}">{lab}</a>' for k, lab in (("importance", "Importance"), ("time", "Start Time"))) + "</div>"
+    n_final = sum(x["st"] == "post" for x in v["today"])
+    if n_final:
+        toggle += f'<div class="seg"><a href="#finals" title="Jump to today&rsquo;s finished games">Finals ({n_final})</a></div>'
     order_note = "Games in tip-off order, with live ones outlined in green. " if by_time else \
         "Games in order of importance; once games tip off, the live ones move to the top (still by importance) and are outlined in green. "
     n_all = len(v["today"])
@@ -1528,14 +1548,16 @@ def tipoff_make(v, x):
 def finals_rows(v, x, snap):
     """(team, tip-off chance, chance after this result, now, solid) for a
     final: this game's own effect when its pregame swings were frozen at
-    tip-off; otherwise the two teams' change since tip-off."""
+    tip-off; otherwise (or when the winner won too few simulated games to
+    measure) the two teams' change since tip-off. The two teams are listed
+    even when they barely moved, anyone else from 1 point."""
     kick, make = snap["make"], v["make"]
     hid, aid = M.side_ids(x)
     home_won = (x.get("hs") or 0) > (x.get("as") or 0)
     rows = []
-    if snap.get("swing"):
-        nh, na = (max(1, n) for n in snap.get("n", [1, 1]))
-        n_res = nh if home_won else na
+    nh, na = (max(1, n) for n in snap.get("n", [1, 1]))
+    n_res = nh if home_won else na
+    if snap.get("swing") and n_res >= MIN_RESULT_SIMS:
         for t, (ih, ia) in snap["swing"].items():
             if t not in v["teams"]:
                 continue
@@ -1545,7 +1567,9 @@ def finals_rows(v, x, snap):
     else:
         rows = [(t, kick.get(t, 0.0), make.get(t, 0.0), make.get(t, 0.0), True) for t in (hid, aid) if t in v["teams"]]
     rows.sort(key=lambda r: (not r[4], -abs(r[2] - r[1])))
-    return [r for r in rows if abs(r[2] - r[1]) >= 1.0][:6]
+    mine = [r for r in rows if r[0] in (hid, aid) and max(abs(r[2] - r[1]), abs(r[3] - r[1])) >= 0.5]
+    mates = [r for r in rows if r[0] not in (hid, aid) and abs(r[2] - r[1]) >= 1.0]
+    return sorted(mine + mates[:6 - len(mine)], key=lambda r: (not r[4], -abs(r[2] - r[1])))
 
 
 def finals_top4(v, x, snap):
@@ -1555,6 +1579,8 @@ def finals_top4(v, x, snap):
     home_won = (x.get("hs") or 0) > (x.get("as") or 0)
     nh, na = (max(1, n) for n in snap.get("n", [1, 1]))
     n_res, now = (nh if home_won else na), v.get("top4", {})
+    if n_res < MIN_RESULT_SIMS:
+        return []
     rows = []
     for t, (k, ih, ia) in snap["top4"].items():
         if t not in v["teams"]:
@@ -1571,15 +1597,14 @@ def render_finals(v):
     cards = []
     for x in sorted((x for x in v["today"] if x["st"] == "post"), key=lambda x: x["date"], reverse=True):
         snap = v["tipoff"].get(x["id"]) or {}
-        if snap.get("ver") != MODEL_VERSION or not snap.get("make"):
-            continue
+        saved = snap.get("ver") == MODEL_VERSION and bool(snap.get("make"))
         hid, aid = M.side_ids(x)
-        moved = finals_rows(v, x, snap)
-        t4rows = finals_top4(v, x, snap)
+        moved = finals_rows(v, x, snap) if saved else []
+        t4rows = finals_top4(v, x, snap) if saved else []
         rows = "".join(
             f'<div class="fmove{"" if solid else " noise"}">{logo(t, 16)}<span class="nm">{poll_rank(v, t)}{esc(team_name(v, t))}{seed_tag(v, t)}</span>'
             f'<span class="kick">{pct(k)}</span><span class="arr">&rarr;</span><span class="now">{pct(r)}</span>'
-            f'<span class="{"up" if r > k else "down"}">{"+" if r > k else "&minus;"}{abs(r - k):.0f}</span>'
+            + (f'<span class="{"up" if r > k else "down"}">{"+" if r > k else "&minus;"}{abs(r - k):.0f}</span>' if abs(r - k) >= 0.5 else "<span></span>")
             + (f'<span class="kick" title="field chance now, after every result since">now {pct(n)}</span>' if snap.get("swing") and abs(n - r) >= 1 else "")
             + '</div>'
             for t, k, r, n, solid in moved)
@@ -1591,7 +1616,8 @@ def render_finals(v):
                 + (f'<span class="kick" title="top-4 chance now, after every result since">now {pct(n)}</span>' if abs(n - r) >= 1 else "")
                 + '</div>' for t, k, r, n, solid in t4rows)
         if not rows:
-            continue
+            rows = ('<div class="quiet">Neither team&rsquo;s chance of making the field moved even half a point.</div>' if saved else
+                    '<div class="quiet">No pregame odds were saved for this game.</div>')
         cards.append(f"""<div class="gcard" data-teams="{search_keys(v, hid, aid)}">
   <div class="gtop"><span>{status_html(v, x)}</span><span class="tv">{esc(x.get("tv") or "")}</span></div>
   <div class="gteams"><span>{team_cell(v, aid, x['an'], tag=True)}</span>{mid_cell(v, x, f"{x['as']}&ndash;{x['hs']}")}<span class="home">{team_cell(v, hid, x['hn'], False, tag=True)}</span></div>
@@ -1599,8 +1625,8 @@ def render_finals(v):
 </div>""")
     if not cards:
         return ""
-    return f"""<div class="tsec"><h3 class="lop-h">Final: what each result did</h3>
-<p class="note">Each team's chance of making the field at tip-off &rarr; with this result, from the simulations run just before the game: this game's own effect only. Up to six teams moved 1 point or more: the two teams, plus conference mates in a conference game (other teams' shifts from one game are below simulation noise). &ldquo;now&rdquo; (when different) also counts every other result since. Top-4 lines: the same for each team&rsquo;s chance of a top-4 seed. Faded = small enough to be simulation noise. Games whose pregame numbers weren't saved show just the two teams' change since tip-off.</p>
+    return f"""<div class="tsec" id="finals" style="scroll-margin-top:calc(var(--tb, 60px) + 10px)"><h3 class="lop-h">Final: what each result did</h3>
+<p class="note">Each team's chance of making the field at tip-off &rarr; with this result, from the simulations run just before the game: this game's own effect only. Every finished game is listed, latest tip-off first, with its two teams, plus conference mates that moved 1 point or more in a conference game (other teams' shifts from one game are below simulation noise). &ldquo;now&rdquo; (when different) also counts the final margin and every other result since. Top-4 lines: the same for each team&rsquo;s chance of a top-4 seed. Faded = small enough to be simulation noise. Upsets too rare to measure, and games whose pregame numbers weren't saved, show just the two teams' change since tip-off.</p>
 <div class="ggrid">{''.join(cards)}</div></div>"""
 
 
@@ -1616,7 +1642,7 @@ def render_lopsided(v, swings):
 <td class="team">{logo(aid, 16)}{poll_rank(v, aid)}{esc(team_name(v, aid, x['an']))}{seed_tag(v, aid)} <span class="trec">{rec(v, aid)}</span></td><td class="num">{100 - ph:.0f}%</td>
 <td class="c">{'vs' if x['neutral'] else 'at'}</td><td class="team">{logo(hid, 16)}{poll_rank(v, hid)}{esc(team_name(v, hid, x['hn']))}{seed_tag(v, hid)} <span class="trec">{rec(v, hid)}</span></td><td class="num">{ph:.0f}%</td><td class="num">{line_text(v, x)}</td></tr>""")
     return f"""<div class="tsec"><h3 class="lop-h">Lopsided games ({len(rows)})</h3>
-<p class="note">The underdog wins too rarely in the simulations to measure what an upset would do. Win chances shown.</p>
+<p class="note">The underdog wins too rarely in the simulations to measure what an upset would do. Win chances shown. A game moves up to a full card if its underdog reaches a {UPSET_BREWING:.0f}% live chance.</p>
 <table class="lop"><thead><tr><th class="l">Tip</th><th class="l">Visitor</th><th>Win</th><th></th><th class="l">Home</th><th>Win</th><th>Line</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>"""
 
