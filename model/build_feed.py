@@ -198,8 +198,11 @@ def run(genders, force):
     ok, why, g = gate(genders, force)
     print("gate:", why, flush=True)
     if ok:
+        # only a build started after the morning hour counts as the morning build
+        started = datetime.now()
         main(genders)
-        g["last_full"] = date.today().isoformat()
+        if started.hour >= MORNING_HOUR:
+            g["last_full"] = started.date().isoformat()
     else:
         print("BUILD=0", flush=True)
     D.write_json(GATE, g, fetched=False)
