@@ -21,6 +21,7 @@ SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/{sport}/s
 STANDINGS = "https://site.web.api.espn.com/apis/v2/sports/basketball/{sport}/standings?season={season}&level=3"
 TEAMS = "https://site.api.espn.com/apis/site/v2/sports/basketball/{sport}/teams?limit=500"
 RANKINGS = "https://site.api.espn.com/apis/site/v2/sports/basketball/{sport}/rankings"
+CORE_RANKINGS = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/{sport}/rankings"
 UA = "curl/8.21.0"
 OPEN_DAY = (11, 1)      # first day looked at (month, day) in the year before the season's end year
 CLOSE_DAY = (4, 10)     # last day looked at, in the end year
@@ -141,8 +142,23 @@ def polls(g):
         if r.get("type") == "ap":
             ranks = {str(x["team"]["id"]): x["current"] for x in r.get("ranks", [])}
             label = (r.get("headline") or "AP Top 25").split(" - ")[-1]
-            return ranks, label
-    return {}, ""
+            if ranks:
+                return ranks, label
+    return _core_ap(g)
+
+
+def _core_ap(g):
+    """The newest AP poll in ESPN's core feed, for when the main feed drops it.
+    Raises if there is none, so the caller keeps the last poll it had."""
+    d = json.loads(get(CORE_RANKINGS.format(sport=SPORT[g])))
+    for item in d.get("items", []):
+        ref = item["$ref"]
+        if ref.split("?")[0].endswith("/rankings/1"):   # 1 = AP, 2 = Coaches
+            r = json.loads(get(ref.replace("http://", "https://")))
+            ranks = {x["team"]["$ref"].split("?")[0].rsplit("/", 1)[1]: x["current"] for x in r.get("ranks", [])}
+            if ranks:
+                return ranks, (r.get("headline") or "AP Top 25").split(" - ")[-1]
+    raise ValueError("no AP poll")
 
 # ---------- game days ----------
 
