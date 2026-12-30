@@ -26,6 +26,9 @@ Each format:
   exclude - team ids not allowed in the conference tournament.
   seed    - "metrics": teams get in by conference record but are SEEDED by
             team metrics (the UAC, ex-WAC, since 2023); our rating stands in.
+  early   - {round: best seeds} for a round split over two days: games won from
+            those bracket spots are on the first day, so the winner has a day
+            off before the next round (fixed "rounds" brackets only).
   sure    - True when the 2027 format was confirmed from the conference
             (or a 2027 bracket announcement); False = last season's format
             adjusted to the new membership, to check when brackets come out.
@@ -175,8 +178,8 @@ FORMATS = {
                       src="all 10 in Huntsville; 8v9 and 7v10 first, 1-6 byes (official CUSA 2027 women's bracket)")},
     "ovc": {BOTH: dict(n=8, rounds=[R(5, 8), R(3, 4), R(1, 2)], site="neutral", sure=True,
                        src="top 8 of 9; ladder: 5v8, 6v7, then 4 and 3, then 1 and 2 in the semis (OVC 2027 schedule)")},
-    "summ": {BOTH: dict(n=None, rounds=[R(1, 8)], site="neutral", sure=True,
-                        src="all 8 in Sioux Falls, straight quarterfinals (confirmed)")},
+    "summ": {BOTH: dict(n=None, rounds=[R(1, 8)], early={0: (1, 2)}, site="neutral", sure=True,
+                        src="all 8 in Sioux Falls, Mar 4-7, straight quarterfinals; 1v8 and 2v7 Thu, 4v5 and 3v6 Fri (official Summit 2027 bracket)")},
     "south": {"m": dict(n=None, site="neutral", sure=True,
                         bracket=[[(10, 11), (8, 9), (6, 7)],
                                  [(1, "W0"), (4, 5), (2, "W1"), (3, "W2")],
@@ -331,6 +334,7 @@ def play(f, order, game, known=None, out=(), strength=None, log=None, rest=False
     # fixed bracket: slot -> team
     slot = {}
     rounds = f["rounds"]
+    early = f.get("early") or {}
     rnd = 0
     last = None
     while True:
@@ -350,6 +354,8 @@ def play(f, order, game, known=None, out=(), strength=None, log=None, rest=False
             sa, sb = live[i], live[-1 - i]
             a, b = slot[sa], slot[sb]
             w = one(a, b, rnd)
+            if sa in early.get(rnd, ()):
+                played[w] = None         # won on the round's first day: rested for the next one
             nxt[sa] = w
             last = (w, b if w == a else a)
         slot = nxt

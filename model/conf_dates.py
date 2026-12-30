@@ -185,7 +185,8 @@ WHEN = {
         "mw": dict(site=None, fmt="top 8 of 9; ladder: 5v8, 6v7, then 4 and 3, then 1 and 2 in the semis", src="OVC 2027 schedule"),
     },
     "summ": {
-        "mw": dict(site="Sioux Falls, S.D.", fmt="all 8, straight quarterfinals", src="confirmed"),
+        "mw": dict(site="Denny Sanford PREMIER Center, Sioux Falls, S.D.", span="Thu–Sun, Mar 4–7", days=["Thu–Fri Mar 4–5", d(6), d(7)],
+                   fmt="all 8, straight quarterfinals; 1v8 and 2v7 Thu, 4v5 and 3v6 Fri", src="official Summit League 2027 bracket"),
     },
     "south": {
         "m": dict(site="Asheville, N.C.", fmt="all 11; 10v11, 8v9, 6v7 first; 1 plays the 10/11 winner, 2 the 8/9 winner, 3 the 6/7 winner, 4v5",

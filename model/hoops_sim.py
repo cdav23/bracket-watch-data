@@ -194,6 +194,7 @@ RANK_ALL_STEPS = {"atl10"}
 # among themselves and go straight to the next step (2025-26 procedures)
 H2H_NO_REPEAT = {"big10"}
 MINI_CONFERENCE = {"bige", "American", "ASUN", "midam", "ovc", "sec",
+                   "big12",   # Big 12 step 1: "ranking the tied teams by winning percentage from highest to lowest"
                    "big10",   # Big Ten B.1: seeds go to teams that emerge from the top, middle or bottom
                    "meac"}    # MEAC: after the top team, the rest go by their record among the original tied teams
 # 2026 seeds: American (Tulane 2-2 over Temple 1-2), ASUN men (JU 2-2 over Stetson 1-3),

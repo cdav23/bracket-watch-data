@@ -75,7 +75,7 @@ MIN_SWING = 0.5            # percentage points; smaller rounds to 0 on the page
 # Bump when the model changes: tip-off snapshots taken by an older model are
 # ignored, so "tip-off -> now" never mixes two different models (11/2: George
 # Washington showed +36 from a pre-tournament snapshot).
-MODEL_VERSION = "2026-12-14 daily score-correction re-check + rebuild on schedule changes + hourly + 2026-12-12 fixed game order + team order for random draws + 2026-12-11 schedule-credit cut 0.5 (men + women) + women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
+MODEL_VERSION = "2026-12-30 Summit quarterfinals over two days + Big 12 ties ranked at once + 2026-12-14 daily score-correction re-check + rebuild on schedule changes + hourly + 2026-12-12 fixed game order + team order for random draws + 2026-12-11 schedule-credit cut 0.5 (men + women) + women's rating spread x1.08 + neutral-site draws keyed to teams + committee noise 0.45 (was 0.2) + per-game random slots + all-quadrant resume + drift + men's tourney rest + per-sim quad re-grading"
 # The arrows' baseline bracket is rebuilt when the model or the bracketing rules change.
 BRACKET_RULES = "2026-11-30 conference separation (first round last resort) + geography + make + women's regionals by s-curve distance"
 BASE_VERSION = MODEL_VERSION + " | " + BRACKET_RULES
@@ -1695,14 +1695,17 @@ def render_conferences(v):
     order = sorted(confs, key=lambda c: -sum(v["ratings"].get(t, 0) for t in confs[c]) / len(confs[c]))
     blocks = []
     for c in order:
-        members = sorted(confs[c], key=lambda t: (-sim[t]["title"], -(sim[t]["cw"] - sim[t]["cl"]), -v["ratings"].get(t, 0)))
+        f = C.fmt(teams[confs[c][0]].get("conf_abbr", ""), v["g"]) or C.default_format(len(confs[c]))
+        barred = {str(t) for t in f.get("exclude") or ()}
+        n_in = round(sum(sim[t]["treach"][0] for t in confs[c]))
+        members = sorted(confs[c], key=lambda t: (str(t) in barred, expected_seed(sim[t], n_in), -v["ratings"].get(t, 0)))
         cname = teams[members[0]]["conf_name"]
         n = len(members)
         rows = []
         for t in members:
             s = sim[t]
             top4 = sum(s["seed"][:4]) * 100
-            rows.append(f"""<tr><td class="team">{logo(t)}{poll_rank(v, t)}<span class="nm">{esc(team_name(v, t))}</span></td>
+            rows.append(f"""<tr><td class="team">{logo(t)}{poll_rank(v, t)}<span class="nm">{esc(team_name(v, t))}{'*' if str(t) in barred else ''}</span></td>
 <td>{s['now_w']}-{s['now_l']}</td><td>{s['now_cw']}-{s['now_cl']}</td>
 <td class="num">{v['ratings'].get(t, 0):+.1f}</td>
 <td><b>{s['w']:.1f}-{s['l']:.1f}</b></td><td><b>{s['cw']:.1f}-{s['cl']:.1f}</b></td>
@@ -1710,7 +1713,6 @@ def render_conferences(v):
 <td {heat(s['seed'][0] * 100)}>{pct(s['seed'][0] * 100)}</td><td {heat(top4) if n > 4 else ''}>{pct(top4) if n > 4 else '&ndash;'}</td>
 <td {heat(s['ct'] * 100)}>{pct(s['ct'] * 100, sure=clinched(s))}</td><td {heat(s['make'] * 100)}>{pct(s['make'] * 100, sure=clinched(s))}</td></tr>""")
         clogo = f'<img class="clogo" src="{CONF_LOGO.format(slug=CONF_SLUG.get(str(c), c))}" alt="" onerror="this.remove()">'
-        f = C.fmt(teams[members[0]].get("conf_abbr", ""), v["g"]) or C.default_format(n)
         abbr = teams[members[0]].get("conf_abbr", "")
         badge = fmt_badge(f)
         blocks.append(f"""<div class="ccard"><div class="chead"><b>{clogo} {esc(cname)}{verified_badge(abbr, f)}</b><span>{n} teams</span></div>
@@ -1718,9 +1720,9 @@ def render_conferences(v):
 {tb_line(teams[members[0]].get("conf_abbr", ""))}
 <table class="ctab"><thead><tr><th class="l">Team</th><th>Now</th><th>Conf</th><th>Rating</th><th>Proj</th><th>Proj conf</th>
 <th title="Wins or shares the regular-season title">Title</th><th>Outright</th><th title="Finishes 1st after tiebreakers">1 seed</th><th>Top 4</th><th title="Wins the conference tournament">Tourney</th><th>NCAA</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>""")
+<tbody>{''.join(rows)}</tbody></table>{'<div class="cfmt">* Not allowed in the conference tournament, so listed last.</div>' if barred & {str(t) for t in members} else ''}</div>""")
     return f"""<div class="title-row"><h2>Conference races</h2></div>
-<p class="note">From {v['n']:,} simulated seasons. "Title" = wins or shares the regular-season crown. Seeds use conference win %, then each conference's own tiebreakers, in order, shown on its card with where the rules came from: <span class="tbs tbs-official">official</span> the conference's own document, <span class="tbs tbs-summary">summary</span> someone else's write-up, <span class="tbs tbs-old">old document</span> an old document that last season's real seeds still matched, <span class="tbs tbs-none">no document</span> rules taken from how last season's real ties were broken. Metrics we can't get are stood in for by our own numbers (NET = our stand-in until the NCAA's is out). "Tourney" = wins the conference tournament, played in each conference's 2027 format (shown on each card; "assumed" = not announced yet, so last season's format fitted to the current membership; <span class="tbs tbs-official">official</span> = from the league's own 2027 manual, bracket or announcement; <span class="tbs tbs-summary">unofficial</span> = from someone else's 2027 bracket). <span class="verified">&#10003; Official</span> = the tournament format and the tiebreakers both come straight from the league. NCAA = chance of making the tournament. Strongest conferences first.</p>
+<p class="note">Teams are listed by average conference tournament seed, the same order as the seeds on Conf Tournaments. From {v['n']:,} simulated seasons. "Title" = wins or shares the regular-season crown. Seeds use conference win %, then each conference's own tiebreakers, in order, shown on its card with where the rules came from: <span class="tbs tbs-official">official</span> the conference's own document, <span class="tbs tbs-summary">summary</span> someone else's write-up, <span class="tbs tbs-old">old document</span> an old document that last season's real seeds still matched, <span class="tbs tbs-none">no document</span> rules taken from how last season's real ties were broken. Metrics we can't get are stood in for by our own numbers (NET = our stand-in until the NCAA's is out). "Tourney" = wins the conference tournament, played in each conference's 2027 format (shown on each card; "assumed" = not announced yet, so last season's format fitted to the current membership; <span class="tbs tbs-official">official</span> = from the league's own 2027 manual, bracket or announcement; <span class="tbs tbs-summary">unofficial</span> = from someone else's 2027 bracket). <span class="verified">&#10003; Official</span> = the tournament format and the tiebreakers both come straight from the league. NCAA = chance of making the tournament. Strongest conferences first.</p>
 <div class="cgrid">{''.join(blocks)}</div>"""
 
 
@@ -1733,16 +1735,18 @@ def round_labels(n):
     return out
 
 
+def expected_seed(s, n_in):
+    """Average tournament seed; missing the tournament counts as one spot below the last seed."""
+    ts = s["tseed"]
+    return sum(i * p for i, p in enumerate(ts)) + (1 - sum(ts[1:])) * (n_in + 1)
+
+
 def projected_seeds(members, sim, n_in):
     """Projected seeding: teams ordered by expected tournament seed (missing the
     tournament counts as one spot below the last seed), the top n_in seeded in
     that order. (A greedy 'likeliest team for each seed' pick dropped teams
     whose chances were spread over many seeds, like UNC in November.)"""
-    def exp_seed(t):
-        ts = sim[t]["tseed"]
-        q = sum(ts[1:])
-        return sum(i * p for i, p in enumerate(ts)) + (1 - q) * (n_in + 1)
-    order = sorted(members, key=exp_seed)[:n_in]
+    order = sorted(members, key=lambda t: expected_seed(sim[t], n_in))[:n_in]
     return {k + 1: (t, sim[t]["tseed"][k + 1] if k + 1 < len(sim[t]["tseed"]) else 0.0) for k, t in enumerate(order)}
 
 
@@ -2192,7 +2196,7 @@ table.odds { max-width:1150px; } table.power { max-width:950px; }
 .lop-h { margin-top:26px; } table.lop { max-width:900px; } table.lop td.l { text-align:left; color:var(--muted); } table.lop td.c { text-align:center; color:var(--muted); }
 .cgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } @media (max-width:1300px) { .cgrid { grid-template-columns:1fr; } }
 .ccard { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; overflow-x:auto; }
-.chead { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; } .chead b { font-size:15px; display:flex; align-items:center; gap:7px; } .chead span { color:var(--muted); font-size:12px; }
+.chead { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; } .chead b { font-size:15px; display:flex; align-items:center; gap:7px; } .chead > span { color:var(--muted); font-size:12px; }
 table.ctab { font-size:13px; }
 table.ctab th { white-space:normal; letter-spacing:.02em; padding:4px 4px; vertical-align:bottom; }
 table.ctab td { padding:4px 4px; }
