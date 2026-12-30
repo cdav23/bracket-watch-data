@@ -87,7 +87,7 @@ DARK_LOGOS = {"328": "Utah State", "277": "West Virginia", "245": "Texas A&M", "
               # dark blues and greens
               "213": "Penn State", "87": "Notre Dame", "258": "Virginia", "127": "Michigan St", "2184": "Duquesne",
               "198": "Oral Roberts", "242": "Rice", "2511": "Queens", "302": "UC Davis", "2272": "High Point",
-              "2005": "Air Force", "239": "Baylor", "2429": "Charlotte",
+              "2005": "Air Force", "239": "Baylor", "2429": "Charlotte", "2253": "Grand Canyon",
               # recolored below
               "2603": "Saint Joseph's", "2011": "Alabama St", "2306": "Kansas St", "270": "Milwaukee", "2492": "Pepperdine", "166": "New Mexico St", "149": "Montana", "2739": "Green Bay", "326": "Texas St", "294": "Jacksonville", "202": "Tulsa", "2507": "Providence", "2628": "TCU", "21": "San Diego St", "99": "LSU"}
 # recolored copies (96px) for teams whose ESPN dark logo is still hard to read or the wrong color
