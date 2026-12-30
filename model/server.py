@@ -2298,7 +2298,7 @@ table.ctsum { max-width:900px; } table.ctsum td.team { font-weight:600; } .clink
 .tsearch input:focus, .mtsel:focus { outline:none; border-color:var(--accent); }
 .tsmsg { color:var(--muted); font-size:12px; white-space:nowrap; } .tsnone { margin:6px 0 12px; }
 .gcard.found { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-.mthead { display:flex; align-items:center; gap:12px; margin:10px 0; } .mtname { font-size:20px; font-weight:800; display:flex; align-items:center; }
+.mthead { display:flex; align-items:center; gap:12px; margin:10px 0; } .mthead > .logo { width:44px; height:44px; } .mtname { font-size:20px; font-weight:800; display:flex; align-items:center; }
 .mttiles { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:0 0 12px; } @media (max-width:900px) { .mttiles { grid-template-columns:repeat(3,1fr); } }
 .mttile { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 10px; } .mtv { font-size:20px; font-weight:800; } .mtl { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
 .mtgame { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:14px; }
