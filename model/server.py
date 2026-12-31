@@ -582,6 +582,24 @@ def swing_rows(if_home, if_away, now, n_home, n_away, reach):
     return rows
 
 
+def measured_swing(x, sw, snap):
+    """The game's swing numbers, unless one result came up in too few
+    simulations to measure (a live game that is all but decided: zero wins
+    reads as 0% for everyone). Then the swings frozen at tip-off are used, or
+    none at all if those are missing, too thin or from another model."""
+    need = MIN_RESULT_SIMS if x["st"] == "in" else 1
+    if min(sw["n_home"], sw["n_away"]) >= need:
+        return sw
+    keys = ("if_home", "if_away", "top4_if_home", "top4_if_away")
+    n = snap.get("n") or [0, 0]
+    if snap.get("ver") != MODEL_VERSION or not snap.get("swing") or min(n) < MIN_RESULT_SIMS:
+        return dict(sw, **{k: {} for k in keys})
+    field, t4 = snap["swing"], snap.get("top4") or {}
+    return {"n_home": n[0], "n_away": n[1],
+            "if_home": {t: r[0] / 100.0 for t, r in field.items()}, "if_away": {t: r[1] / 100.0 for t, r in field.items()},
+            "top4_if_home": {t: r[1] / 100.0 for t, r in t4.items()}, "top4_if_away": {t: r[2] / 100.0 for t, r in t4.items()}}
+
+
 def build_view(g, season, games, previous=None):
     games = sorted(games, key=D.game_order)    # list order must not change ratings or draws
     p = PARAMS[g]
@@ -630,10 +648,12 @@ def build_view(g, season, games, previous=None):
     quads = N.quad_records(games, net_rank, g)
     model_order = sorted(teams, key=lambda t: (st[t]["avg_pos"], -ratings.get(t, 0.0)))
     swings = []
+    swing_raw = {x["id"]: measured_swing(x, sim["swing"][x["id"]], tipoff.get(x["id"]) or {})
+                 for x in todays if x["id"] in sim["swing"]}
     for x in todays:
-        if x["id"] not in sim["swing"]:
+        if x["id"] not in swing_raw:
             continue
-        sw = sim["swing"][x["id"]]
+        sw = swing_raw[x["id"]]
         hid, aid = M.side_ids(x)
         ph = M.win_prob(ratings, hca, hid, aid, x["neutral"], sigma)
         n_home, n_away = max(1, sw["n_home"]), max(1, sw["n_away"])
@@ -653,9 +673,8 @@ def build_view(g, season, games, previous=None):
         order = lambda rows: sorted(rows, key=lambda d: (not d[5], -abs(d[1])))
         swings.append({"game": x, "p_home": ph * 100.0, "deltas": order(deltas), "top4_deltas": order(top4_deltas),
                        "leverage": leverage, "rare": rare})
-    # For My Team: each of today's games' raw swings (every team), and every
-    # team's next game after today.
-    swing_raw = {x["id"]: sim["swing"][x["id"]] for x in todays if x["id"] in sim["swing"]}
+    # For My Team: every team's next game after today (swing_raw above has each
+    # of today's games' swings).
     next_game = {}
     for x in games:
         if x["st"] == "pre" and local_day(x["date"]) > today:
