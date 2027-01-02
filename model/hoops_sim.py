@@ -563,7 +563,10 @@ def place_field(ordered, autos, at_large, score, field):
 # 0.5 for men and 0.5-0.7 for women, for both at-large and top-4 odds. Those
 # replays used a stand-in NET (noisier than the real one), so 0.45, a little
 # under the best value.
-COMMITTEE_SD = {"m": 0.45, "w": 0.45}
+# 2027-01-01: weights re-fitted on the 2022-2026 fields with the real Selection
+# Sunday NET; this spread and SOS_CREDIT_CUT were fitted with them (each season
+# graded unseen) and only make sense together with data/field_weights.json.
+COMMITTEE_SD = {"m": 1.4, "w": 1.0}
 
 # SCHEDULE CREDIT FOR MIDDLING RECORDS: below this D1 win %, a team's
 # schedule-strength credit is cut in proportion to how far below it is
@@ -573,7 +576,8 @@ COMMITTEE_SD = {"m": 0.45, "w": 0.45}
 # improved 4 of 5 but cut SEC bubble teams further than the backtest supports).
 # Women 2022-2026: same pattern (20.1% vs 14.9%); 0.5 improved 4 of 5, one flat.
 SOS_CREDIT_WP = 0.62
-SOS_CREDIT_CUT = {"m": 0.5, "w": 0.5}
+# Re-fitted 2027-01-01 with the new weights (larger scale; was 0.5 / 0.5).
+SOS_CREDIT_CUT = {"m": 2.8413175334537537, "w": 1.6712567669066454}
 # DRIFT: teams really change during a season (injuries, development). Each
 # sim walks every team's strength randomly between its remaining games; the
 # sd of that change over 100 days, in points per game.
